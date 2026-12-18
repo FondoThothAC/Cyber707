@@ -48,37 +48,41 @@
 
 | # | Mission | Beat |
 |---|---|---|
-| 22 | El Gran Golpe del Tren · *The Great Train Heist* | The sealed cars, the schedules and both syndicates converge: Mateo plans and pulls the heist that starts the war on the rails. |
+| 22 | El Expreso del Desierto · *The Desert Express* | **Location:** the whole rail branch (Kino Viejo → Costa → outskirts of Hermosillo). Mateo, Paco and Don Chema rob the Salinero in motion in the desert: Mateo jumps from a car on the highway, fights roof to roof against Vince Vance's mercenaries and Garza's police, uncouples the armored car and diverts the loot to a siding on the Costa. **Consequence:** all four factions declare open war on Mateo. |
 
-## Chapter III · Guerra en el Mar y Rieles (M23–M32)
+## Chapter III · Rieles de Contrabando (M23–M32)
 
-| # | Mission | Beat |
-|---|---|---|
-| 23 | Muelle ferroviario · *Rail Pier* | The line ends at the Kino Viejo pier; the Muelle syndicate awaits. |
-| 24 | El Jaibo · *The Jaibo* | Paco the fisherman guides Mateo through the Kino backshore. |
-| 25 | Tiburón Salcido · *Tiburón Salcido* | The harbor boss summons Mateo to the cantina. |
-| 26 | Lancha rápida · *The Speedboat* | Boat chase across the estuary. |
-| 27 | El tren en marcha · *The Moving Train* | Board a moving freight and fight along the roofs. |
-| 28 | El vagón sellado · *The Sealed Car* | Find out what Julián was carrying in the sealed car. |
-| 29 | Isla del Tiburón · *Isla del Tiburón* | Night drop on the island; a gun deal goes wrong. |
-| 30 | Kino Nuevo · *Kino Nuevo* | The Arizona syndicate is building its casino; crash the party. |
-| 31 | El bungalow · *The Bungalow* | Break into Vince Vance's bungalow and find the money trail. |
-| 32 | La marea · *The Tide* | Rescue Elena from the beach before the tide traps them. |
-
-## Chapter IV · La Caída de los Barones (M33–M42)
+Theme: the enemy counterattack. Protect Kino, dismantle Capitán Salcido and sabotage the Arizona mob.
 
 | # | Mission | Beat |
 |---|---|---|
-| 33 | Estación Calle 12 · *Calle 12 Stop* | Intercept the barons' freight at the midline station. |
-| 34 | La sal · *The Salt* | A salt shipment covers guns; choose who gets them. |
-| 35 | El cambista · *The Switcher* | Sabotage a switch to redirect a car toward Kino. |
-| 36 | El puente · *The Bridge* | Chase across the railway bridge before the train comes. |
-| 37 | El maquinista · *The Engineer's Story* | The driver talks: who paid Julián, and why he died. |
-| 38 | La carga refrigerada · *The Cold Cargo* | Fish, ice and a body in the refrigerated car. |
-| 39 | Bodegas de Monteverde · *Monteverde's Stores* | Steal the barons' ledgers from the cotton stores. |
-| 40 | El Ingeniero de la presa · *The Dam Engineer* | Expose the water fraud with the engineer's testimony. |
-| 41 | La casona · *The Manor* | Assault Don Aurelio's hacienda; the Cotton Barons fall. |
-| 42 | La confesión del barón · *The Baron's Confession* | Monteverde names the man above him before the police arrive. |
+| 23 | Huyendo del Plomo · *Running from Lead* | The Costa safehouse is attacked; Mateo clears a path with a Thompson from a truck bed. |
+| 24 | Bloqueo en la 100 · *Blockade on the 100* | Destroy three police checkpoints on Carretera 100 to reopen Kino ↔ Hermosillo. |
+| 25 | Casino de Arena · *Sand Casino* | Infiltrate a Vince Vance illegal party in Kino Nuevo, plant explosives in his generator and steal his ledger. |
+| 26 | Cacería en la Isla · *Island Hunt* | Sea chase toward Isla del Tiburón to intercept Salcido's supply yacht. |
+| 27 | El Tren Fantasma · *The Ghost Train* | Take an old locomotive at Calle 12 and ram the Kino pier barricade. |
+| 28 | Fuego Cruzado en el Muelle · *Crossfire at the Pier* | Frontal assault on Capitán Salcido's fish warehouse in Kino Viejo. |
+| 29 | Muerte al Tiburón · *Death to the Shark* | Final duel against Salcido on a burning shrimp boat before he escapes to open sea. |
+| 30 | Convoy de Arizona · *Arizona Convoy* | Ambush a caravan of armored Cadillacs coming down the highway to the beach. |
+| 31 | Sangre en el Bungalow · *Blood in the Bungalow* | Rescue Elena Ríos, captured by Vance's men in a Kino Nuevo hotel under construction. |
+| 32 | Adiós al Gringo · *Goodbye to the Gringo* | Runway chase on the beach; Mateo destroys Vince Vance's escape plane as it takes off. |
+
+## Chapter IV · Fuego en el Cerro (M33–M42)
+
+Theme: triumphant return to Hermosillo to destroy the Cotton Barons' empire.
+
+| # | Mission | Beat |
+|---|---|---|
+| 33 | El Regreso del Hijo Pródigo · *The Prodigal Son Returns* | Mateo slips back into Hermosillo in a freight car and retakes Don Chema's taller. |
+| 34 | Prensa Libre · *Free Press* | Protect the El Sol del Desierto printing press while Elena prints the case against Don Aurelio Monteverde. |
+| 35 | Campos en Llamas · *Fields Ablaze* | Use a crop plane or tanker trucks to wipe out Monteverde's illegal crops and warehouses on the Costa. |
+| 36 | Dinero Sucio · *Dirty Money* | Assault the downtown private bank where Monteverde launders smuggling profits. |
+| 37 | La Emboscada de Villa de Seris · *Villa de Seris Ambush* | Escape a trap set by Monteverde's gunmen in the orchards and alleys of Villa de Seris. |
+| 38 | Sabotaje en las Compuertas · *Sabotage at the Sluice Gates* | Stop Monteverde's men from blowing a dam irrigation canal and ruining the small farmers. |
+| 39 | El Abogado del Diablo · *The Devil's Lawyer* | Kidnap the Barons' notary at Parque Madero and interrogate him at high speed. |
+| 40 | Asalto a la Hacienda · *Assault on the Hacienda* | Night raid on Don Aurelio's fortified mansion outside the city. |
+| 41 | Cenizas de Algodón · *Cotton Ashes* | Final showdown with Don Aurelio Monteverde in a burning cotton gin. |
+| 42 | Estado de Sitio · *State of Siege* | Comandante Rómulo Garza declares a curfew in Hermosillo and kidnaps Don Chema to force Mateo to surrender. |
 
 ## Chapter V · El ocaso del desierto (M43–M52)
 
