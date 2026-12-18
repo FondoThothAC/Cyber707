@@ -109,7 +109,7 @@ in Phase 1. Do not run them as part of the KINO VICE definition of done.
 
 ## 8. Known risks
 
-- **Scope:** 52 missions + all businesses + 5 eras is a multi-year project. The
+- **Scope:** 53 missions + all businesses + 5 eras is a multi-year project. The
   vertical slice is the only approved first build. Do not expand it silently.
 - **Art gap:** the source has modern Cali/CDMX assets, not 1950s Sonora. Expect
   procedural low-poly buildings/vehicles and CC0 textures; no paid assets.

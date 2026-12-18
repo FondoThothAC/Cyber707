@@ -121,6 +121,14 @@ export class InputManager {
   private pendingPitchDelta = 0;
   private pendingZoomDelta = 0;
 
+  // Virtual (on-screen touch) input merged with keyboard/gamepad in consumeInputState.
+  private virtualMoveX = 0;
+  private virtualMoveY = 0;
+  private virtualHandbrake = false;
+  private virtualBoost = false;
+  private virtualInteractQueued = false;
+  private virtualHornQueued = false;
+
   private readonly handleKeyDownListener: EventListener;
   private readonly handleKeyUpListener: EventListener;
   private readonly handleBlurListener: EventListener;
@@ -262,26 +270,75 @@ export class InputManager {
 
   public consumeInputState(): InputState {
     const gp = this.pollGamepad();
-    const interactPressed = this.interactQueued || gp.interactEdge;
+    const interactPressed = this.interactQueued || gp.interactEdge || this.virtualInteractQueued;
     const useItemPressed = this.useItemQueued || gp.useItemEdge;
     const cycleItemPressed = this.cycleItemQueued || gp.cycleItemEdge;
     this.interactQueued = false;
     this.useItemQueued = false;
     this.cycleItemQueued = false;
+    this.virtualInteractQueued = false;
+    const hornPressed =
+      this.pressedKeys.has('KeyH') || gp.horn || this.virtualHornQueued;
+    this.virtualHornQueued = false;
 
     return {
-      forward: this.pressedKeys.has('KeyW') || this.pressedKeys.has('ArrowUp') || gp.forward,
-      backward: this.pressedKeys.has('KeyS') || this.pressedKeys.has('ArrowDown') || gp.backward,
-      left: this.pressedKeys.has('KeyA') || this.pressedKeys.has('ArrowLeft') || gp.left,
-      right: this.pressedKeys.has('KeyD') || this.pressedKeys.has('ArrowRight') || gp.right,
-      handbrake: this.pressedKeys.has('Space') || gp.handbrake,
-      boost: this.pressedKeys.has('ShiftLeft') || this.pressedKeys.has('ShiftRight') || gp.boost,
+      forward:
+        this.pressedKeys.has('KeyW') ||
+        this.pressedKeys.has('ArrowUp') ||
+        gp.forward ||
+        this.virtualMoveY < -0.3,
+      backward:
+        this.pressedKeys.has('KeyS') ||
+        this.pressedKeys.has('ArrowDown') ||
+        gp.backward ||
+        this.virtualMoveY > 0.3,
+      left:
+        this.pressedKeys.has('KeyA') ||
+        this.pressedKeys.has('ArrowLeft') ||
+        gp.left ||
+        this.virtualMoveX < -0.3,
+      right:
+        this.pressedKeys.has('KeyD') ||
+        this.pressedKeys.has('ArrowRight') ||
+        gp.right ||
+        this.virtualMoveX > 0.3,
+      handbrake: this.pressedKeys.has('Space') || gp.handbrake || this.virtualHandbrake,
+      boost:
+        this.pressedKeys.has('ShiftLeft') ||
+        this.pressedKeys.has('ShiftRight') ||
+        gp.boost ||
+        this.virtualBoost,
       interactPressed,
-      hornPressed: this.pressedKeys.has('KeyH') || gp.horn,
-      jumpPressed: this.pressedKeys.has('Space') || gp.jump,
+      hornPressed,
+      jumpPressed: this.pressedKeys.has('Space') || gp.jump || this.virtualHandbrake,
       useItemPressed,
       cycleItemPressed,
     };
+  }
+
+  /** On-screen joystick (touch): -1..1 on each axis, up/forward is negative Y. */
+  public setVirtualMove(x: number, y: number): void {
+    const deadzone = 0.2;
+    this.virtualMoveX = Math.abs(x) > deadzone ? Math.max(-1, Math.min(1, x)) : 0;
+    this.virtualMoveY = Math.abs(y) > deadzone ? Math.max(-1, Math.min(1, y)) : 0;
+  }
+
+  /** Held touch buttons (handbrake / boost). */
+  public setVirtualAction(action: 'handbrake' | 'boost', pressed: boolean): void {
+    if (action === 'handbrake') {
+      this.virtualHandbrake = pressed;
+    } else {
+      this.virtualBoost = pressed;
+    }
+  }
+
+  /** Edge-triggered touch buttons (interact / horn), consumed on the next input read. */
+  public queueVirtualAction(action: 'interact' | 'horn'): void {
+    if (action === 'interact') {
+      this.virtualInteractQueued = true;
+    } else {
+      this.virtualHornQueued = true;
+    }
   }
 
   public consumeCameraLook(): CameraLookInput {

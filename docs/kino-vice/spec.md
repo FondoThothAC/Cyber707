@@ -31,8 +31,8 @@ product. No Claude, DevHack, course, quiz or online ranking content ships.
 
 ## 2. Platforms and audience
 
-- Desktop browser (Chrome/Edge/Firefox/Safari) with WebGL2.
-- Keyboard + mouse first; gamepad optional later; basic touch later.
+- Desktop browser (Chrome/Edge/Firefox/Safari) with WebGL2; mobile browsers with touch.
+- Four input methods: keyboard, mouse, gamepad and on-screen touch controls.
 - 16+ tone: crime, alcohol, tobacco, violence, no explicit content.
 - Spanish (Mexico) first; English UI later. Code and docs in English.
 
@@ -43,10 +43,10 @@ product. No Claude, DevHack, course, quiz or online ranking content ships.
 | **1** | 1958–1969 | 12 | Arrival, mine, port, first empire | Tomás Ortega |
 | **2** | 1970–1979 | 10 | Agricultural/industrial boom, first crisis | Ortega children |
 | **3** | 1980–1989 | 10 | Tourism, marina, debt crisis | Ortega children |
-| **4** | 1990–1999 | 10 | Cybercafé, NAFTA, Hillo expansion | Vale Ortega |
-| **5** | 2000–2009 | 10 | Casino/hotel, development, finale | Vale Ortega |
+| **4** | 1990–1999 | 10 | Cybercafé, NAFTA, Hillo expansion | Tomasito Ortega |
+| **5** | 2000–2009 | 11 | Casino/hotel, development, finale | Vale Ortega |
 
-Total: **52 missions**, one per year. Free roam between missions. The map is one
+Total: **53 missions**, one per year. Free roam between missions. The map is one
 terrain with era layers; the city changes at season boundaries, not every year.
 Businesses and the family fortune persist across generations.
 
@@ -98,7 +98,7 @@ Playwright E2E, offline assertion.
 
 ### Explicitly out of scope for VS
 
-- Seasons 2–5 and missions 4–52.
+- Seasons 2–5 and missions 4–53.
 - Casino, hotel, cinema, gas station, cantina as player-owned businesses.
 - Boats, planes, swimming, fishing boats, multiplayer, online features.
 - English voice acting, photo mode, weather system, full day/night cycle.

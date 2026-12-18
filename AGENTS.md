@@ -64,7 +64,7 @@ Firebase scripts and emulators are legacy and must not be used or restored.
   - Require empirical `exit code 0` tests plus real browser Playwright E2E
     evidence before completion.
   - The vertical slice (1958–1960) is the only approved first build; do not
-    expand scope to the full 52-mission saga without an explicit decision.
+    expand scope to the full 53-mission saga without an explicit decision.
 
 ## 4. Design & Persistent Memory
 

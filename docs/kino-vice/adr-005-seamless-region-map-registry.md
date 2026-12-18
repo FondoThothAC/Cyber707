@@ -28,7 +28,7 @@ towns as one labor market. The inherited engine supports two separate maps
    seamless drive and doubles transition logic.
 2. **Infinite procedural world.** Overkill; the story needs authored places.
 3. **Keep `CaliMapConfig` and add `id: 'kino'`.** Fastest but perpetuates the
-   Cali-shaped contract (`mission1Pickup`, etc.) and blocks 52 missions.
+   Cali-shaped contract (`mission1Pickup`, etc.) and blocks 53 missions.
 
 ## Consequences
 

@@ -293,6 +293,14 @@ export class GameApp {
         onCycleQuality: () => this.cycleQuality(),
         onUpdateGarage: (garage) => this.updateGarage(garage),
         onBuyBusiness: (id) => this.buyBusiness(id),
+        onTouchMove: (x, y) => this.inputManager.setVirtualMove(x, y),
+        onTouchAction: (action, pressed) => {
+          if (action === 'interact' || action === 'horn') {
+            if (pressed) this.inputManager.queueVirtualAction(action);
+            return;
+          }
+          this.inputManager.setVirtualAction(action, pressed);
+        },
         onRetryWebgl: () => this.retryWebgl(),
         onSwitchLanguage: (language) => switchLanguage(language),
       },

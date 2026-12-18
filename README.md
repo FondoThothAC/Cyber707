@@ -28,7 +28,7 @@ Kino** and the fictional inland city of **Hillo**, Sonora, Mexico. You follow
 the **Ortega family** from 1958 to 2009: fishing, mining, hauling, running a
 grocery store, opening a cantina, a cinema, a hotel and, eventually, an empire.
 
-- **One mission per year.** 52 missions across five seasons; free roam between
+- **One mission per year.** 53 missions across five seasons; free roam between
   them.
 - **Build businesses.** Buy properties, choose suppliers, stock shelves, set
   prices, hire staff, handle robberies and inspections.
@@ -46,7 +46,7 @@ grocery store, opening a cantina, a cinema, a hotel and, eventually, an empire.
 | **2** | 1970–1979 | 10 | Agricultural and industrial boom |
 | **3** | 1980–1989 | 10 | Tourism, marina, debt crisis |
 | **4** | 1990–1999 | 10 | Cybercafé, NAFTA, Hillo expansion |
-| **5** | 2000–2009 | 10 | Casino/hotel, development, finale |
+| **5** | 2000–2009 | 11 | Casino/hotel, development, finale |
 
 ## First build — vertical slice
 

@@ -53,6 +53,10 @@ export interface HudCallbacks {
   onUpdateGarage?: (garage: GarageConfig) => void;
   /** Buys the business with this id from the pause ledger. */
   onBuyBusiness?: (id: string) => void;
+  /** On-screen touch joystick, -1..1 (up/forward is negative Y). */
+  onTouchMove?: (x: number, y: number) => void;
+  /** On-screen touch buttons: held (handbrake/boost) or edge (interact/horn). */
+  onTouchAction?: (action: 'interact' | 'handbrake' | 'boost' | 'horn', pressed: boolean) => void;
 }
 
 interface ListenerBinding {
@@ -296,6 +300,8 @@ export class HudController {
   private readonly victoryM3Time: HTMLElement;
   private readonly victoryLandmarks: HTMLElement;
 
+  private readonly touchControls: HTMLElement;
+
   public constructor(root: HTMLElement, callbacks: HudCallbacks, map: WorldMapConfig = KINO_MAP) {
     this.root = root;
     this.callbacks = callbacks;
@@ -401,8 +407,12 @@ export class HudController {
 
     this.webglErrorOverlay = this.buildWebglErrorOverlay();
 
+    const touchParts = this.buildTouchControls();
+    this.touchControls = touchParts.container;
+
     this.shell.append(
       this.gameplayHud,
+      this.touchControls,
       this.pauseOverlay,
       this.missionPassedOverlay,
       this.bustedOverlay,
@@ -499,6 +509,7 @@ export class HudController {
 
     setHidden(this.titleScreen, mode !== 'title');
     setHidden(this.gameplayHud, !showHud);
+    setHidden(this.touchControls, mode !== 'playing');
     setHidden(this.pauseOverlay, mode !== 'paused' || this.garageOpen);
     if (mode === 'paused' && !this.garageOpen) {
       this.renderPauseFullMap(world);
@@ -1880,13 +1891,97 @@ export class HudController {
     return group;
   }
 
+  private buildTouchControls(): { container: HTMLElement; knob: HTMLElement } {
+    const container = createEl('div', 'kv-touch-controls', 'touch-controls');
+    container.setAttribute('aria-label', 'Controles táctiles');
+    container.hidden = true;
+
+    const stick = createEl('div', 'kv-touch-stick', 'touch-stick');
+    stick.setAttribute('role', 'group');
+    stick.setAttribute('aria-label', 'Palanca de movimiento');
+    const knob = createEl('div', 'kv-touch-stick-knob');
+    knob.setAttribute('aria-hidden', 'true');
+    stick.appendChild(knob);
+
+    const radius = 44;
+    let activePointer: number | null = null;
+
+    const updateFromEvent = (event: PointerEvent): void => {
+      const rect = stick.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      let dx = event.clientX - cx;
+      let dy = event.clientY - cy;
+      const length = Math.hypot(dx, dy);
+      if (length > radius) {
+        dx = (dx / length) * radius;
+        dy = (dy / length) * radius;
+      }
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      this.callbacks.onTouchMove?.(dx / radius, dy / radius);
+    };
+    const end = (event: PointerEvent): void => {
+      if (activePointer !== null && event.pointerId !== activePointer) return;
+      activePointer = null;
+      knob.style.transform = '';
+      this.callbacks.onTouchMove?.(0, 0);
+    };
+
+    stick.addEventListener('pointerdown', (event) => {
+      activePointer = event.pointerId;
+      stick.setPointerCapture?.(event.pointerId);
+      updateFromEvent(event);
+      event.preventDefault();
+    });
+    stick.addEventListener('pointermove', (event) => {
+      if (activePointer !== event.pointerId) return;
+      updateFromEvent(event);
+      event.preventDefault();
+    });
+    stick.addEventListener('pointerup', end);
+    stick.addEventListener('pointercancel', end);
+
+    const actions = createEl('div', 'kv-touch-actions');
+    const addAction = (
+      label: string,
+      ariaLabel: string,
+      action: 'interact' | 'handbrake' | 'boost' | 'horn',
+      held: boolean,
+    ): void => {
+      const button = createEl('button', `kv-touch-btn kv-touch-btn--${action}`, `touch-${action}`);
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-label', ariaLabel);
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        button.setPointerCapture?.(event.pointerId);
+        button.dataset.pressed = 'true';
+        this.callbacks.onTouchAction?.(action, true);
+      });
+      const release = (): void => {
+        if (button.dataset.pressed !== 'true') return;
+        delete button.dataset.pressed;
+        if (held) this.callbacks.onTouchAction?.(action, false);
+      };
+      button.addEventListener('pointerup', release);
+      button.addEventListener('pointercancel', release);
+      actions.appendChild(button);
+    };
+    addAction('F', 'Interactuar', 'interact', false);
+    addAction('␣', 'Freno de mano o salto', 'handbrake', true);
+    addAction('⇧', 'Nitro o correr', 'boost', true);
+    addAction('H', 'Claxon', 'horn', false);
+
+    container.append(stick, actions);
+    return { container, knob };
+  }
+
   private makeButton(
     label: string,
     className: string,
     testId: string,
     onClick: () => void,
-  ): HTMLButtonElement {
-    const button = createEl('button', className, testId);
+  ): HTMLButtonElement {    const button = createEl('button', className, testId);
     button.type = 'button';
     button.textContent = label;
     this.onClick(button, onClick);

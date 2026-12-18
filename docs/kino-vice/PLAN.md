@@ -1,7 +1,7 @@
 # KINO VICE — Delivery Plan
 
 > **Scope of this plan:** the 1958–1960 vertical slice (VS) and the path to
-> Season 1 complete. The 52-mission saga is the long-term vision, not the
+> Season 1 complete. The 53-mission saga is the long-term vision, not the
 > current commitment.
 > **Estimate basis:** one developer + AI agents, part-time (~15–20 h/week).
 > **Last updated:** 2026-12-13.

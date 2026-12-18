@@ -10,7 +10,7 @@
 browser. It is set in **Bahía de Kino** and the fictional inland city of
 **Hillo**, Sonora, Mexico, across five decades (1958–2009).
 
-- **Saga:** 5 seasons, 52 missions (one per year), Ortega family.
+- **Saga:** 5 seasons, 53 missions (one per year), Ortega family.
 - **Season 1:** 1958–1969, 12 missions, Kino + Hillo + corridor.
 - **First build:** vertical slice 1958–1960 (3 missions, 2 businesses,
   3 minigames).
@@ -65,7 +65,7 @@ remaining art pass (comments/tests that still name Cali-era content).
   engine lineage is credited; in-game Claude/DevHack promotion is removed.
 - Player-facing copy lives only in `src/config/locale*.ts`.
 - One mission per year; free roam between missions.
-- The vertical slice is the first deliverable, not the full 52-mission saga.
+- The vertical slice is the first deliverable, not the full 53-mission saga.
 
 ## Decision log (short)
 
@@ -73,7 +73,7 @@ remaining art pass (comments/tests that still name Cali-era content).
 |---|---|
 | 2026-12-13 | Reuse the MIT engine; new local repo; no remote yet. |
 | 2026-12-13 | Title: **KINO VICE**. Setting: Bahía de Kino + Hillo, Sonora. |
-| 2026-12-13 | 5 seasons, 52 missions, Ortega family saga, chronological from 1958. |
+| 2026-12-13 | 5 seasons, 53 missions, Ortega family saga, chronological from 1958. |
 | 2026-12-13 | Businesses are era-gated; framework supports all, content per era. |
 | 2026-12-13 | Map is era-layered on one terrain; future seasons add layers. |
 | 2026-12-13 | First build: 1958–1960 vertical slice (3 missions, 2 businesses, 3 minigames). |

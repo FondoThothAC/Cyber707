@@ -7,7 +7,7 @@
 
 The inherited `missionDirector.ts` is 1,711 lines for five Cali missions plus
 free roam. It hardcodes waypoints, Cali map data, Cali dialogue and mission 5's
-bank layout. KINO VICE needs 52 missions across five seasons, each with distinct
+bank layout. KINO VICE needs 53 missions across five seasons, each with distinct
 objectives, dialogue and rewards.
 
 ## Decision
