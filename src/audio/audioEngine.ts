@@ -129,10 +129,11 @@ interface StoppableAudioNode extends AudioNodeLike {
   stop(when?: number): void;
 }
 
-const STATION_ORDER: readonly RadioStationId[] = ['radio_kino', 'voz_hillo', 'off'];
+const STATION_ORDER: readonly RadioStationId[] = ['radio_kino', 'voz_hillo', 'kino_fm', 'off'];
 const STATION_TRACK_URLS: Readonly<Partial<Record<RadioStationId, string>>> = {
   radio_kino: '/audio/radio/radio_kino/track1.mp3',
   voz_hillo: '/audio/radio/voz_hillo/track1.mp3',
+  kino_fm: '/audio/radio/kino_fm/track1.mp3',
 };
 const DEFAULT_MASTER_VOLUME = 0.55;
 const DEFAULT_SAMPLE_RATE = 44100;

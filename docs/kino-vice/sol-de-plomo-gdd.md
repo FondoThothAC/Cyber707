@@ -52,3 +52,31 @@ En esta versión ficcionada de Sonora, dos arterias vitales unen el desierto con
 2. **El Sindicato del Muelle (Líder: Capitán "Tiburón" Salcido):** Contrabandistas marítimos que controlan Kino Viejo y el cargamento del tren hacia el mar.
 3. **La Corporación (Líder: Comandante Rómulo Garza):** Policía estatal corrupta que cobra piso en Hermosillo y vigila la Carretera 100.
 4. **El Sindicato de Arizona (Líder: Vince "El Gringo" Vance):** Mafiosos de Tucson y Phoenix que quieren convertir Kino Nuevo en una "Las Vegas mexicana" lavando dinero mediante casinos ilegales.
+
+---
+
+## 5. ESPECIFICACIONES TÉCNICAS Y DE DISEÑO
+
+### Mecánicas clave
+
+**Sistema de transporte dual (carretera + tren)**
+- El jugador conduce libremente por la Carretera 100 (tráfico de los 50, patrullas y eventos aleatorios).
+- El **Tren Salinero** circula en tiempo real en bucle continuo (Hermosillo ↔ Estación Calle 12 ↔ Muelle Kino). El jugador puede viajar como pasajero, robar la locomotora o saltar a los vagones desde un vehículo en marcha.
+- Estado en el motor: la línea ferroviaria y el tren en movimiento ya existen en el mundo Kino (`kinoTransports3D.ts`); viajar como pasajero y saltar entre vagones queda pendiente.
+
+**Sistema de nivel de búsqueda (estrellas / "calor")**
+- 1–2 estrellas: Policía Municipal (patrullas Ford 1953, revólveres).
+- 3–4 estrellas: Policía Estatal de Garza (bloqueos en carretera, escopetas, metralletas).
+- 5 estrellas: Fuerza Federal / Mercenarios del Sindicato (camiones blindados y avionetas).
+- Estado en el motor: `WantedLevel` ya soporta 0–5 estrellas, con más patrullas activas por nivel y bloqueos desde 3 estrellas. La escalada de facciones por nivel es contenido pendiente.
+
+### Catálogo base de contenido (1954)
+
+**Vehículos:** sedanes cromados (estilo Bel Air '54), pickups agrícolas (Chevy Apache), camiones de algodón, patrullas clásicas, pangas pesqueras, lanchas de madera, avionetas biplano/fumigadoras y la locomotora diésel-eléctrica del Pacífico.
+
+**Armas:** navaja de muelle, bate de béisbol, revólver .38, escopeta recortada, rifle Winchester, subfusil Thompson (M1928), dinamita y bombas molotov.
+
+**Estaciones de radio (ambientación):**
+- *Radio Desierto AM:* norteño clásico, corridos sonorenses y polkas.
+- *La Voz del Pacífico:* boleros, tríos y mambo.
+- *KINO-FM (Señal de Arizona):* rockabilly temprano, swing y blues de los 50.

@@ -503,6 +503,9 @@ describe('AudioEngine', () => {
     expect(engine.cycleStation().station).toBe('voz_hillo');
     expect(engine.getState().stationLabel).toBe(LOCALE_KINO.radio.voz_hillo);
 
+    expect(engine.cycleStation().station).toBe('kino_fm');
+    expect(engine.getState().stationLabel).toBe(LOCALE_KINO.radio.kino_fm);
+
     expect(engine.cycleStation().station).toBe('off');
     expect(engine.getState().stationLabel).toBe(LOCALE_KINO.radio.off);
 

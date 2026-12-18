@@ -20,6 +20,7 @@ export const CITY_COPY = {
   radio: {
     radio_kino: '1020 AM — Radio Kino (Corridos y Mar)',
     voz_hillo: '890 AM — La Voz de Hillo (Boleros)',
+    kino_fm: '104.7 FM — KINO-FM (Señal de Arizona: Rockabilly y Swing)',
     off: 'Radio Apagada',
   } as Readonly<Record<RadioStationId, string>>,
 

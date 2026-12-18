@@ -71,6 +71,7 @@ const VALID_LANDMARKS: ReadonlySet<string> = new Set<LandmarkId>([
 const VALID_STATIONS: ReadonlySet<string> = new Set<RadioStationId>([
   'radio_kino',
   'voz_hillo',
+  'kino_fm',
   'off',
 ]);
 

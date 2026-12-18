@@ -72,7 +72,7 @@ export interface ResetWorldOptions {
   readonly spawn?: SpawnPose;
   readonly carSpawn?: SpawnPose;
   readonly wantedStars?: WantedLevel;
-  /** Caps every wanted-level escalation for the run (defaults to 3). */
+  /** Caps every wanted-level escalation for the run (defaults to 5). */
   readonly maxWantedStars?: WantedLevel;
   /** Seconds of close low-speed police contact before a bust (defaults to BUST_DURATION_SECONDS). */
   readonly bustDurationSeconds?: number;
@@ -154,6 +154,8 @@ const ACTIVE_POLICE_BY_WANTED: Readonly<Record<WantedLevel, number>> = {
   1: 1,
   2: 2,
   3: 4,
+  4: 5,
+  5: 6,
 };
 
 function distanceToVehicleExterior(
@@ -244,7 +246,7 @@ export class GameWorld {
   private lastDriftCashoutCop = 0;
 
   private airborneSeconds = 0;
-  private maxWantedStars: WantedLevel = 3;
+  private maxWantedStars: WantedLevel = 5;
   private bustDurationSeconds = BUST_DURATION_SECONDS;
   private stuntJumpCount = 0;
   private hasSwappedVehicle = false;
@@ -303,7 +305,7 @@ export class GameWorld {
     this.prevInteractPressed = false;
     this.playerIsSprinting = false;
     this.playerInRiverHazard = false;
-    this.maxWantedStars = options?.maxWantedStars ?? 3;
+    this.maxWantedStars = options?.maxWantedStars ?? 5;
     this.bustDurationSeconds = options?.bustDurationSeconds ?? BUST_DURATION_SECONDS;
     this.wantedStars = this.capWantedStars(options?.wantedStars ?? 0);
 

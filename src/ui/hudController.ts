@@ -1140,7 +1140,7 @@ export class HudController {
     wantedLabel.textContent = LOCALE_KINO.hud.wantedLabel;
     const starsWrap = createEl('span', 'kv-wanted-stars');
     const wantedStars: HTMLSpanElement[] = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 5; i++) {
       const star = createEl('span', 'kv-star');
       star.textContent = '☆';
       star.dataset.active = 'false';

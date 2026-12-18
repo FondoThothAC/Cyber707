@@ -17,7 +17,7 @@ export type MissionId =
   | 's1_m03_mina'
   | 'free_roam';
 
-export type RadioStationId = 'radio_kino' | 'voz_hillo' | 'off';
+export type RadioStationId = 'radio_kino' | 'voz_hillo' | 'kino_fm' | 'off';
 
 export type CameraMode = 'chase' | 'cinematic' | 'hood' | 'victory_orbit';
 
@@ -110,7 +110,7 @@ export interface RoadblockZone {
 
 export type PlayerMode = 'on_foot' | 'driving';
 
-export type WantedLevel = 0 | 1 | 2 | 3;
+export type WantedLevel = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type TimeOfDay = 'golden_hour' | 'night';
 

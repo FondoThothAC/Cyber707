@@ -80,26 +80,28 @@
 | 41 | La casona · *The Manor* | Assault Don Aurelio's hacienda; the Cotton Barons fall. |
 | 42 | La confesión del barón · *The Baron's Confession* | Monteverde names the man above him before the police arrive. |
 
-## Chapter V · Conspiración en el Poder (M43–M52)
+## Chapter V · El ocaso del desierto (M43–M52)
+
+Theme: total war against the corrupt police and the politicians pulling strings from the Palacio de Gobierno.
 
 | # | Mission | Beat |
 |---|---|---|
-| 43 | La Corporación · *The Corporation* | Comandante Garza offers Mateo a badge or a bullet. |
-| 44 | El hotel San Alberto · *Hotel San Alberto* | The elite gathers; Mateo goes in as a waiter. |
-| 45 | El periódico · *The Newspaper* | Protect Elena's printing press from the censors. |
-| 46 | La nómina · *The Payroll* | Steal the state payroll and the list of bribes. |
-| 47 | El palacio · *The Palace* | Break into the Palacio de Gobierno for the water contracts. |
-| 48 | La fuga de la cárcel · *Jailbreak* | Rescue a witness from the Cerro prison. |
-| 49 | El traidor · *The Traitor* | One ally is selling Mateo to the Corporation. |
-| 50 | El funeral · *The Funeral* | A funeral, a sniper and a confession in the cathedral. |
-| 51 | El Gringo · *The Gringo* | Vince Vance proposes a partnership: Kino Nuevo as a Mexican Vegas. |
-| 52 | La corte de los milagros · *The Court of Miracles* | Final confrontation with Garza in the Barrios Bajos; Julián's killers are named. |
+| 43 | Rescate en los Separos · *Jailhouse Rescue* | Tactical assault on the downtown police station to free Don Chema. |
+| 44 | Ojos en el Cielo · *Eyes in the Sky* | Destroy the police radio antennas on top of the Cerro de la Campana. |
+| 45 | El Tren Blindado · *The Armored Train* | Steal military weapons from a federal train diverted by Garza before it reaches the city. |
+| 46 | Traición en el Cabaret · *Betrayal at the Cabaret* | Discover that the real mastermind behind Julián's death was the Secretary of Government working with Garza. |
+| 47 | Carreras de Supervivencia · *Survival Races* | Carry key evidence across a Hermosillo locked down by patrols to the local radio station. |
+| 48 | La Voz de Sonora · *The Voice of Sonora* | Defend the radio station while Elena broadcasts the recordings that expose the state government live. |
+| 49 | Limpieza en la Carretera · *Highway Sweep* | Clear the last convoy of corrupt reinforcements fleeing the city toward the beach on Carretera 100. |
+| 50 | El Último Vagón · *The Last Car* | Cut the telegraph lines and prepare an armored locomotive with Don Chema. |
+| 51 | Noche de Plomo en la Catedral · *Lead Night at the Cathedral* | All-out battle in Plaza Zaragoza and around the Palacio against Garza's personal guard. |
+| 52 | Fuga al Mar · *Escape to the Sea* | Garza, wounded, flees with the state's gold on an emergency train to the Kino pier to escape by boat. |
 
 ## M53 · Finale
 
 | # | Mission | Beat |
 |---|---|---|
-| 53 | De la Playa a la Ciudad · *From the Beach to the City* | Clímax: the fight starts on Kino beach and ends in Hermosillo. The barons, the dock syndicate, the Corporation and Arizona collide; Mateo settles his brother's death and decides what he leaves for the next generation. |
+| 53 | Sol de Plomo · *Lead Sun* | **Location:** Hermosillo Central Station → Carretera 100 / train tracks → Kino pier. A three-act chase across the whole map: **Act 1** Mateo and Paco chase Garza's armored train in a modified car on Carretera 100 dodging dynamite and patrols; **Act 2** Mateo boards the moving train at dawn and fights car by car to the locomotive; **Act 3** the train crashes into the pier barricades and Mateo duels Comandante Rómulo Garza on the sand by the Sea of Cortez. **Epilogue:** Elena publishes the full story, Paco takes over the fishing cooperative, and Mateo watches the sunset from the Cerro de la Campana before driving off. |
 
 ## Canon notes
 
