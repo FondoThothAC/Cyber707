@@ -40,6 +40,7 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
     { keys: 'F', action: 'Enter or exit vehicle' },
     { keys: 'H', action: 'Sonora horn' },
     { keys: 'G', action: 'Sonora garage' },
+    { keys: 'B', action: 'Buy business' },
     { keys: 'R', action: 'Cycle AM station' },
     { keys: 'V', action: 'Toggle voices' },
     { keys: 'C', action: 'Change camera' },
@@ -256,7 +257,7 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
     },
     paints: [
       { id: 'mostaza_kino', label: 'Kino Mustard', paintHex: 0xc9972c, neonHex: 0x2b6cb0 },
-      { id: 'azul_mar', label: 'Cortez Blue', paintHex: 0x0c6e91, neonHex: 0xf0c75e },
+      { id: 'azul_mar', label: 'Sea Blue', paintHex: 0x0c6e91, neonHex: 0xf0c75e },
       { id: 'blanco_adobe', label: 'Adobe White', paintHex: 0xf5ecd9, neonHex: 0xb8522e },
       { id: 'verde_cardon', label: 'Cardón Green', paintHex: 0x4d7c4a, neonHex: 0xe3cca6 },
       { id: 'rojo_semáforo', label: 'Traffic Red', paintHex: 0xb3282b, neonHex: 0xf5ecd9 },

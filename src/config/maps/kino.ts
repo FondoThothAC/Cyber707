@@ -98,10 +98,10 @@ export function getWalkableGroundHeight(_x: number, _z: number): number {
   return 0.015;
 }
 
-// Player spawns right on the waterfront plaza beside Muelle Bahía de Kino
+// Player spawns on the open malecón approach, facing town so the chase camera stays clear of buildings
 const KINO_DEFAULT_START = {
-  playerSpawn: { x: -167, z: 530, heading: -Math.PI / 4 },
-  carSpawn: { x: -158, z: 520, heading: -Math.PI / 4 },
+  playerSpawn: { x: -140, z: 545, heading: 2.4 },
+  carSpawn: { x: -150, z: 550, heading: 2.4 },
   startInVehicle: false,
   initialWantedStars: 0 as const,
   defaultTimeOfDay: 'golden_hour' as const,

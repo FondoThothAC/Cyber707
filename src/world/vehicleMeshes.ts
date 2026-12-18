@@ -6037,18 +6037,18 @@ export function createObjectiveBeacon(): THREE.Group {
   const lightBeam = new THREE.Group();
   lightBeam.name = 'objective_light_beam';
 
-  addMesh(lightBeam, new THREE.CylinderGeometry(0.95, 1.38, 64, 18, 1, true), outerBeamMat, {
-    y: 32,
+  addMesh(lightBeam, new THREE.CylinderGeometry(0.95, 1.38, 28, 18, 1, true), outerBeamMat, {
+    y: 14,
     castShadow: false,
     receiveShadow: false,
   });
-  addMesh(lightBeam, new THREE.CylinderGeometry(0.36, 0.54, 64, 14, 1, true), innerBeamMat, {
-    y: 32,
+  addMesh(lightBeam, new THREE.CylinderGeometry(0.36, 0.54, 28, 14, 1, true), innerBeamMat, {
+    y: 14,
     castShadow: false,
     receiveShadow: false,
   });
-  for (const ringY of [15, 25, 36] as const) {
-    addMesh(lightBeam, new THREE.TorusGeometry(1.42, 0.08, 8, 28), ringMat, {
+  for (const ringY of [7, 12, 18] as const) {
+    addMesh(lightBeam, new THREE.TorusGeometry(1.0, 0.08, 8, 28), ringMat, {
       y: ringY,
       rx: Math.PI / 2,
       castShadow: false,
@@ -6079,14 +6079,14 @@ export function createObjectiveBeacon(): THREE.Group {
     receiveShadow: false,
   });
 
-  // Translucent glowing 12m vertical GTA checkpoint cylinder wall
-  addMesh(targetRing, new THREE.CylinderGeometry(3.18, 3.18, 12, 32, 1, true), wallMat, {
-    y: 6.0,
+  // Translucent glowing checkpoint cylinder wall
+  addMesh(targetRing, new THREE.CylinderGeometry(3.18, 3.18, 8, 32, 1, true), wallMat, {
+    y: 4.0,
     castShadow: false,
     receiveShadow: false,
   });
   addMesh(targetRing, new THREE.TorusGeometry(3.18, 0.09, 8, 32), ringMat, {
-    y: 12.0,
+    y: 8.0,
     rx: Math.PI / 2,
     castShadow: false,
     receiveShadow: false,

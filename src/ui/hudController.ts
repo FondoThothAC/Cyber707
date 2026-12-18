@@ -286,6 +286,7 @@ export class HudController {
   private readonly victoryCash: HTMLElement;
   private readonly victoryM1Time: HTMLElement;
   private readonly victoryM2Time: HTMLElement;
+  private readonly victoryM3Time: HTMLElement;
   private readonly victoryLandmarks: HTMLElement;
 
   public constructor(root: HTMLElement, callbacks: HudCallbacks, map: WorldMapConfig = KINO_MAP) {
@@ -381,6 +382,7 @@ export class HudController {
     this.victoryCash = victoryParts.cash;
     this.victoryM1Time = victoryParts.m1Time;
     this.victoryM2Time = victoryParts.m2Time;
+    this.victoryM3Time = victoryParts.m3Time;
     this.victoryLandmarks = victoryParts.landmarks;
 
     const garageParts = this.buildGarageOverlay();
@@ -820,6 +822,10 @@ export class HudController {
     setText(
       this.victoryM2Time,
       `${LOCALE_KINO.missions.s1_m02_corredor.title}: ${formatTimer(mission.bestTimes.s1_m02_corredor)}`,
+    );
+    setText(
+      this.victoryM3Time,
+      `${LOCALE_KINO.missions.s1_m03_mina.title}: ${formatTimer(mission.bestTimes.s1_m03_mina)}`,
     );
     setText(
       this.victoryLandmarks,
@@ -1568,6 +1574,7 @@ export class HudController {
     cash: HTMLElement;
     m1Time: HTMLElement;
     m2Time: HTMLElement;
+    m3Time: HTMLElement;
     landmarks: HTMLElement;
   } {
     const copy = LOCALE_KINO.overlays.victory;
@@ -1592,7 +1599,8 @@ export class HudController {
     const timesWrap = createEl('dd', 'kv-mono kv-victory-times');
     const m1Time = createEl('span', 'kv-victory-time-row');
     const m2Time = createEl('span', 'kv-victory-time-row');
-    timesWrap.append(m1Time, m2Time);
+    const m3Time = createEl('span', 'kv-victory-time-row');
+    timesWrap.append(m1Time, m2Time, m3Time);
 
     const landmarksLabel = createEl('dt');
     landmarksLabel.textContent = copy.landmarksLabel;
@@ -1623,7 +1631,7 @@ export class HudController {
     modal.append(title, subtitle, stats, actions);
     overlay.appendChild(modal);
 
-    return { overlay, cash, m1Time, m2Time, landmarks };
+    return { overlay, cash, m1Time, m2Time, m3Time, landmarks };
   }
 
   private buildGarageOverlay(): {
@@ -1670,6 +1678,8 @@ export class HudController {
       btn.setAttribute('aria-pressed', 'false');
       const dot = createEl('span', 'kv-garage-swatch-dot');
       dot.dataset.paintId = preset.id;
+      dot.style.background = `#${preset.paintHex.toString(16).padStart(6, '0')}`;
+      dot.style.boxShadow = `0 0 10px #${preset.neonHex.toString(16).padStart(6, '0')}`;
       dot.setAttribute('aria-hidden', 'true');
       const label = createEl('span', 'kv-garage-swatch-label');
       label.textContent = preset.label;

@@ -72,6 +72,7 @@ export const LOCALE_KINO_ES = {
     { keys: 'F', action: 'Subir o bajar del carro' },
     { keys: 'H', action: 'Claxon Sonora' },
     { keys: 'G', action: 'Garaje Sonora' },
+    { keys: 'B', action: 'Comprar negocio' },
     { keys: 'R', action: 'Cambiar emisora AM' },
     { keys: 'V', action: 'Activar / silenciar voces' },
     { keys: 'C', action: 'Cambiar cámara' },
@@ -288,7 +289,7 @@ export const LOCALE_KINO_ES = {
     } as Readonly<Record<PlayerCarKind, string>>,
     paints: [
       { id: 'mostaza_kino', label: 'Mostaza Kino', paintHex: 0xc9972c, neonHex: 0x2b6cb0 },
-      { id: 'azul_mar', label: 'Azul Mar de Cortés', paintHex: 0x0c6e91, neonHex: 0xf0c75e },
+      { id: 'azul_mar', label: 'Azul Mar', paintHex: 0x0c6e91, neonHex: 0xf0c75e },
       { id: 'blanco_adobe', label: 'Blanco Adobe', paintHex: 0xf5ecd9, neonHex: 0xb8522e },
       { id: 'verde_cardon', label: 'Verde Cardón', paintHex: 0x4d7c4a, neonHex: 0xe3cca6 },
       { id: 'rojo_semáforo', label: 'Rojo Semáforo', paintHex: 0xb3282b, neonHex: 0xf5ecd9 },

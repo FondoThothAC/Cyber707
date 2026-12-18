@@ -1488,6 +1488,10 @@ body {
   background: radial-gradient(circle at 50% 45%, rgba(0, 230, 153, 0.14) 0%, rgba(10, 4, 22, 0.74) 70%);
 }
 
+.kv-overlay--modal {
+  background: rgba(10, 4, 22, 0.78);
+}
+
 .kv-overlay--error {
   z-index: var(--z-error);
   background: rgba(14, 6, 28, 0.92);

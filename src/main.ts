@@ -31,3 +31,12 @@ function bootstrap(): void {
 }
 
 bootstrap();
+
+// Offline install support (adopted from the OpenCity approach): production only, never in dev/tests.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
+      // Offline caching is a progressive enhancement; the game runs without it.
+    });
+  });
+}
