@@ -1,0 +1,31 @@
+/* KINO VICE — "Desierto y Mar" 1958 Paper-Ledger & Sonora Coast Theme (WCAG AA) */
+:root {
+  --kv-paper: #f4ebd9;
+  --kv-paper-alt: #e8dcc4;
+  --kv-ink: #1f1a17;
+  --kv-terracotta: #b8522e;
+  --kv-sea: #1e5f74;
+  --kv-gold: #c9972c;
+
+  --color-primary: #d96b3b;
+  --color-primary-hover: #e88254;
+  --color-secondary: #3ec6d6;
+  --color-surface: #1b1612;
+  --color-surface-deep: #120e0b;
+  --color-surface-glow: #3b281c;
+  --color-surface-glass: rgba(24, 19, 15, 0.84);
+  --color-surface-glass-strong: rgba(20, 15, 12, 0.92);
+  --color-surface-alt: #282019;
+  --color-headline-peak: #f6ebd8;
+  --color-text: #f7efe2;
+  --color-text-muted: #d6c8b4;
+  --color-text-on-accent: #1a1410;
+  --color-border: rgba(217, 107, 59, 0.45);
+  --color-border-strong: rgba(62, 198, 214, 0.72);
+  --color-success: #2dd488;
+  --color-warning: #e0a938;
+  --color-error: #e64855;
+
+  --glow-magenta: 0 0 18px rgba(217, 107, 59, 0.32);
+  --glow-cyan: 0 0 18px rgba(62, 198, 214, 0.28);
+}
