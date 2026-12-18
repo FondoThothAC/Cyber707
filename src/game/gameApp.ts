@@ -292,12 +292,14 @@ export class GameApp {
         onToggleGarage: () => this.toggleGarage(),
         onCycleQuality: () => this.cycleQuality(),
         onUpdateGarage: (garage) => this.updateGarage(garage),
+        onBuyBusiness: (id) => this.buyBusiness(id),
         onRetryWebgl: () => this.retryWebgl(),
         onSwitchLanguage: (language) => switchLanguage(language),
       },
       this.map,
     );
     this.hud.setGarageConfig(this.garageConfig);
+    this.hud.setEconomy(this.economy.getSnapshot());
 
     this.inputManager = new InputManager(
       {
@@ -425,6 +427,7 @@ export class GameApp {
     }
     if (collected > 0) {
       this.missionDirector.addCash(collected);
+      this.hud.setEconomy(this.economy.getSnapshot());
       this.renderPresentState(0);
     }
   }
@@ -434,6 +437,7 @@ export class GameApp {
     const bought = this.economy.buyBusiness(id, this.missionDirector.getActiveYear());
     if (bought) {
       this.missionDirector.setCash(this.economy.getSnapshot().cashPesos);
+      this.hud.setEconomy(this.economy.getSnapshot());
       this.persistSave();
       this.renderPresentState(0);
     }

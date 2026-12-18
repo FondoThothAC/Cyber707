@@ -3,6 +3,8 @@ import { KINO_BAKED_PIER, KINO_LAND_POLYGON } from '../config/maps/kino';
 import type { TimeOfDay, TrafficLightPhase, WorldMapConfig } from '../types/game';
 import type { LoadedWorldTextureSets, PhotoPbrMaterialMaps } from './assetLoader';
 import { buildKinoDistricts } from './districts/kinoDistricts';
+import { buildKinoCityProps } from './districts/kinoCityProps';
+import { buildKinoBusinessMarkers } from './districts/kinoBusinessMarkers';
 import {
   buildKinoTraditionalTransports,
   buildRailLineAndTrain,
@@ -133,6 +135,10 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
 
   // 5. All 1:1 houses, commercial shops, civic buildings, and parks
   group.add(buildKinoDistricts());
+
+  // 5b. Modular street furniture and business signs (Kenney city-kit inspired, procedural)
+  group.add(buildKinoCityProps());
+  group.add(buildKinoBusinessMarkers());
 
   // 6. Ferrocarril Kino <-> Hillo rail line + moving train + horses, donkeys, carts & pangas
   const { railGroup, train } = buildRailLineAndTrain();

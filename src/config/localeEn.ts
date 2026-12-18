@@ -166,6 +166,8 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
       toggleMute: 'Mute',
       toggleUnmute: 'Unmute',
       backToTitle: 'Back to title',
+      businesses: 'Businesses',
+      businessOwned: 'Owned',
     },
     webglError: {
       title: 'WebGL unavailable',

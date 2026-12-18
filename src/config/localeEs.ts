@@ -198,6 +198,8 @@ export const LOCALE_KINO_ES = {
       toggleMute: 'Silenciar',
       toggleUnmute: 'Quitar silencio',
       backToTitle: 'Volver al título',
+      businesses: 'Negocios',
+      businessOwned: 'Tuyo',
     },
     webglError: {
       title: 'WebGL no disponible',

@@ -14,6 +14,8 @@ import {
   PLAYER_CAR_KINDS,
 } from '../config/maps/kino';
 import { ACTIVE_LANGUAGE, LOCALE_KINO } from '../config/localeKino';
+import { BUSINESSES_1958 } from '../economy/catalog/businesses1958';
+import type { EconomySnapshot } from '../types/economy';
 import type { Language } from '../config/language';
 import type {
   AudioState,
@@ -49,6 +51,8 @@ export interface HudCallbacks {
   onToggleGarage?: () => void;
   onCycleQuality?: () => void;
   onUpdateGarage?: (garage: GarageConfig) => void;
+  /** Buys the business with this id from the pause ledger. */
+  onBuyBusiness?: (id: string) => void;
 }
 
 interface ListenerBinding {
@@ -271,6 +275,9 @@ export class HudController {
   // Overlay dynamic nodes
   private readonly pauseRadioBtn: HTMLButtonElement;
   private readonly pauseMuteBtn: HTMLButtonElement;
+  private pauseBusinessList: HTMLElement | null = null;
+  private pauseBusinessTitle: HTMLElement | null = null;
+  private lastEconomySignature = '';
   private passedNextMission: MissionId | null = null;
 
   private readonly passedReward: HTMLElement;
@@ -418,6 +425,42 @@ export class HudController {
     setHidden(this.garageOverlay, !open);
     if (open) {
       setHidden(this.pauseOverlay, true);
+    }
+  }
+
+  /** Refreshes the pause-menu business ledger (cash, ownership and pending income). */
+  public setEconomy(snapshot: EconomySnapshot): void {
+    const signature = `${snapshot.cashPesos}|${snapshot.businesses
+      .map((b) => `${b.id}:${b.owned ? Math.floor(b.pendingPesos) : 'locked'}`)
+      .join(',')}`;
+    if (signature === this.lastEconomySignature) {
+      return;
+    }
+    this.lastEconomySignature = signature;
+    if (this.pauseBusinessTitle) {
+      setText(
+        this.pauseBusinessTitle,
+        `${LOCALE_KINO.overlays.pause.businesses} · ${formatCop(snapshot.cashPesos)}`,
+      );
+    }
+    if (!this.pauseBusinessList) {
+      return;
+    }
+    this.pauseBusinessList.replaceChildren();
+    for (const state of snapshot.businesses) {
+      const def = BUSINESSES_1958.find((business) => business.id === state.id);
+      if (!def) continue;
+      const label = state.owned
+        ? `${def.name} · ${LOCALE_KINO.overlays.pause.businessOwned} · +$${Math.floor(state.pendingPesos)}`
+        : `${def.name} · $${def.costPesos}`;
+      const button = this.makeButton(
+        label,
+        'kv-btn kv-btn--ghost kv-business-btn',
+        `btn-business-${def.id}`,
+        () => this.callbacks.onBuyBusiness?.(def.id),
+      );
+      button.disabled = state.owned;
+      this.pauseBusinessList.appendChild(button);
     }
   }
 
@@ -1372,7 +1415,16 @@ export class HudController {
     );
 
     actions.append(resumeBtn, restartBtn, radioBtn, muteBtn, titleBtn);
-    modal.append(title, subtitle, mapCanvas, actions, this.buildLanguageToggle('pause'));
+
+    const businessSection = createEl('section', 'kv-pause-businesses', 'pause-businesses');
+    const businessTitle = createEl('h3', 'kv-pause-businesses-title');
+    businessTitle.textContent = LOCALE_KINO.overlays.pause.businesses;
+    const businessList = createEl('div', 'kv-pause-business-list');
+    businessSection.append(businessTitle, businessList);
+    this.pauseBusinessTitle = businessTitle;
+    this.pauseBusinessList = businessList;
+
+    modal.append(title, subtitle, mapCanvas, businessSection, actions, this.buildLanguageToggle('pause'));
     overlay.appendChild(modal);
 
     return { overlay, mapCanvas, radioBtn, muteBtn };
