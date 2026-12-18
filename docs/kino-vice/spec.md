@@ -50,6 +50,9 @@ Total: **53 missions**, one per year. Free roam between missions. The map is one
 terrain with era layers; the city changes at season boundaries, not every year.
 Businesses and the family fortune persist across generations.
 
+**Prequel:** *SOL DE PLOMO* (1954, Mateo Valenzuela, 53 missions) runs before
+the saga; see `sol-de-plomo-gdd.md` and `sol-de-plomo-missions.md`.
+
 ## 4. Season 1 (1958–1969)
 
 - Tomás and Rosa Ortega arrive in Kino with a truck, $800 and a baby on the way.

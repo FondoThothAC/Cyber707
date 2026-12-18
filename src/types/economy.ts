@@ -1,4 +1,13 @@
-export type BusinessKind = 'abarrotes' | 'taller' | 'cybercafe' | 'casino';
+export type BusinessKind =
+  | 'abarrotes'
+  | 'taller'
+  | 'cantina'
+  | 'gasolinera'
+  | 'sala_juego'
+  | 'cine'
+  | 'hotel'
+  | 'cybercafe'
+  | 'casino';
 
 export interface BusinessDef {
   readonly id: string;
