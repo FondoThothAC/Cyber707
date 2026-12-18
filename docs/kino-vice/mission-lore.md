@@ -1,10 +1,12 @@
 # KINO VICE — Mission lore
 
-> **Merged canon (2026-12-18):** the game tells two campaigns in one timeline:
-> **SOL DE PLOMO** (1954 prequel, Mateo Valenzuela, 53 missions) and the
-> **Ortega saga** (1958–2009, 53 missions) = **106 missions total**.
-> Prequel: `sol-de-plomo-gdd.md` + `sol-de-plomo-missions.md`.
-> Main saga: the tables below. Season 1 detail lives in `season-1-bible.md`.
+> **Merged canon (2026-12-18):** the game tells two campaigns in one timeline,
+> like GTA DLCs: **SOL DE PLOMO** (1954 prequel, Mateo Valenzuela, 53 missions)
+> and the **Ortega saga** (1958–2009, 53 missions) = **106 missions total**.
+> Each campaign has its own protagonist, era and save slot; both share the same
+> Sonora world and canon. Prequel: `sol-de-plomo-gdd.md` +
+> `sol-de-plomo-missions.md`. Main saga: the tables below. Season 1 detail lives
+> in `season-1-bible.md`.
 
 ## Main saga (1958–2009)
 

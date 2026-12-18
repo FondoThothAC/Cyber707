@@ -77,3 +77,4 @@ remaining art pass (comments/tests that still name Cali-era content).
 | 2026-12-13 | Businesses are era-gated; framework supports all, content per era. |
 | 2026-12-13 | Map is era-layered on one terrain; future seasons add layers. |
 | 2026-12-13 | First build: 1958–1960 vertical slice (3 missions, 2 businesses, 3 minigames). |
+| 2026-12-18 | Two DLC-style sagas: Sol de Plomo (1954 prequel) + Ortega saga (1958–2009), 106 missions. |
