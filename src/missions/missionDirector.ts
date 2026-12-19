@@ -9,7 +9,7 @@ import {
   evaluateDayNightLighting,
   formatClockHour,
 } from '../simulation/dayNightCycle';
-import { DEFAULT_GARAGE_CONFIG, KINO_MAP, PLAYER_CAR_KINDS } from '../config/maps/kino';
+import { CAR_PRICES, DEFAULT_GARAGE_CONFIG, KINO_MAP, PLAYER_CAR_KINDS, STARTER_CAR_KINDS } from '../config/maps/kino';
 import { LOCALE_KINO } from '../config/localeKino';
 import type {
   CharacterAvatarId,
@@ -99,6 +99,7 @@ function createDefaultRecords(): StorageRecords {
     totalCashCop: 0,
     preferredStation: 'radio_kino',
     muted: false,
+    ownedCars: [...STARTER_CAR_KINDS],
   };
 }
 
@@ -115,6 +116,7 @@ function cloneRecords(records: StorageRecords): StorageRecords {
       ? { voicesEnabled: records.voicesEnabled }
       : {}),
     ...(records.garage ? { garage: { ...records.garage } } : {}),
+    ...(records.ownedCars ? { ownedCars: [...records.ownedCars] } : {}),
   };
 }
 
@@ -213,6 +215,22 @@ function sanitizeRecords(raw: unknown): StorageRecords {
   const voicesEnabled = typeof raw.voicesEnabled === 'boolean' ? raw.voicesEnabled : undefined;
   const garage = isPlainObject(raw.garage) ? sanitizeGarageConfig(raw.garage) : undefined;
 
+  const ownedCars: PlayerCarKind[] = [];
+  if (Array.isArray(raw.ownedCars)) {
+    for (const entry of raw.ownedCars) {
+      if (
+        typeof entry === 'string' &&
+        VALID_PLAYER_CAR_KINDS.has(entry) &&
+        !ownedCars.includes(entry as PlayerCarKind)
+      ) {
+        ownedCars.push(entry as PlayerCarKind);
+      }
+    }
+  }
+  if (ownedCars.length === 0) {
+    ownedCars.push(...STARTER_CAR_KINDS);
+  }
+
   return {
     version: 1,
     bestTimes,
@@ -223,6 +241,7 @@ function sanitizeRecords(raw: unknown): StorageRecords {
     muted,
     ...(voicesEnabled !== undefined ? { voicesEnabled } : {}),
     ...(garage !== undefined ? { garage } : {}),
+    ownedCars,
   };
 }
 
@@ -456,6 +475,28 @@ export class MissionDirector {
 
   public getGarageConfig(): GarageConfig {
     return { ...(this.records.garage ?? DEFAULT_GARAGE_CONFIG) };
+  }
+
+  public getOwnedCars(): readonly PlayerCarKind[] {
+    return [...(this.records.ownedCars ?? STARTER_CAR_KINDS)];
+  }
+
+  /** Buys a car from the ledger. Returns false when it is already owned or too expensive. */
+  public purchaseCar(kind: PlayerCarKind): boolean {
+    const owned = this.records.ownedCars ?? [...STARTER_CAR_KINDS];
+    if (owned.includes(kind)) {
+      return true;
+    }
+    const price = CAR_PRICES[kind] ?? 0;
+    if (this.records.totalCashCop < price) {
+      return false;
+    }
+    this.records = this.storage.saveRecords({
+      ...this.records,
+      totalCashCop: this.records.totalCashCop - price,
+      ownedCars: [...owned, kind],
+    });
+    return true;
   }
 
   public saveGarageConfig(garage: GarageConfig): GarageConfig {

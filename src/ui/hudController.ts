@@ -10,6 +10,7 @@ import { KINO_INTERACTIVE_ZONES } from '../config/maps/kinoInteriors';
 import {
   KINO_BAKED_PIER,
   KINO_LAND_POLYGON,
+  CAR_PRICES,
   KINO_MAP,
   DEFAULT_GARAGE_CONFIG,
   PLAYER_CAR_KINDS,
@@ -485,6 +486,17 @@ export class HudController {
       );
       button.disabled = state.owned;
       this.pauseBusinessList.appendChild(button);
+    }
+  }
+
+  public setGarageEconomy(ownedCars: readonly PlayerCarKind[], cashPesos: number): void {
+    for (const [kind, button] of this.garageCarButtons) {
+      const price = CAR_PRICES[kind] ?? 0;
+      const owned = ownedCars.includes(kind);
+      const name = LOCALE_KINO.garage.cars[kind];
+      button.textContent = owned ? name : `${name} · $${price}`;
+      button.disabled = !owned && cashPesos < price;
+      button.dataset.owned = owned ? 'true' : 'false';
     }
   }
 

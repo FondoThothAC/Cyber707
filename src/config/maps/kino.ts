@@ -54,7 +54,41 @@ export const DEFAULT_GARAGE_CONFIG: GarageConfig = {
   outfit: 'norteno',
 };
 
-export const PLAYER_CAR_KINDS: readonly PlayerCarKind[] = ['renault4_turbo', 'willys_v8'];
+/** Every drivable car kind (garage catalog); starter cars are the free subset. */
+export const PLAYER_CAR_KINDS: readonly PlayerCarKind[] = [
+  'renault4_turbo',
+  'spark_gt_turbo',
+  'willys_v8',
+  'banshee',
+  'mazda_323_coupe',
+  'renault_18_gtx',
+  'chevrolet_sprint_turbo',
+  'chevrolet_monza',
+  'nissan_sentra_b13',
+  'chevette_turbo',
+  'renault_twingo',
+  'yamaha_rx115',
+  'yamaha_dt125',
+];
+
+/** Starter cars are free and owned from the beginning; the rest are bought in the garage. */
+export const CAR_PRICES: Readonly<Record<PlayerCarKind, number>> = {
+  renault4_turbo: 0,
+  willys_v8: 0,
+  spark_gt_turbo: 900,
+  banshee: 4500,
+  mazda_323_coupe: 1400,
+  renault_18_gtx: 1600,
+  chevrolet_sprint_turbo: 1800,
+  chevrolet_monza: 2000,
+  nissan_sentra_b13: 2200,
+  chevette_turbo: 1500,
+  renault_twingo: 1200,
+  yamaha_rx115: 700,
+  yamaha_dt125: 850,
+};
+
+export const STARTER_CAR_KINDS: readonly PlayerCarKind[] = ['renault4_turbo', 'willys_v8'];
 export const ROADBLOCK_ZONES: readonly RoadblockZone[] = [];
 
 export const KINO_LAND_POLYGON: readonly Vec2[] = KINO_BAKED_COASTLINE;

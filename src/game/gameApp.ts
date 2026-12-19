@@ -314,6 +314,10 @@ export class GameApp {
       this.map,
     );
     this.hud.setGarageConfig(this.garageConfig);
+    this.hud.setGarageEconomy(
+      this.missionDirector.getOwnedCars(),
+      this.missionDirector.getRecords().totalCashCop,
+    );
     this.hud.setEconomy(this.economy.getSnapshot());
 
     this.inputManager = new InputManager(
@@ -478,12 +482,21 @@ export class GameApp {
 
   public updateGarage(next: GarageConfig): void {
     this.audioEngine.unlock();
+    if (!this.missionDirector.getOwnedCars().includes(next.carKind)) {
+      if (!this.missionDirector.purchaseCar(next.carKind)) {
+        return;
+      }
+    }
     const saved = this.missionDirector.saveGarageConfig(next);
     this.garageConfig = saved;
     this.invalidateWorldSnapshot();
     this.world.applyGarageCar(saved.carKind, saved.paintHex, saved.neonHex);
     applyRendererGarageAppearance(this.worldRenderer, saved);
     this.hud.setGarageConfig(saved);
+    this.hud.setGarageEconomy(
+      this.missionDirector.getOwnedCars(),
+      this.missionDirector.getRecords().totalCashCop,
+    );
     this.renderPresentState(0);
   }
 
@@ -516,6 +529,10 @@ export class GameApp {
       this.inputManager.clearKeys();
       this.silenceAudioForFrozenState();
     }
+    this.hud.setGarageEconomy(
+      this.missionDirector.getOwnedCars(),
+      this.missionDirector.getRecords().totalCashCop,
+    );
     this.hud.setGarageOpen(true);
     this.renderPresentState(0);
   }

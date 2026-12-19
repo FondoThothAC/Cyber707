@@ -137,11 +137,14 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
   dirtRoadMat.map = dirtTextures.map;
   dirtRoadMat.bumpMap = dirtTextures.bumpMap;
   dirtRoadMat.roughnessMap = dirtTextures.roughnessMap;
+  const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0xcfc6b8, roughness: 0.92 });
   for (const road of map.roads) {
     const dx = road.end.x - road.start.x;
     const dz = road.end.z - road.start.z;
     const length = Math.hypot(dx, dz);
     if (length < 1) continue;
+    const nx = -dz / length;
+    const nz = dx / length;
     const isMainPaved =
       ('paved' in road && (road as { readonly paved?: boolean }).paved === true) ||
       road.width >= 11;
@@ -157,6 +160,25 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
     roadMesh.receiveShadow = true;
     roadMesh.userData.surfaceRole = isMainPaved ? 'asphalt' : 'terrain';
     group.add(roadMesh);
+
+    // Sidewalks (banquetas) flanking every street.
+    if (length >= 6) {
+      const sidewalkWidth = 1.7;
+      const sidewalkGeo = new THREE.PlaneGeometry(length, sidewalkWidth);
+      for (const side of [-1, 1] as const) {
+        const sidewalk = new THREE.Mesh(sidewalkGeo, sidewalkMat);
+        sidewalk.rotation.x = -Math.PI / 2;
+        sidewalk.rotation.z = -Math.atan2(dz, dx);
+        sidewalk.position.set(
+          (road.start.x + road.end.x) / 2 + nx * side * (road.width * 0.5 + sidewalkWidth * 0.5),
+          0.02,
+          (road.start.z + road.end.z) / 2 + nz * side * (road.width * 0.5 + sidewalkWidth * 0.5),
+        );
+        sidewalk.receiveShadow = true;
+        sidewalk.userData.surfaceRole = 'concrete';
+        group.add(sidewalk);
+      }
+    }
 
     if (isMainPaved) {
       const capGeo = new THREE.CircleGeometry(road.width * 0.5, 10);

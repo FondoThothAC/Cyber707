@@ -572,6 +572,8 @@ export interface StorageRecords {
   readonly muted: boolean;
   readonly voicesEnabled?: boolean;
   readonly garage?: GarageConfig;
+  /** Cars bought or granted to the player. */
+  readonly ownedCars?: readonly PlayerCarKind[];
 }
 
 export type QualityLevel = 'low' | 'medium' | 'high' | 'ultra';
