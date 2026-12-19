@@ -600,60 +600,64 @@ function main() {
     const uz = dz / len;
     const nx = -uz;
     const nz = ux;
-    const yaw = round3(-Math.atan2(dz, dx));
 
-    for (let dist = 14; dist <= len - 14; dist += 18) {
-      for (const side of [-1, 1]) {
-        const setback = seg.width * 0.5 + 8.5;
-        const cx = round2(seg.start.x + ux * dist + nx * side * setback);
-        const cz = round2(seg.start.z + uz * dist + nz * side * setback);
-        if (Math.abs(cx) > CLIP_X - 20 || Math.abs(cz) > CLIP_Z - 20) continue;
-        if (!pointInPolygon(cx, cz, landPolygon)) continue;
+    // Denser infill: rows every 9 m on both sides, front row at the curb, second row inland.
+    for (let dist = 8; dist <= len - 8; dist += 9) {
+      for (const row of [0, 1]) {
+        for (const side of [-1, 1]) {
+          // Front of the house (+Z local) faces the street.
+          const yaw = round3(Math.atan2(-nx * side, -nz * side));
+          const setback = seg.width * 0.5 + 7.5 + row * 15;
+          const cx = round2(seg.start.x + ux * dist + nx * side * setback);
+          const cz = round2(seg.start.z + uz * dist + nz * side * setback);
+          if (Math.abs(cx) > CLIP_X - 20 || Math.abs(cz) > CLIP_Z - 20) continue;
+          if (!pointInPolygon(cx, cz, landPolygon)) continue;
 
-        const r = seededHash(`infill_${seg.id}_${dist}_${side}`);
-        const w = round2(8.5 + r * 3.5);
-        const d = round2(7.0 + r * 2.5);
-        const rad = Math.hypot(w, d) * 0.5 + 2.0;
+          const r = seededHash(`infill_${seg.id}_${dist}_${side}_${row}`);
+          const w = round2(6.5 + r * 2.5);
+          const d = round2(5.5 + r * 2.0);
+          const rad = Math.hypot(w, d) * 0.5 + 0.8;
 
-        if (isOccupied(cx, cz, rad)) continue;
+          if (isOccupied(cx, cz, rad)) continue;
 
-        // Clear of all parks
-        let inPark = false;
-        for (const p of parks) {
-          if (Math.hypot(cx - p.x, cz - p.z) < Math.hypot(p.w, p.d) * 0.55 + rad) {
-            inPark = true;
-            break;
+          // Clear of all parks
+          let inPark = false;
+          for (const p of parks) {
+            if (Math.hypot(cx - p.x, cz - p.z) < Math.hypot(p.w, p.d) * 0.55 + rad) {
+              inPark = true;
+              break;
+            }
           }
-        }
-        if (inPark) continue;
+          if (inPark) continue;
 
-        // Clear of all roads
-        let onRoad = false;
-        for (const rd of roads) {
-          if (distToSegment(cx, cz, rd.start.x, rd.start.z, rd.end.x, rd.end.z) < rd.width * 0.5 + Math.max(w, d) * 0.55 + 1.5) {
-            onRoad = true;
-            break;
+          // Clear of all roads
+          let onRoad = false;
+          for (const rd of roads) {
+            if (distToSegment(cx, cz, rd.start.x, rd.start.z, rd.end.x, rd.end.z) < rd.width * 0.5 + Math.max(w, d) * 0.55 + 1.5) {
+              onRoad = true;
+              break;
+            }
           }
-        }
-        if (onRoad) continue;
+          if (onRoad) continue;
 
-        addOcc(cx, cz, rad);
-        const style = r < 0.35 ? 'block' : r < 0.7 ? 'stucco' : 'terracotta';
-        buildings.push({
-          id: `inf_h_${infillIdx++}`,
-          x: cx,
-          z: cz,
-          w,
-          h: round2(3.5 + r * 1.8),
-          d,
-          yaw,
-          category: 'house',
-          style,
-          colorHex: HOUSE_COLORS[Math.floor(r * HOUSE_COLORS.length)],
-          trimHex: HOUSE_TRIMS[Math.floor(r * HOUSE_TRIMS.length)],
-          colonia: classifyColonia(cx, cz),
-          source: 'infill',
-        });
+          addOcc(cx, cz, rad);
+          const style = r < 0.35 ? 'block' : r < 0.7 ? 'stucco' : 'terracotta';
+          buildings.push({
+            id: `inf_h_${infillIdx++}`,
+            x: cx,
+            z: cz,
+            w,
+            h: round2(3.5 + r * 1.8),
+            d,
+            yaw,
+            category: 'house',
+            style,
+            colorHex: HOUSE_COLORS[Math.floor(r * HOUSE_COLORS.length)],
+            trimHex: HOUSE_TRIMS[Math.floor(r * HOUSE_TRIMS.length)],
+            colonia: classifyColonia(cx, cz),
+            source: 'infill',
+          });
+        }
       }
     }
   }
