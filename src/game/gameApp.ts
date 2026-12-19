@@ -46,6 +46,12 @@ import {
 declare global {
   interface Window {
     readonly __KINO_VICE__?: GameDebugSnapshot;
+    /** Dev-only controls for Playwright and manual debugging (never in production builds). */
+    __KINO_DEBUG__?: {
+      teleport(x: number, z: number): void;
+      setWanted(stars: WantedLevel): void;
+      buyBusiness(id: string): boolean;
+    };
   }
 }
 
@@ -1123,10 +1129,18 @@ export class GameApp {
       enumerable: true,
       get: (): GameDebugSnapshot => this.getDebugSnapshot(),
     });
+    if (import.meta.env.DEV) {
+      window.__KINO_DEBUG__ = {
+        teleport: (x, z) => this.world.teleportPlayer(x, z),
+        setWanted: (stars) => this.world.setWantedStars(stars),
+        buyBusiness: (id) => this.buyBusiness(id),
+      };
+    }
   }
 
   private detachDebugHook(): void {
-    const win = window as { __KINO_VICE__?: GameDebugSnapshot };
+    const win = window as { __KINO_VICE__?: GameDebugSnapshot; __KINO_DEBUG__?: unknown };
     delete win.__KINO_VICE__;
+    delete win.__KINO_DEBUG__;
   }
 }

@@ -759,6 +759,22 @@ export class GameWorld {
     vehicle.wheelieAngle = 0;
   }
 
+  /** Moves the player (and the driven vehicle) to a position; used by dev tooling and tests. */
+  public teleportPlayer(x: number, z: number): void {
+    if (this.playerMode === 'driving') {
+      const vehicle = this.getActiveVehicle();
+      if (vehicle) {
+        vehicle.x = x;
+        vehicle.z = z;
+        this.syncPlayerFromVehicle(vehicle);
+        return;
+      }
+    }
+    this.playerX = x;
+    this.playerZ = z;
+    this.playerY = 0;
+  }
+
   private syncPlayerFromVehicle(vehicle: SimVehicle): void {
     this.playerX = vehicle.x;
     this.playerY = vehicle.y;
