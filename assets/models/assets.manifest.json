@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-18T23:53:01.805Z",
+  "license": "CC0-1.0",
+  "source": "https://kenney.nl",
+  "attribution": "Assets by Kenney (kenney.nl), CC0. Consider donating: https://kenney.nl/donate",
+  "packs": [
+    "train-kit",
+    "car-kit",
+    "watercraft-kit",
+    "nature-kit"
+  ],
+  "assets": [
+    {
+      "id": 73468,
+      "key": "train-locomotive-a",
+      "file": "train-kit/Models/GLB format/train-locomotive-a.glb",
+      "pack": "train-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "train-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 73434,
+      "key": "train-carriage-box",
+      "file": "train-kit/Models/GLB format/train-carriage-box.glb",
+      "pack": "train-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "train-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 73435,
+      "key": "train-carriage-coal",
+      "file": "train-kit/Models/GLB format/train-carriage-coal.glb",
+      "pack": "train-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "train-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 73425,
+      "key": "railroad-straight",
+      "file": "train-kit/Models/GLB format/railroad-straight.glb",
+      "pack": "train-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "train-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 8995,
+      "key": "sedan",
+      "file": "car-kit/Models/GLB format/sedan.glb",
+      "pack": "car-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "car-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 8991,
+      "key": "police",
+      "file": "car-kit/Models/GLB format/police.glb",
+      "pack": "car-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "car-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 8998,
+      "key": "taxi",
+      "file": "car-kit/Models/GLB format/taxi.glb",
+      "pack": "car-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "car-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 77673,
+      "key": "boat-fishing-small",
+      "file": "watercraft-kit/Models/GLB format/boat-fishing-small.glb",
+      "pack": "watercraft-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "watercraft-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 77682,
+      "key": "boat-speed-a",
+      "file": "watercraft-kit/Models/GLB format/boat-speed-a.glb",
+      "pack": "watercraft-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "watercraft-kit/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 42449,
+      "key": "cactus_short",
+      "file": "nature-kit_cactus_short.glb",
+      "pack": "nature-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false
+    },
+    {
+      "id": 42450,
+      "key": "cactus_tall",
+      "file": "nature-kit_cactus_tall.glb",
+      "pack": "nature-kit",
+      "width": null,
+      "height": null,
+      "role": null,
+      "style": null,
+      "animFrame": null,
+      "tileable": false
+    },
+    {
+      "id": 42471,
+      "key": "cliff_block_rock",
+      "file": "nature-kit_cliff_block_rock.glb",
+      "pack": "nature-kit",
+      "width": null,
+      "height": null,
+      "role": "tile",
+      "style": null,
+      "animFrame": null,
+      "tileable": false
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import {
   KINO_BUILDING_SPECS,
   KINO_CENSUS,
   KINO_MAP,
+  KINO_WORLD_HALF_SIZE,
+  KINO_ZONE_HALF_SIZE,
 } from '../../../src/config/maps/kino';
 import { buildRoadGraph, computeGpsRoute } from '../../../src/config/roadGraph';
 import { resolveCircleWorldCollision, stepOnFoot } from '../../../src/simulation/physics';
@@ -15,7 +17,8 @@ describe('KINO_MAP (1-to-1 Bahía de Kino in real meters)', () => {
   it('defines the 1:1 road network, 3000+ buildings, 12 parks, water physics, and connected roadGraph', () => {
     expect(KINO_MAP.id).toBe('kino');
     expect(KINO_MAP.hasRiver).toBe(false);
-    expect(KINO_MAP.worldHalfSize).toBe(1500);
+    expect(KINO_MAP.worldHalfSize).toBe(KINO_WORLD_HALF_SIZE);
+    expect(KINO_WORLD_HALF_SIZE).toBeGreaterThan(KINO_ZONE_HALF_SIZE);
     expect(KINO_MAP.roads.length).toBeGreaterThanOrEqual(350);
     expect(KINO_MAP.buildingColliders.length).toBe(KINO_BUILDING_SPECS.length);
     expect(KINO_MAP.buildingColliders.length).toBeGreaterThanOrEqual(3000);

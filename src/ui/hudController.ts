@@ -27,7 +27,6 @@ import type {
   MissionId,
   MissionSnapshot,
   PlayerCarKind,
-  PlayerSnapshot,
   QualityLevel,
   WorldSnapshot,
 } from '../types/game';
@@ -134,7 +133,17 @@ export function formatTurnCue(bearingDeltaRad: number | null | undefined): strin
   return rad > 0 ? LOCALE_KINO.hud.directionLeft : LOCALE_KINO.hud.directionRight;
 }
 
-function formatVehiclePrompt(player: PlayerSnapshot): string | null {
+function formatVehiclePrompt(world: WorldSnapshot): string | null {
+  const player = world.player;
+  if (player.ridingTrain) {
+    return LOCALE_KINO.hud.exitTrainPrompt;
+  }
+  const trainNearby = world.saltTrain?.cars.some(
+    (car) => Math.hypot(player.x - car.x, player.z - car.z) < 6,
+  );
+  if (trainNearby) {
+    return LOCALE_KINO.hud.boardTrainPrompt;
+  }
   if (player.mode === 'driving') {
     return player.activeVehicleKind && isTwoWheelerKind(player.activeVehicleKind)
       ? LOCALE_KINO.hud.exitMotorcyclePrompt
@@ -660,7 +669,7 @@ export class HudController {
     setText(this.cameraButton, LOCALE_KINO.cameraLabels[cameraMode]);
 
     // Bottom-center: vehicle-specific [F] prompt, drift combo & score badges, dialogue
-    const promptText = formatVehiclePrompt(world.player);
+    const promptText = formatVehiclePrompt(world);
     setHidden(this.vehiclePrompt, promptText === null);
     if (promptText !== null) {
       setText(this.vehiclePrompt, promptText);
@@ -1468,6 +1477,11 @@ export class HudController {
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
+
+    // Inland Sonora east of the Kino coastline (Costa Agrícola + Hermosillo).
+    const inlandX = toX(1490);
+    ctx.fillStyle = '#261b14';
+    ctx.fillRect(inlandX, 0, w - inlandX, h);
 
     // Parks
     for (const park of KINO_MAP.parks ?? []) {

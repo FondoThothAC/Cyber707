@@ -122,7 +122,11 @@ export type LandmarkId =
   | 'aroma_y_caffe'
   | 'pizzeria_luigi'
   | 'campo_colisio'
-  | 'playa_kino_nuevo';
+  | 'playa_kino_nuevo'
+  | 'estacion_central'
+  | 'estacion_calle_12'
+  | 'plaza_zaragoza'
+  | 'cerro_campana';
 
 export type ColliderKind = 'building' | 'landmark' | 'prop';
 
@@ -169,6 +173,20 @@ export interface PedestrianSnapshot {
   readonly fleeing: boolean;
   readonly shirtColorHex: number;
   readonly pantsColorHex: number;
+}
+
+/** One car of the Salinero train (locomotive or wagon) along its loop. */
+export interface SaltTrainCarSnapshot {
+  readonly id: string;
+  readonly x: number;
+  readonly z: number;
+  readonly heading: number;
+}
+
+export interface SaltTrainSnapshot {
+  readonly cars: readonly SaltTrainCarSnapshot[];
+  readonly distance: number;
+  readonly loopLength: number;
 }
 
 export interface Vec2 {
@@ -424,6 +442,8 @@ export interface PlayerSnapshot {
   readonly attackProgress?: number;
   readonly equippedItem?: string;
   readonly activeInteriorId?: string | null;
+  /** True while the player rides the Salinero train. */
+  readonly ridingTrain?: boolean;
 }
 
 export interface WorldSnapshot {
@@ -457,6 +477,7 @@ export interface WorldSnapshot {
   readonly glorietaDriftScore?: number;
   readonly hornActive?: boolean;
   readonly trafficLightPhase?: TrafficLightPhase;
+  readonly saltTrain?: SaltTrainSnapshot;
 }
 
 export interface ObjectiveSnapshot {

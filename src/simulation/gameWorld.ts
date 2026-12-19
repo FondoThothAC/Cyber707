@@ -19,8 +19,16 @@ import type {
 } from '../types/sandbox';
 import {
   KINO_MAP,
+  SALT_TRAIN_LOOP_BOUNDS,
   getDistrictAt,
 } from '../config/maps/kino';
+import {
+  advanceSaltTrain,
+  buildStadiumLoop,
+  computeSaltTrain,
+  SALT_TRAIN_SPEED_MPS,
+  type SaltTrainSnapshot,
+} from './saltTrain';
 import type {
   WorldMapConfig,
   InputState,
@@ -206,6 +214,15 @@ interface RewindFrame {
 
 const GLORIETA_DRIFT_RADIUS_METERS = 120;
 
+/** Shared Salinero loop (same bounds as the renderer's track). */
+const SALT_TRAIN_LOOP = buildStadiumLoop(
+  SALT_TRAIN_LOOP_BOUNDS.westX,
+  SALT_TRAIN_LOOP_BOUNDS.eastX,
+  SALT_TRAIN_LOOP_BOUNDS.midZ,
+  SALT_TRAIN_LOOP_BOUNDS.radius,
+);
+const SALT_TRAIN_BOARD_RADIUS_METERS = 5;
+
 export class GameWorld {
   private map: WorldMapConfig;
   private routeMap: ReadonlyMap<string, TrafficRoute>;
@@ -229,6 +246,8 @@ export class GameWorld {
   private vehicles: SimVehicle[] = [];
   private pedestrians: SimPedestrian[] = [];
   private wantedStars: WantedLevel = 0;
+  private saltTrainDistance = 0;
+  private ridingSaltTrainCar: number | null = null;
   private bustProgress = 0;
   private policeEvadeProgress = 0;
   private policeRamCooldownSeconds = 0;
@@ -539,6 +558,12 @@ export class GameWorld {
   public step(dt: number, input: InputState): Readonly<WorldSnapshot> {
     const clampedDt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.1);
     this.timeSeconds += clampedDt;
+    this.saltTrainDistance = advanceSaltTrain(
+      this.saltTrainDistance,
+      clampedDt,
+      SALT_TRAIN_LOOP.length,
+      SALT_TRAIN_SPEED_MPS,
+    );
     this.collisionImpact = 0;
     this.policeRamCooldownSeconds = Math.max(
       0,
@@ -561,6 +586,7 @@ export class GameWorld {
         };
       }
       this.stepPlayer(clampedDt, input);
+      this.followSaltTrain();
       this.survival = stepSurvival(this.survival, clampedDt, {
         isSwimming: this.playerMode === 'on_foot' && this.playerY < -0.15,
         isSprinting: input.boost,
@@ -628,6 +654,7 @@ export class GameWorld {
       attackProgress: this.playerAttackTimer > 0 ? 1 - this.playerAttackTimer / 0.38 : 0,
       equippedItem: this.equippedItem,
       activeInteriorId: this.activeInteriorId,
+      ridingTrain: this.ridingSaltTrainCar !== null,
     };
 
     return {
@@ -661,6 +688,7 @@ export class GameWorld {
       glorietaDriftScore: Math.round(this.glorietaDriftScore),
       hornActive: this.hornActive,
       trafficLightPhase: computeTrafficLightPhase(this.timeSeconds),
+      saltTrain: this.getSaltTrainSnapshot(),
     };
   }
 
@@ -734,8 +762,63 @@ export class GameWorld {
     return bestBanshee ?? nearestAny;
   }
 
+  private getSaltTrainSnapshot(): SaltTrainSnapshot {
+    return computeSaltTrain(SALT_TRAIN_LOOP, this.saltTrainDistance);
+  }
+
+  /** Keeps the rider glued to the boarded car while the train moves. */
+  private followSaltTrain(): void {
+    if (this.ridingSaltTrainCar === null) {
+      return;
+    }
+    const car = this.getSaltTrainSnapshot().cars[this.ridingSaltTrainCar];
+    if (!car) {
+      return;
+    }
+    this.playerX = car.x;
+    this.playerZ = car.z;
+    this.playerY = 2.2;
+    this.playerHeading = car.heading;
+    this.playerSpeedMps = SALT_TRAIN_SPEED_MPS;
+  }
+
+  /** [F] boards the nearest Salinero car (or a station platform) and [F] again hops off. */
+  private toggleSaltTrainRide(): boolean {
+    if (this.ridingSaltTrainCar !== null) {
+      const car = this.getSaltTrainSnapshot().cars[this.ridingSaltTrainCar];
+      this.ridingSaltTrainCar = null;
+      if (car) {
+        this.playerX = car.x + 6;
+        this.playerZ = car.z + 6;
+      }
+      this.playerY = 0;
+      this.playerSpeedMps = 0;
+      return true;
+    }
+    if (this.playerMode !== 'on_foot') {
+      return false;
+    }
+    const cars = this.getSaltTrainSnapshot().cars;
+    let boarded: number | null = null;
+    let bestDistance = SALT_TRAIN_BOARD_RADIUS_METERS;
+    cars.forEach((car, index) => {
+      const distance = Math.hypot(this.playerX - car.x, this.playerZ - car.z);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        boarded = index;
+      }
+    });
+    if (boarded === null) {
+      return false;
+    }
+    this.ridingSaltTrainCar = boarded;
+    return true;
+  }
+
   private handleInteractToggle(): void {
-    if (this.playerMode === 'on_foot') {
+    if (this.toggleSaltTrainRide()) {
+      return;
+    }    if (this.playerMode === 'on_foot') {
       const target = this.findEnterableVehicle();
       if (!target) {
         return;

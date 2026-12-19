@@ -131,6 +131,8 @@ export const LOCALE_KINO_ES = {
     enterVehiclePrompt: '[F] Subir al vehículo',
     exitVehiclePrompt: '[F] Bajar del vehículo',
     exitMotorcyclePrompt: '[F] Bajar de la moto',
+    boardTrainPrompt: '[F] Subir al tren',
+    exitTrainPrompt: '[F] Bajar del tren',
     enterNamedVehicle: (name: string) => `[F] Subir a ${name}`,
     hijackNamedVehicle: (name: string) => `[F] Quitar ${name}`,
     hornHint: '[H] Claxon',
@@ -249,6 +251,10 @@ export const LOCALE_KINO_ES = {
     pizzeria_luigi: "Luigi's Pizza",
     campo_colisio: 'Campo de Colisio',
     playa_kino_nuevo: 'Playa Kino Nuevo',
+    estacion_central: 'Estación Central',
+    estacion_calle_12: 'Estación Calle 12',
+    plaza_zaragoza: 'Plaza Zaragoza',
+    cerro_campana: 'Cerro de la Campana',
   } as Readonly<Record<LandmarkId, string>>,
 
   vehicleNames: {

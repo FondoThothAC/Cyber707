@@ -99,6 +99,8 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
     enterVehiclePrompt: '[F] Enter vehicle',
     exitVehiclePrompt: '[F] Exit vehicle',
     exitMotorcyclePrompt: '[F] Get off the bike',
+    boardTrainPrompt: '[F] Board the train',
+    exitTrainPrompt: '[F] Get off the train',
     enterNamedVehicle: (name: string) => `[F] Get into ${name}`,
     hijackNamedVehicle: (name: string) => `[F] Take ${name}`,
     hornHint: '[H] Horn',
@@ -217,6 +219,10 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
     pizzeria_luigi: "Luigi's Pizza",
     campo_colisio: 'Colisio Field',
     playa_kino_nuevo: 'Kino Nuevo Beach',
+    estacion_central: 'Central Station',
+    estacion_calle_12: 'Calle 12 Station',
+    plaza_zaragoza: 'Zaragoza Square',
+    cerro_campana: 'Campana Hill',
   },
 
   vehicleNames: {

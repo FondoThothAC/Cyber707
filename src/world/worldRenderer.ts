@@ -14,7 +14,7 @@ import {
   buildKinoInteriorRoom,
   createInteriorDoorMarkers,
 } from './kinoInteriors3D';
-import { stepKinoTrain } from './kinoTransports3D';
+import { stepSaltTrainVisual } from './kinoTransports3D';
 import { evaluateDayNightLighting } from '../simulation/dayNightCycle';
 import {
   KINO_MAP,
@@ -51,6 +51,7 @@ import {
   CHOLADO_STAND_SPECS,
   type BuiltKinoWorld,
 } from './kinoWorld';
+import { attachKenneyScenery } from './kenneyModels';
 import {
   buildAmbientRoleSpots,
   CHARACTER_HIDE_DISTANCE_METERS,
@@ -757,6 +758,7 @@ export class WorldRenderer {
   private lastBeaconColorHex = -1;
   private worldAssetsLoaded = false;
   private disposed = false;
+  private kenneySceneryAttached = false;
 
   constructor(canvas: HTMLCanvasElement, map: WorldMapConfig = KINO_MAP) {
     this.map = map;
@@ -1120,7 +1122,7 @@ export class WorldRenderer {
       }
     }
     if (this.kinoWorldGroup.train && activeInteriorId === null) {
-      stepKinoTrain(this.kinoWorldGroup.train, this.elapsedSeconds);
+      stepSaltTrainVisual(this.kinoWorldGroup.train, world.saltTrain);
     }
     this.syncPlayer(world, mission, safeDt);
     this.syncVehicles(world.vehicles, activePlayerVehicleId, safeDt);
@@ -1346,6 +1348,12 @@ export class WorldRenderer {
     }
 
     applyPhotographicAssets(this.worldGroup, assets.textures);
+    if (!this.kenneySceneryAttached) {
+      this.kenneySceneryAttached = true;
+      void attachKenneyScenery(this.worldGroup).catch(() => {
+        this.kenneySceneryAttached = false;
+      });
+    }
     if (this.currentTimeOfDay === 'night') {
       setWorldNightLighting(this.worldGroup, this.waterMesh, 'night');
     }

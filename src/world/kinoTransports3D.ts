@@ -1,61 +1,87 @@
 /**
  * Procedural 3D Sonoran 1958 transports for Bahía de Kino <-> Hillo:
- * - Ferrocarril del Pacífico rail line + moving locomotive & ore/passenger cars
+ * - Salinero rail loop (Kino pier <-> Hermosillo) + moving locomotive & 4 wagons
  * - Quarter-horse & donkey models, wooden horse-drawn carts
  * - Wooden fishing pangas docked along Muelle Bahía de Kino
  */
 
 import * as THREE from 'three';
-import { KINO_BAKED_PIER } from '../config/maps/kino';
+import { KINO_BAKED_PIER, SALT_TRAIN_LOOP_BOUNDS } from '../config/maps/kino';
+import {
+  buildStadiumLoop,
+  sampleSaltTrainPath,
+  type SaltTrainPath,
+  type SaltTrainSnapshot,
+} from '../simulation/saltTrain';
 
 export interface BuiltKinoTrain {
   readonly group: THREE.Group;
-  readonly railZ: number;
-  readonly minX: number;
-  readonly maxX: number;
+  readonly cars: readonly THREE.Group[];
+  readonly path: SaltTrainPath;
 }
 
 export function buildRailLineAndTrain(): { readonly railGroup: THREE.Group; readonly train: BuiltKinoTrain } {
   const railGroup = new THREE.Group();
-  railGroup.name = 'kino_hillo_rail_line';
+  railGroup.name = 'salineros_rail_line';
 
-  // Rail line runs E-W north of Carr. 100 connecting Kino corridor -> Hillo
-  const railZ = -580;
-  const minX = -1400;
-  const maxX = 1400;
-  const span = maxX - minX;
+  const path = buildStadiumLoop(
+    SALT_TRAIN_LOOP_BOUNDS.westX,
+    SALT_TRAIN_LOOP_BOUNDS.eastX,
+    SALT_TRAIN_LOOP_BOUNDS.midZ,
+    SALT_TRAIN_LOOP_BOUNDS.radius,
+  );
 
   const gravelMat = new THREE.MeshStandardMaterial({ color: 0x7c746a, roughness: 0.96 });
-  const ballast = new THREE.Mesh(new THREE.BoxGeometry(span, 0.16, 4.6), gravelMat);
-  ballast.position.set(0, 0.08, railZ);
-  ballast.receiveShadow = true;
-  railGroup.add(ballast);
-
   const steelMat = new THREE.MeshStandardMaterial({ color: 0x4a5568, roughness: 0.4, metalness: 0.7 });
-  for (const rz of [-0.75, 0.75]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(span, 0.14, 0.12), steelMat);
-    rail.position.set(0, 0.22, railZ + rz);
-    railGroup.add(rail);
+
+  // Ballast + twin rails along every segment of the loop.
+  for (let i = 0; i < path.points.length; i += 1) {
+    const start = path.points[i]!;
+    const end = path.points[(i + 1) % path.points.length]!;
+    const dx = end.x - start.x;
+    const dz = end.z - start.z;
+    const length = Math.hypot(dx, dz);
+    if (length < 0.01) continue;
+    const midX = (start.x + end.x) / 2;
+    const midZ = (start.z + end.z) / 2;
+    const yaw = -Math.atan2(dz, dx);
+    const nx = -dz / length;
+    const nz = dx / length;
+
+    const ballast = new THREE.Mesh(new THREE.BoxGeometry(length, 0.16, 4.6), gravelMat);
+    ballast.position.set(midX, 0.08, midZ);
+    ballast.rotation.y = yaw;
+    ballast.receiveShadow = true;
+    railGroup.add(ballast);
+
+    for (const offset of [-0.75, 0.75]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.14, 0.12), steelMat);
+      rail.position.set(midX + nx * offset, 0.22, midZ + nz * offset);
+      rail.rotation.y = yaw;
+      railGroup.add(rail);
+    }
   }
 
-  // Wooden sleepers (durmientes) instanced along the 2.8 km track
-  const tieCount = 700;
+  // Wooden sleepers (durmientes) instanced along the whole loop.
+  const tieStep = 2.4;
+  const tieCount = Math.max(1, Math.floor(path.length / tieStep));
   const tieGeo = new THREE.BoxGeometry(0.28, 0.1, 2.4);
   const tieMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.92 });
   const ties = new THREE.InstancedMesh(tieGeo, tieMat, tieCount);
   const dummy = new THREE.Object3D();
   for (let i = 0; i < tieCount; i += 1) {
-    dummy.position.set(minX + (i / tieCount) * span, 0.15, railZ);
+    const sample = sampleSaltTrainPath(path, i * tieStep);
+    dummy.position.set(sample.x, 0.15, sample.z);
+    dummy.rotation.set(0, sample.heading + Math.PI / 2, 0);
     dummy.updateMatrix();
     ties.setMatrixAt(i, dummy.matrix);
   }
   ties.instanceMatrix.needsUpdate = true;
   railGroup.add(ties);
 
-  // Moving 1956 Diesel-Electric Locomotive + 3 cars
+  // Locomotive + 4 wagons as independent groups so each follows its own car sample.
   const trainGroup = new THREE.Group();
-  trainGroup.name = 'tren_pacifico_hillo';
-  trainGroup.position.set(0, 0.25, railZ);
+  trainGroup.name = 'tren_salinero';
 
   const locoMat = new THREE.MeshStandardMaterial({ color: 0x2f3e46, roughness: 0.55, metalness: 0.3 });
   const stripeMat = new THREE.MeshStandardMaterial({ color: 0xc9972c, roughness: 0.45 });
@@ -63,42 +89,64 @@ export function buildRailLineAndTrain(): { readonly railGroup: THREE.Group; read
   const carMat = new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.8 });
   const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 0.9 });
 
-  // Locomotive body + cab + headlight
-  const loco = new THREE.Mesh(new THREE.BoxGeometry(15, 3.6, 3.0), locoMat);
-  loco.position.set(0, 2.2, 0);
-  loco.castShadow = true;
-  trainGroup.add(loco);
+  const cars: THREE.Group[] = [];
+  for (let i = 0; i <= 4; i += 1) {
+    const car = new THREE.Group();
+    car.name = i === 0 ? 'salineros_locomotive' : `salineros_wagon_${i}`;
 
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(15.1, 0.5, 3.08), stripeMat);
-  stripe.position.set(0, 2.0, 0);
-  trainGroup.add(stripe);
+    if (i === 0) {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(15, 3.6, 3.0), locoMat);
+      body.position.y = 2.2;
+      body.castShadow = true;
+      car.add(body);
 
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.1, 2.9), roofMat);
-  cab.position.set(-4.2, 4.4, 0);
-  trainGroup.add(cab);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(15.1, 0.5, 3.08), stripeMat);
+      stripe.position.y = 2.0;
+      car.add(stripe);
 
-  const headlight = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 8), lampMat);
-  headlight.rotation.z = Math.PI / 2;
-  headlight.position.set(7.55, 2.8, 0);
-  trainGroup.add(headlight);
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.1, 2.9), roofMat);
+      cab.position.set(-4.2, 4.4, 0);
+      car.add(cab);
 
-  // 3 trailing ore/passenger cars
-  for (let i = 1; i <= 3; i += 1) {
-    const car = new THREE.Mesh(new THREE.BoxGeometry(13.5, 3.0, 2.85), i === 1 ? locoMat : carMat);
-    car.position.set(-i * 15.5, 2.0, 0);
-    car.castShadow = true;
+      const headlight = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 8), lampMat);
+      headlight.rotation.z = Math.PI / 2;
+      headlight.position.set(7.55, 2.8, 0);
+      car.add(headlight);
+    } else {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(13.5, 3.0, 2.85), i === 1 ? locoMat : carMat);
+      body.position.y = 2.0;
+      body.castShadow = true;
+      car.add(body);
+
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(13.7, 0.25, 3.0), roofMat);
+      roof.position.y = 3.6;
+      car.add(roof);
+    }
+
+    cars.push(car);
     trainGroup.add(car);
   }
 
   railGroup.add(trainGroup);
-  return { railGroup, train: { group: trainGroup, railZ, minX, maxX } };
+  return { railGroup, train: { group: trainGroup, cars, path } };
 }
 
-export function stepKinoTrain(train: BuiltKinoTrain, elapsedSeconds: number): void {
-  const speedMps = 22; // ~80 km/h
-  const span = train.maxX - train.minX;
-  const dist = (elapsedSeconds * speedMps) % span;
-  train.group.position.x = train.minX + dist;
+/** Places every car of the train on its sample of the loop. */
+export function stepSaltTrainVisual(
+  train: BuiltKinoTrain,
+  snapshot: SaltTrainSnapshot | undefined,
+): void {
+  if (!snapshot) {
+    return;
+  }
+  snapshot.cars.forEach((car, index) => {
+    const group = train.cars[index];
+    if (!group) {
+      return;
+    }
+    group.position.set(car.x, 0.25, car.z);
+    group.rotation.y = car.heading - Math.PI / 2;
+  });
 }
 
 function buildHorseOrDonkey(colorHex: number, scale: number): THREE.Group {

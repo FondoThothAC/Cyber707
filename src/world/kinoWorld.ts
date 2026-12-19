@@ -3,6 +3,7 @@ import { KINO_BAKED_PIER, KINO_LAND_POLYGON } from '../config/maps/kino';
 import type { TimeOfDay, TrafficLightPhase, WorldMapConfig } from '../types/game';
 import type { LoadedWorldTextureSets, PhotoPbrMaterialMaps } from './assetLoader';
 import { buildKinoDistricts } from './districts/kinoDistricts';
+import { buildCostaZone, buildHermosilloZone } from './districts/hermosilloZone';
 import { buildKinoCityProps } from './districts/kinoCityProps';
 import { buildKinoBusinessMarkers } from './districts/kinoBusinessMarkers';
 import {
@@ -28,7 +29,7 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
   group.name = 'kino_world';
 
   // 1. Mar de Cortés ocean plane at y = -0.22 (sized for 3 km x 3 km 1:1 world)
-  const waterGeo = new THREE.PlaneGeometry(6800, 6800);
+  const waterGeo = new THREE.PlaneGeometry(9000, 9000);
   const waterMat = new THREE.MeshStandardMaterial({
     color: 0x0c6e91,
     emissive: 0x053447,
@@ -139,6 +140,14 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
   // 5b. Modular street furniture and business signs (Kenney city-kit inspired, procedural)
   group.add(buildKinoCityProps());
   group.add(buildKinoBusinessMarkers());
+
+  // Seamless east corridor (Costa Agrícola) and Hermosillo urban zone.
+  group.add(buildCostaZone());
+  group.add(buildHermosilloZone());
+
+  // 5c. Seamless east corridor and Hermosillo urban zone
+  group.add(buildCostaZone());
+  group.add(buildHermosilloZone());
 
   // 6. Ferrocarril Kino <-> Hillo rail line + moving train + horses, donkeys, carts & pangas
   const { railGroup, train } = buildRailLineAndTrain();

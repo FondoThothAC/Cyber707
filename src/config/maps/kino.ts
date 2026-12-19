@@ -3,6 +3,7 @@ import type {
   GarageConfig,
   PlayerCarKind,
   RoadblockZone,
+  RoadSegment,
   Vec2,
   WorldMapConfig,
 } from '../../types/game';
@@ -21,8 +22,19 @@ import {
  * centered on 28.825693, -111.939444 (Kino Nuevo, Colisio, Artesanos, Alcatraz, Centro, Las Fuentes, La Cruz).
  * 100% offline: all geodata is baked into kinoBakedData.ts at build time.
  */
-export const KINO_WORLD_HALF_SIZE = 1500;
+export const KINO_ZONE_HALF_SIZE = 1500;
+/** The world is seamless and asymmetric: Kino in the west, the Costa in the middle, Hermosillo east. */
+export const KINO_WORLD_HALF_SIZE = 4200;
 export const WORLD_HALF_SIZE = KINO_WORLD_HALF_SIZE;
+export const HERMOSILLO_STATION = { x: 3040, z: 600 } as const;
+export const CERRO_DE_LA_CAMPANA = { x: 3900, z: 1000, radius: 260, height: 60 } as const;
+export const COSTA_CALLE_12 = { x: 2200, z: 600 } as const;
+export const SALT_TRAIN_LOOP_BOUNDS = { westX: -219, eastX: 3040, midZ: 560, radius: 40 } as const;
+export const SALT_TRAIN_STATIONS = [
+  { id: 'terminal_kino', name: 'Terminal Kino Viejo', x: -219, z: 600 },
+  { id: 'estacion_calle_12', name: 'Estación Calle 12', x: 2200, z: 600 },
+  { id: 'estacion_central', name: 'Estación Central de Hermosillo', x: 3040, z: 600 },
+] as const;
 export { KINO_BAKED_PARKS, KINO_BAKED_PIER, KINO_CENSUS };
 
 export const DEFAULT_GARAGE_CONFIG: GarageConfig = {
@@ -62,6 +74,10 @@ export function isPointInRiver(x: number, z: number): boolean {
   if (isPointOnKinoPier(x, z)) {
     return false;
   }
+  // East of the Kino coastline the region is inland Sonora (Costa + Hermosillo), not sea.
+  if (x > 1490) {
+    return false;
+  }
   let inside = false;
   for (let i = 0, j = KINO_LAND_POLYGON.length - 1; i < KINO_LAND_POLYGON.length; j = i++) {
     const xi = KINO_LAND_POLYGON[i]!.x;
@@ -77,6 +93,8 @@ export function isPointInRiver(x: number, z: number): boolean {
 }
 
 export function getDistrictAt(x: number, z: number): string {
+  if (x > 2950) return 'Hermosillo Centro';
+  if (x > 1450) return 'Costa Agrícola';
   if (x < -700) return 'Kino Nuevo';
   if (z < -170 && x < 280) return 'Colisio';
   if (x > 600 && z < 400) return 'Las Fuentes';
@@ -90,12 +108,24 @@ export function isPointOnBridge(_x: number, _z: number): boolean {
   return false;
 }
 
-export function getTerrainElevation(_x: number, _z: number): number {
-  return 0;
+export function getTerrainElevation(x: number, z: number): number {
+  return cerroElevation(x, z);
 }
 
-export function getWalkableGroundHeight(_x: number, _z: number): number {
-  return 0.015;
+export function getWalkableGroundHeight(x: number, z: number): number {
+  return 0.015 + cerroElevation(x, z);
+}
+
+/** Smooth cone for the Cerro de la Campana in Hermosillo. */
+function cerroElevation(x: number, z: number): number {
+  const dx = x - CERRO_DE_LA_CAMPANA.x;
+  const dz = z - CERRO_DE_LA_CAMPANA.z;
+  const distance = Math.hypot(dx, dz);
+  if (distance >= CERRO_DE_LA_CAMPANA.radius) {
+    return 0;
+  }
+  const t = 1 - distance / CERRO_DE_LA_CAMPANA.radius;
+  return CERRO_DE_LA_CAMPANA.height * t * t * (3 - 2 * t);
 }
 
 // Player spawns on the open malecón approach, facing town so the chase camera stays clear of buildings
@@ -140,6 +170,28 @@ const BUILDING_COLLIDERS: readonly AabbCollider[] = KINO_BUILDING_SPECS.map((b) 
     halfD,
   };
 });
+
+const REGIONAL_ROADS: readonly RoadSegment[] = [
+  // Carretera 100: Bahía de Kino -> Hermosillo (paved / dirt / paved)
+  { id: 'carretera_100_w', name: 'Carretera 100', start: { x: 1200, z: 800 }, end: { x: 2000, z: 800 }, width: 11 },
+  { id: 'carretera_100_dirt', name: 'Carretera 100 (terracería)', start: { x: 2000, z: 800 }, end: { x: 2300, z: 800 }, width: 9 },
+  { id: 'carretera_100_e', name: 'Carretera 100', start: { x: 2300, z: 800 }, end: { x: 2950, z: 800 }, width: 11 },
+  // Hermosillo urban grid: 5 avenues x 7 streets
+  ...Array.from({ length: 5 }, (_, i) => ({
+    id: `hermosillo_av_${i}`,
+    name: `Avenida ${i + 1}`,
+    start: { x: 3100 + i * 200, z: 200 },
+    end: { x: 3100 + i * 200, z: 1400 },
+    width: 9,
+  })),
+  ...Array.from({ length: 7 }, (_, j) => ({
+    id: `hermosillo_calle_${j}`,
+    name: `Calle ${j + 1}`,
+    start: { x: 3100, z: 200 + j * 200 },
+    end: { x: 3900, z: 200 + j * 200 },
+    width: 9,
+  })),
+];
 
 export const KINO_MAP: WorldMapConfig = {
   id: 'kino',
@@ -228,8 +280,56 @@ export const KINO_MAP: WorldMapConfig = {
       footprintHalfX: 5,
       footprintHalfZ: 5,
     },
+    {
+      id: 'estacion_central',
+      name: 'Estación Central de Hermosillo',
+      district: 'Hermosillo Centro',
+      position: { x: HERMOSILLO_STATION.x, z: HERMOSILLO_STATION.z },
+      elevation: 0,
+      discoveryRadius: 40,
+      colorHex: 0xc9972c,
+      accentHex: 0x2f3e46,
+      footprintHalfX: 6,
+      footprintHalfZ: 6,
+    },
+    {
+      id: 'estacion_calle_12',
+      name: 'Estación Intermedia Calle 12',
+      district: 'Costa Agrícola',
+      position: { x: COSTA_CALLE_12.x, z: COSTA_CALLE_12.z },
+      elevation: 0,
+      discoveryRadius: 34,
+      colorHex: 0x8b6343,
+      accentHex: 0xe3cca6,
+      footprintHalfX: 5,
+      footprintHalfZ: 5,
+    },
+    {
+      id: 'plaza_zaragoza',
+      name: 'Plaza Zaragoza',
+      district: 'Hermosillo Centro',
+      position: { x: 3500, z: 800 },
+      elevation: 0,
+      discoveryRadius: 38,
+      colorHex: 0xf5ecd9,
+      accentHex: 0xb3282b,
+      footprintHalfX: 6,
+      footprintHalfZ: 6,
+    },
+    {
+      id: 'cerro_campana',
+      name: 'Cerro de la Campana',
+      district: 'Hermosillo Norte',
+      position: { x: CERRO_DE_LA_CAMPANA.x, z: CERRO_DE_LA_CAMPANA.z },
+      elevation: CERRO_DE_LA_CAMPANA.height,
+      discoveryRadius: 60,
+      colorHex: 0xa67c52,
+      accentHex: 0x4d7c4a,
+      footprintHalfX: 8,
+      footprintHalfZ: 8,
+    },
   ],
-  roads: KINO_BAKED_ROADS,
+  roads: [...KINO_BAKED_ROADS, ...REGIONAL_ROADS],
   parks: KINO_BAKED_PARKS,
   buildingColliders: BUILDING_COLLIDERS,
   propColliders: [
@@ -263,6 +363,9 @@ export const KINO_MAP: WorldMapConfig = {
     { x: -220, z: -400, heading: Math.PI / 4 },
     { x: 650, z: -60, heading: Math.PI },
     { x: -500, z: -90, heading: -Math.PI / 2 },
+    { x: 2200, z: 820, heading: 0 },
+    { x: 3050, z: 560, heading: Math.PI / 2 },
+    { x: 3500, z: 820, heading: -Math.PI / 2 },
   ],
   trafficRoutes: [
     {
@@ -348,6 +451,27 @@ export const KINO_MAP: WorldMapConfig = {
       speedMps: 11.5,
       colorHex: 0xd69e2e,
       waypoints: [{ x: 180, z: 620 }, { x: 560, z: 980 }, { x: 640, z: 1060 }, { x: 260, z: 700 }],
+    },
+    {
+      id: 'regional_100_east',
+      vehicleKind: 'willys_v8',
+      speedMps: 14,
+      colorHex: 0x5c6b57,
+      waypoints: [{ x: 1300, z: 800 }, { x: 2900, z: 800 }],
+    },
+    {
+      id: 'regional_100_west',
+      vehicleKind: 'renault4_turbo',
+      speedMps: 14,
+      colorHex: 0xc26d38,
+      waypoints: [{ x: 2850, z: 812 }, { x: 1350, z: 812 }],
+    },
+    {
+      id: 'hermosillo_plaza_loop',
+      vehicleKind: 'taxi',
+      speedMps: 10,
+      colorHex: 0xd69e2e,
+      waypoints: [{ x: 3150, z: 400 }, { x: 3850, z: 400 }, { x: 3850, z: 1200 }, { x: 3150, z: 1200 }],
     },
   ],
   parkedVehicles: [

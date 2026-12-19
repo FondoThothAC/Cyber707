@@ -88,6 +88,10 @@ const LANDMARK_CODES: Readonly<Record<LandmarkId, string>> = {
   pizzeria_luigi: 'PL',
   campo_colisio: 'CC',
   playa_kino_nuevo: 'PK',
+  estacion_central: 'EC',
+  estacion_calle_12: 'C1',
+  plaza_zaragoza: 'PZ',
+  cerro_campana: 'CM',
 };
 
 const MAP_PADDING_PX = 8;
@@ -225,6 +229,11 @@ export class MinimapRenderer {
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.restore();
+
+      // Inland Sonora east of the Kino coastline (Costa Agrícola + Hermosillo).
+      const inlandX = proj.toX(1490);
+      ctx.fillStyle = this.palette.surface;
+      ctx.fillRect(inlandX, 0, width - inlandX, height);
 
       // Muelle Bahía de Kino pier on minimap
       ctx.strokeStyle = '#d4a373';
