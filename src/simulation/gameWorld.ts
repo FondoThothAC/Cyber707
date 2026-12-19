@@ -587,6 +587,7 @@ export class GameWorld {
       }
       this.stepPlayer(clampedDt, input);
       this.followSaltTrain();
+      this.tryLandOnSaltTrain();
       this.survival = stepSurvival(this.survival, clampedDt, {
         isSwimming: this.playerMode === 'on_foot' && this.playerY < -0.15,
         isSprinting: input.boost,
@@ -780,6 +781,31 @@ export class GameWorld {
     this.playerY = 2.2;
     this.playerHeading = car.heading;
     this.playerSpeedMps = SALT_TRAIN_SPEED_MPS;
+  }
+
+  /** Landing on a moving wagon while airborne boards it automatically. */
+  private tryLandOnSaltTrain(): void {
+    if (this.ridingSaltTrainCar !== null || this.playerMode !== 'on_foot') {
+      return;
+    }
+    if (this.playerJumpState.isGrounded) {
+      return;
+    }
+    const cars = this.getSaltTrainSnapshot().cars;
+    let boarded: number | null = null;
+    let bestDistance = 3.4;
+    cars.forEach((car, index) => {
+      const distance = Math.hypot(this.playerX - car.x, this.playerZ - car.z);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        boarded = index;
+      }
+    });
+    if (boarded === null) {
+      return;
+    }
+    this.ridingSaltTrainCar = boarded;
+    this.playerY = 2.2;
   }
 
   /** [F] boards the nearest Salinero car (or a station platform) and [F] again hops off. */

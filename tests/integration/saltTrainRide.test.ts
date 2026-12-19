@@ -53,4 +53,23 @@ describe('Salinero train ride', () => {
     expect(snapshot?.cars[0]?.id).toBe('locomotive');
     expect(snapshot?.loopLength).toBeGreaterThan(1000);
   });
+
+  it('boards a moving wagon by jumping onto it', () => {
+    const world = new GameWorld(KINO_MAP);
+    world.reset();
+    const car = world.getSnapshot().saltTrain?.cars[0];
+    expect(car).toBeDefined();
+    if (!car) return;
+
+    world.reset({
+      spawn: { x: car.x, z: car.z, heading: 0 },
+      carSpawn: { x: car.x + 30, z: car.z + 30, heading: 0 },
+      startInVehicle: false,
+    });
+
+    // Jump (leaves the ground), then land next to the passing wagon.
+    world.step(1 / 60, { ...IDLE_INPUT, jumpPressed: true });
+    world.step(1 / 60, IDLE_INPUT);
+    expect(world.getSnapshot().player.ridingTrain).toBe(true);
+  });
 });
