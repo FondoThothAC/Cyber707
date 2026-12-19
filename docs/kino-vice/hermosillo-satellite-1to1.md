@@ -1,0 +1,46 @@
+# Hermosillo 1:1 satellite and map cross-check
+
+Real satellite sectors: `docs/kino-vice/evidence/satellite/hermosillo/ring0|ring1/`
+(manifest with every bbox in `.../hermosillo/manifest.json`).
+Our world: `docs/kino-vice/evidence/aerial/hermosillo.png`.
+Plan and API budget: `docs/kino-vice/hermosillo-imagery-plan.md`.
+
+## API budget used (2026-12-18)
+
+| Source | Requests | Notes |
+|---|---:|---|
+| Esri World Imagery | 9 | Ring 0 (centre) = 1, ring 1 = 8. Cached in the manifest; reruns skip them. |
+| Mapillary | 90 images | Already saved in `evidence/streetview/hermosillo/mapillary/`. No new calls made. |
+| Google Street View | 0 | Billing disabled; skipped automatically. |
+| OSM maps | 0 online | Extract already baked 1:1. |
+
+## Ring 0 (centre sector, 1.2 km)
+
+What the real satellite shows: a dense grid of attached low-rise blocks with
+interior patios, two diagonal avenues, a circular plaza with trees, a large
+park, the baseball stadium on the west edge and a highway interchange at the
+north edge.
+
+What the baked world has (from `hermosilloBakedData.json`):
+
+| Feature | Baked | Satellite | Verdict |
+|---|---|---:|---|
+| Buildings | 1,844 | dense low-rise fabric | matches in scale |
+| Estimated floors | 1,249 × 1 floor, 595 × 2 floors (max 7.4 m) | overwhelmingly 1–2 storeys | matches |
+| Road segments | 670 | grid + diagonals | matches topology |
+| Parks / plazas | 79 (Plaza Zaragoza, Hidalgo, Catedral...) | parks and plazas present | matches |
+| Baseball stadium | present: Estadio "Miguel Castro Servín" at (-586, -107) | big stadium on the west edge | matches |
+
+## Ring 1 (8 surrounding sectors)
+
+Satellite captured for context (8 sectors). The baked OSM extract does not
+reach there yet: ring 1 sectors have 0 buildings and only road stubs crossing
+the extract border (21, 22, 13, 13, 1, 1, 0, 0). Expanding the world means
+downloading a bigger OSM extract first, so it stays a separate step.
+
+## Next steps (in order, when decided)
+
+1. ~~Add the missing stadium.~~ Done: baked as a sports park (79 total).
+2. Expand the OSM extract to ring 1, re-bake, and compare the new sectors.
+3. Mapillary pass over the centre cells (max 1 image per cell) to check floors
+   from street level where imagery exists.

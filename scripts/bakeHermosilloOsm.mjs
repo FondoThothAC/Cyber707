@@ -315,7 +315,7 @@ function main() {
   }
 
   // 4. Parks, plazas & sports fields
-  const PARK_LEISURE = new Set(['park', 'pitch', 'sports_centre', 'water_park', 'playground', 'garden']);
+  const PARK_LEISURE = new Set(['park', 'pitch', 'sports_centre', 'water_park', 'playground', 'garden', 'stadium']);
   const parks = [];
   let parkIdx = 0;
   for (const w of ways) {
@@ -333,7 +333,7 @@ function main() {
     const kind =
       leis === 'water_park'
         ? 'water_park'
-        : leis === 'pitch' || leis === 'sports_centre'
+        : leis === 'pitch' || leis === 'sports_centre' || leis === 'stadium'
           ? 'sports'
           : 'park';
     parks.push({

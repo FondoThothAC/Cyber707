@@ -12,7 +12,7 @@
 | **Commercial Shops / Restaurants / Hotels** | **26** |
 | **Civic / Public (Schools, Churches, Police, Clinic)** | **81** |
 | **Total Buildings** | **1844** |
-| **Parks, Plazas & Sports Fields** | **78** |
+| **Parks, Plazas & Sports Fields** | **79** |
 | **Road Segments** | **670** |
 
 ## Breakdown by Colonia
@@ -20,11 +20,11 @@
 | Colonia | Houses (OSM) | Houses (Infill) | Commercial | Civic | Parks |
 |---|---:|---:|---:|---:|---:|
 | Centro | 5 | 477 | 5 | 13 | 22 |
-| Pitic | 2 | 155 | 2 | 27 | 11 |
+| Pitic | 2 | 155 | 2 | 27 | 12 |
 | San Benito | 7 | 391 | 11 | 40 | 32 |
 | Villa de Seris | 9 | 691 | 8 | 1 | 13 |
 
-## Parks, Plazas & Sports Fields (78)
+## Parks, Plazas & Sports Fields (79)
 
 - **Plaza Hidalgo** (park, Villa de Seris) — `(365.37, 477.09)`, `60m × 18.4m`
 - **Parque** (park, Villa de Seris) — `(-368.73, 554.67)`, `60m × 31.36m`
@@ -100,6 +100,7 @@
 - **Parque** (park, Centro) — `(-27, -132.96)`, `4m × 4m`
 - **Parque** (park, Centro) — `(-88.97, -192.56)`, `13.05m × 6.52m`
 - **Parque** (park, Centro) — `(-81.53, -181.14)`, `16.22m × 6m`
+- **Estadio "Miguel Castro Servín"** (sports, Pitic) — `(-586.45, -107.3)`, `60m × 60m`
 - **Parque** (park, Pitic) — `(-386.09, -176.65)`, `60m × 39.02m`
 - **Parque** (park, Pitic) — `(-433.36, -114.77)`, `60m × 45.22m`
 - **Parque** (park, Pitic) — `(-380.38, -64.39)`, `36.82m × 60m`
