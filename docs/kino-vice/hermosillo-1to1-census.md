@@ -6,50 +6,62 @@
 
 | Category | Count |
 |---|---:|
-| **Houses (OSM real footprints)** | 23 |
-| **Houses (Deterministic block infill)** | 1714 |
-| **Total Houses** | **1737** |
-| **Commercial Shops / Restaurants / Hotels** | **26** |
-| **Civic / Public (Schools, Churches, Police, Clinic)** | **81** |
-| **Total Buildings** | **1844** |
-| **Parks, Plazas & Sports Fields** | **79** |
-| **Road Segments** | **670** |
+| **Houses (OSM real footprints)** | 44 |
+| **Houses (Deterministic block infill)** | 4704 |
+| **Total Houses** | **4748** |
+| **Commercial Shops / Restaurants / Hotels** | **49** |
+| **Civic / Public (Schools, Churches, Police, Clinic)** | **116** |
+| **Total Buildings** | **4913** |
+| **Parks, Plazas & Sports Fields** | **112** |
+| **Road Segments** | **1298** |
 
 ## Breakdown by Colonia
 
 | Colonia | Houses (OSM) | Houses (Infill) | Commercial | Civic | Parks |
 |---|---:|---:|---:|---:|---:|
-| Centro | 5 | 477 | 5 | 13 | 22 |
-| Pitic | 2 | 155 | 2 | 27 | 12 |
-| San Benito | 7 | 391 | 11 | 40 | 32 |
-| Villa de Seris | 9 | 691 | 8 | 1 | 13 |
+| Centro | 5 | 714 | 5 | 15 | 23 |
+| Pitic | 5 | 281 | 4 | 33 | 14 |
+| San Benito | 15 | 1487 | 23 | 65 | 60 |
+| Villa de Seris | 19 | 2222 | 17 | 3 | 15 |
 
-## Parks, Plazas & Sports Fields (79)
+## Parks, Plazas & Sports Fields (112)
 
+- **Jardín Benito Juárez** (park, Centro) — `(637.68, -136.75)`, `60m × 60m`
 - **Plaza Hidalgo** (park, Villa de Seris) — `(365.37, 477.09)`, `60m × 18.4m`
 - **Parque** (park, Villa de Seris) — `(-368.73, 554.67)`, `60m × 31.36m`
 - **#HMO** (park, Villa de Seris) — `(-56.27, 516.81)`, `60m × 21.42m`
 - **Parque** (park, Villa de Seris) — `(-250.46, 541.86)`, `60m × 31.31m`
 - **Parque Lineal Miguel Hidalgo** (park, Villa de Seris) — `(-488.42, 568.03)`, `32.77m × 60m`
 - **Parque** (park, Villa de Seris) — `(-145.57, 526.17)`, `60m × 21.23m`
+- **16 de Septiembre** (park, San Benito) — `(291.27, -715.22)`, `60m × 60m`
 - **Parque** (park, Villa de Seris) — `(80.36, 502.9)`, `50.33m × 21.39m`
 - **Parque** (park, Villa de Seris) — `(21.75, 508.65)`, `52.69m × 21.99m`
+- **Campo de Béisbol** (sports, San Benito) — `(-835.71, -317.17)`, `60m × 60m`
 - **Cancha Deportiva** (sports, Pitic) — `(-582.99, -108.47)`, `60m × 60m`
+- **Cancha Deportiva** (sports, San Benito) — `(-713.04, -563.66)`, `29.88m × 20.22m`
 - **Cancha Deportiva** (sports, San Benito) — `(82.76, -202.64)`, `27.83m × 15.94m`
 - **Parque** (park, Villa de Seris) — `(-400.4, 422.39)`, `60m × 32.09m`
 - **Plaza de los 100 años** (park, San Benito) — `(29.81, -270.46)`, `60m × 25.84m`
+- **Plaza Bicentenario** (park, Villa de Seris) — `(41.06, 717.23)`, `45.87m × 53.1m`
 - **Plaza Del Estudiante** (park, San Benito) — `(-292.41, -331.39)`, `60m × 60m`
 - **Plaza Zaragoza** (park, Villa de Seris) — `(-47.33, 585.94)`, `60m × 60m`
 - **Plaza Emiliana de Zubeldia** (park, San Benito) — `(-67.54, -362.04)`, `60m × 60m`
 - **Parque** (park, San Benito) — `(-199.8, -316.38)`, `45.66m × 42.58m`
 - **Parque** (park, San Benito) — `(-208.7, -372.69)`, `46.8m × 40.54m`
 - **Plaza de Letras** (park, San Benito) — `(-108.3, -264.1)`, `60m × 39.28m`
+- **Parque** (park, San Benito) — `(-647.27, -412.77)`, `60m × 42.62m`
 - **Parque** (park, San Benito) — `(-430.23, -417.83)`, `29.77m × 60m`
 - **Parque** (park, San Benito) — `(-393.26, -226.68)`, `60m × 31.11m`
 - **Parque** (park, San Benito) — `(-585.51, -293.17)`, `43.23m × 21.3m`
 - **Parque** (park, Pitic) — `(-234.62, -70.44)`, `60m × 17.45m`
 - **Parque** (park, Centro) — `(-111.44, -137.06)`, `39.87m × 20.15m`
 - **Parque** (park, San Benito) — `(-510.81, -536.42)`, `48.74m × 41.39m`
+- **Parque** (park, San Benito) — `(-656.64, -551.6)`, `38.01m × 15.15m`
+- **Parque** (park, San Benito) — `(-627.05, -658.12)`, `44.04m × 17m`
+- **Parque** (park, San Benito) — `(-661.79, -680.44)`, `60m × 23.33m`
+- **Parque** (park, San Benito) — `(-665.28, -632.29)`, `44.7m × 14.3m`
+- **Parque** (park, San Benito) — `(-664.23, -606.41)`, `43.21m × 13.48m`
+- **Parque** (park, San Benito) — `(-600.55, -610.88)`, `60m × 60m`
 - **Parque** (park, San Benito) — `(-277.33, -230.86)`, `60m × 59.32m`
 - **Parque** (park, Pitic) — `(-278.95, -166.6)`, `60m × 60m`
 - **Parque** (park, San Benito) — `(-496.65, -402.74)`, `39.08m × 15.31m`
@@ -57,31 +69,47 @@
 - **Parque** (park, San Benito) — `(-571.69, -484.35)`, `33.32m × 14.65m`
 - **Parque** (park, San Benito) — `(-578.18, -525.61)`, `60m × 54.16m`
 - **Parque** (park, San Benito) — `(-462.4, -578.5)`, `60m × 43.78m`
+- **Parque** (park, San Benito) — `(-644.69, -370.62)`, `60m × 33.93m`
 - **Parque** (park, San Benito) — `(-414.53, -349.24)`, `25.07m × 27.14m`
 - **Parque** (park, San Benito) — `(-387.46, -326.54)`, `15.92m × 15.21m`
 - **Parque** (park, San Benito) — `(-482.62, -386.54)`, `58.15m × 17.2m`
 - **Parque** (park, San Benito) — `(-574.25, -249.99)`, `32.94m × 29.58m`
 - **Parque** (park, Centro) — `(-119.66, -52.86)`, `50.21m × 31.86m`
+- **Parque** (park, San Benito) — `(-644.61, -507.53)`, `48.24m × 60m`
+- **Parque** (park, San Benito) — `(-600.24, -551.1)`, `15.24m × 20.94m`
+- **Parque** (park, San Benito) — `(-623.45, -549.71)`, `15.31m × 11.73m`
+- **Parque** (park, San Benito) — `(-660.68, -579.27)`, `36.48m × 15.75m`
+- **Parque** (park, San Benito) — `(-633.47, -570.92)`, `23.42m × 18.33m`
 - **Parque** (park, San Benito) — `(-514.02, -585.48)`, `36.8m × 29.96m`
 - **Parque** (park, San Benito) — `(-202.78, -430.82)`, `60m × 28.5m`
 - **Parque** (park, Pitic) — `(-224.71, -142.76)`, `35.66m × 20.18m`
 - **Parque** (park, Pitic) — `(-338.28, -130.49)`, `17.16m × 14.43m`
 - **Parque** (park, San Benito) — `(-475.08, -547.1)`, `23.99m × 19.31m`
+- **Cancha Deportiva** (sports, San Benito) — `(-792.37, -370.83)`, `29.5m × 29.45m`
+- **Parque** (park, San Benito) — `(528.48, -828.91)`, `33.08m × 60m`
+- **Cancha Deportiva** (sports, San Benito) — `(262.85, -717.99)`, `31.8m × 16.65m`
 - **Cancha Deportiva** (sports, Pitic) — `(-355.43, -149.66)`, `15.18m × 22.93m`
 - **Cancha Deportiva** (sports, Pitic) — `(-226.79, -172.97)`, `23.57m × 19.57m`
 - **Plaza Catedral** (park, Villa de Seris) — `(-103.58, 592.33)`, `60m × 43.79m`
 - **Parque** (park, San Benito) — `(-268.76, -201.45)`, `39.36m × 8.35m`
 - **Parque** (park, San Benito) — `(-565.58, -431.51)`, `36.69m × 40.47m`
 - **Parque** (park, San Benito) — `(-576.54, -391.24)`, `60m × 49.12m`
+- **Parque** (park, San Benito) — `(-602.55, -432)`, `39.41m × 8.81m`
 - **Parque** (park, San Benito) — `(-571.57, -312.92)`, `41.62m × 12.67m`
+- **Parque** (park, San Benito) — `(828.1, -303.03)`, `60m × 16.49m`
+- **Parque** (park, San Benito) — `(889.52, -284.78)`, `52.27m × 26.26m`
 - **Plaza Alonso Vidal** (park, Villa de Seris) — `(16.58, 465.99)`, `51.39m × 59.05m`
+- **Parque** (park, Villa de Seris) — `(-824.3, 704.61)`, `37.39m × 22.92m`
 - **Leona Vicario** (park, Villa de Seris) — `(223.45, 256.27)`, `60m × 60m`
 - **Parque** (park, San Benito) — `(-506.93, -481.16)`, `47.87m × 60m`
+- **Parque** (park, San Benito) — `(-708.68, -634.33)`, `14.35m × 9.73m`
 - **Parque** (park, San Benito) — `(-176.98, -257.56)`, `28.81m × 21.84m`
 - **Parque** (park, San Benito) — `(-172.05, -235.52)`, `25.82m × 9.14m`
 - **Parque** (park, Centro) — `(-147.71, -190.98)`, `60m × 24.84m`
 - **Parque** (park, Centro) — `(202.04, 130.94)`, `17.15m × 60m`
 - **Plaza LCC** (park, Pitic) — `(-230.96, -38.53)`, `20.36m × 39.78m`
+- **Unidad Deportiva Universidad De Sonora** (park, San Benito) — `(-866.7, -527.11)`, `39.48m × 32.55m`
+- **(6H) Campo de Tiro con Arco y Atletismo** (sports, Pitic) — `(-687.47, -88.13)`, `60m × 60m`
 - **Parque** (park, Centro) — `(-46.54, -167.42)`, `10.39m × 4m`
 - **Parque** (park, Centro) — `(-42.52, -115.51)`, `10.37m × 4m`
 - **Parque** (park, Centro) — `(-45.81, -158.73)`, `4m × 4m`
@@ -98,6 +126,7 @@
 - **Parque** (park, Centro) — `(-28.16, -147.6)`, `4m × 4m`
 - **Parque** (park, Centro) — `(-27.6, -140.32)`, `4m × 4m`
 - **Parque** (park, Centro) — `(-27, -132.96)`, `4m × 4m`
+- **Parque** (park, San Benito) — `(-607.49, -259.86)`, `7.42m × 7.15m`
 - **Parque** (park, Centro) — `(-88.97, -192.56)`, `13.05m × 6.52m`
 - **Parque** (park, Centro) — `(-81.53, -181.14)`, `16.22m × 6m`
 - **Estadio "Miguel Castro Servín"** (sports, Pitic) — `(-586.45, -107.3)`, `60m × 60m`
@@ -105,18 +134,26 @@
 - **Parque** (park, Pitic) — `(-433.36, -114.77)`, `60m × 45.22m`
 - **Parque** (park, Pitic) — `(-380.38, -64.39)`, `36.82m × 60m`
 - **Parque** (park, San Benito) — `(-414.06, -297.49)`, `31.34m × 42.85m`
+- **Parque** (park, Pitic) — `(-885.93, -155.72)`, `23.44m × 20.96m`
+- **Cancha Deportiva** (sports, San Benito) — `(-886.42, -444.08)`, `51.98m × 22.3m`
+- **Parque** (park, San Benito) — `(-345.63, -619.56)`, `15.86m × 18.56m`
+- **Parque** (park, San Benito) — `(-337.46, -642.57)`, `27.8m × 24.83m`
 
-## Named Commercial Shops & Hospitality (26)
+## Named Commercial Shops & Hospitality (46)
 
 - **(1A) Museo Unison y Biblio** (San Benito) — `(40.76, -377.2)`
+- **7-Eleven** (Pitic) — `(-693.31, 45.98)`
 - **@WORK** (Villa de Seris) — `(152.49, 278.24)`
 - **Asadero El Leñador** (Pitic) — `(-510.41, 35.17)`
 - **BBVA Bancomer** (Villa de Seris) — `(320.1, 403.02)`
 - **BMW** (Centro) — `(46.39, 95.47)`
+- **Banamex** (San Benito) — `(-593.08, -880.64)`
 - **Banco HSBC** (Villa de Seris) — `(438.23, 331.27)`
 - **Banco Santander** (Villa de Seris) — `(299.83, 351.26)`
+- **Bendita Patria Cáfe** (Villa de Seris) — `(-12.82, 669.54)`
 - **Caffenio** (San Benito) — `(-313.14, -244.39)`
 - **Caffenio** (San Benito) — `(-547.85, -382.45)`
+- **Caffenio** (Villa de Seris) — `(-646.95, 584.23)`
 - **Caseta de Alimentos** (Centro) — `(-177.35, -88.33)`
 - **Caseta de Alimentos** (Pitic) — `(-475.06, -138.03)`
 - **Caseta de Alimentos** (San Benito) — `(-238.29, -247.01)`
@@ -124,13 +161,29 @@
 - **Caseta de Alimentos** (San Benito) — `(-424.22, -235.53)`
 - **Caseta de Alimentos** (San Benito) — `(-479.49, -551.63)`
 - **Caseta de Alimentos** (San Benito) — `(-553.78, -484.56)`
+- **Caseta de Alimentos** (San Benito) — `(-574.58, -601.51)`
+- **Caseta de Alimentos** (San Benito) — `(-697.63, -489.29)`
 - **China Loa** (Villa de Seris) — `(488.73, 233.88)`
 - **Comercial Zazueta** (Centro) — `(478.63, 41.05)`
-- **Coppel** (Centro) — `(452.12, -37.38)`
+- **Coppel Canada Matamoros** (Villa de Seris) — `(617.76, 231.58)`
+- **Coppel Elías Calles** (Villa de Seris) — `(680.37, 218.18)`
+- **Coppel** (Centro) — `(452.12, -37.37)`
+- **ECONOLLANTAS** (Villa de Seris) — `(-627.53, 795.69)`
 - **Farmacias Similares** (Centro) — `(480.4, 8.45)`
+- **Ford** (San Benito) — `(-824.33, -744.85)`
+- **Jeep** (San Benito) — `(-824.94, -870.68)`
+- **La Terraza Allende** (Villa de Seris) — `(56.89, 676.69)`
 - **Ley** (San Benito) — `(463.99, -449.76)`
 - **Libreria Fonpal** (San Benito) — `(171.79, -262.65)`
+- **Liverpool** (San Benito) — `(-469.92, -828.46)`
+- **Michelin Grupo Ayala** (Villa de Seris) — `(-632.05, 736.85)`
 - **Modatelas** (Villa de Seris) — `(489.93, 248.23)`
+- **Museo de Culturas Populare** (Villa de Seris) — `(24.83, 680.26)`
+- **Office Depot** (San Benito) — `(-665.66, -811.42)`
+- **Oxxo** (Pitic) — `(-732.92, 163.86)`
+- **Oxxo** (Villa de Seris) — `(-9.03, 650.58)`
 - **Oxxo** (Villa de Seris) — `(434.34, 374.72)`
 - **Parisina** (Villa de Seris) — `(486.75, 217.32)`
 - **Plaza D'Alegar** (San Benito) — `(498.17, -391.68)`
+- **Sanborns** (San Benito) — `(-626.55, -760.15)`
+- **Santa Fe** (San Benito) — `(-705.69, -786.8)`

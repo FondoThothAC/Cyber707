@@ -30,6 +30,12 @@ starting at the centre and expanding ring by ring, without wasting API calls.
 The capture script keeps a manifest with every sector already downloaded and
 skips them on later runs, so expanding never repeats a request.
 
+## OSM extract and world clip
+
+The Overpass extract now covers ring 1 (1,900 m radius, 2.4 MB). The world clip
+expands gradually: 600 → **900 (current)** → 1200 → 1500 → 1800, each step
+limited by the per-building mesh cost.
+
 ## Order of work
 
 1. Ring 0 satellite + block census of the centre.

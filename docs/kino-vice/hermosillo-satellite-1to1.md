@@ -33,10 +33,19 @@ What the baked world has (from `hermosilloBakedData.json`):
 
 ## Ring 1 (8 surrounding sectors)
 
-Satellite captured for context (8 sectors). The baked OSM extract does not
-reach there yet: ring 1 sectors have 0 buildings and only road stubs crossing
-the extract border (21, 22, 13, 13, 1, 1, 0, 0). Expanding the world means
-downloading a bigger OSM extract first, so it stays a separate step.
+Satellite captured (8 sectors) and the OSM extract now covers ring 1 too
+(Overpass, 1,900 m radius, 2.4 MB, 3,978 ways). Full-extract map census per ring:
+
+| Ring | Highway ways | Building ways | Leisure | Amenity |
+|---|---:|---:|---:|---:|
+| 0 (centre) | 1,608 | 310 | 156 | 369 |
+| 1 | 1,144 | 110 | 46 | 306 |
+| 2 | 1 | 0 | 0 | 0 |
+
+The 3D world expands gradually: this step renders up to 900 m (4,913 baked
+buildings, 1,298 roads, 112 parks). The full ring-1 data is already on disk, so
+later steps only raise the world clip (1200 → 1500 → 1800) once buildings get
+LOD or instancing.
 
 ## Next steps (in order, when decided)
 
