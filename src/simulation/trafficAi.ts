@@ -848,6 +848,21 @@ const PEDESTRIAN_CORRIDORS: readonly PedestrianCorridorDef[] = [
   { id: 'ped_fuentes_2', startX: 560, startZ: -220, endX: 680, endZ: -150, initialFraction: 0.5, walkSpeedMps: 1.5 },
   { id: 'ped_fuentes_3', startX: 740, startZ: -20, endX: 860, endZ: 60, initialFraction: 0.6, walkSpeedMps: 1.55 },
   { id: 'ped_lacruz_2', startX: 260, startZ: 720, endX: 380, endZ: 820, initialFraction: 0.4, walkSpeedMps: 1.45 },
+  // Costa Agrícola: Carretera 100, cotton corridor and Calle 12 station
+  { id: 'ped_costa_0', startX: 1350, startZ: 780, endX: 1650, endZ: 780, initialFraction: 0.3, walkSpeedMps: 1.5 },
+  { id: 'ped_costa_1', startX: 1900, startZ: 760, endX: 2150, endZ: 760, initialFraction: 0.6, walkSpeedMps: 1.55 },
+  { id: 'ped_costa_2', startX: 2450, startZ: 780, endX: 2700, endZ: 780, initialFraction: 0.4, walkSpeedMps: 1.5 },
+  { id: 'ped_calle12_0', startX: 2160, startZ: 585, endX: 2260, endZ: 585, initialFraction: 0.5, walkSpeedMps: 1.45 },
+  { id: 'ped_calle12_1', startX: 2170, startZ: 620, endX: 2240, endZ: 620, initialFraction: 0.2, walkSpeedMps: 1.5 },
+  // Hermosillo: Estación Central, avenidas and Plaza Zaragoza
+  { id: 'ped_estacion_0', startX: 3000, startZ: 575, endX: 3080, endZ: 575, initialFraction: 0.4, walkSpeedMps: 1.5 },
+  { id: 'ped_estacion_1', startX: 3010, startZ: 645, endX: 3090, endZ: 665, initialFraction: 0.6, walkSpeedMps: 1.45 },
+  { id: 'ped_hermosillo_0', startX: 3420, startZ: 760, endX: 3580, endZ: 760, initialFraction: 0.3, walkSpeedMps: 1.5 },
+  { id: 'ped_hermosillo_1', startX: 3420, startZ: 840, endX: 3580, endZ: 840, initialFraction: 0.7, walkSpeedMps: 1.55 },
+  { id: 'ped_hermosillo_2', startX: 3440, startZ: 745, endX: 3440, endZ: 865, initialFraction: 0.5, walkSpeedMps: 1.45 },
+  { id: 'ped_hermosillo_3', startX: 3560, startZ: 745, endX: 3560, endZ: 865, initialFraction: 0.4, walkSpeedMps: 1.5 },
+  { id: 'ped_hermosillo_4', startX: 3300, startZ: 390, endX: 3300, endZ: 1210, initialFraction: 0.55, walkSpeedMps: 1.5 },
+  { id: 'ped_hermosillo_5', startX: 3700, startZ: 390, endX: 3700, endZ: 1210, initialFraction: 0.35, walkSpeedMps: 1.55 },
 ];
 
 export function toPedestrianSnapshot(ped: SimPedestrian): PedestrianSnapshot {

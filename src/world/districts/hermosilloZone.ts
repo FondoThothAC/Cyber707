@@ -216,7 +216,53 @@ export function buildHermosilloZone(): THREE.Group {
   root.add(plaza);
 
   addStation(root, mats, HERMOSILLO_STATION.x, HERMOSILLO_STATION.z, 'estacion_central_hermosillo');
+  root.add(buildStreetTrees(mats, 'hermosillo'));
   return root;
+}
+
+function addPalm(parent: THREE.Group, x: number, z: number, mats: ZoneMaterials): void {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 6, 6), mats.wood);
+  trunk.position.set(x, 3, z);
+  parent.add(trunk);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.8, 6), mats.hillGreen);
+  crown.position.set(x, 6.3, z);
+  parent.add(crown);
+}
+
+function addMesquite(parent: THREE.Group, x: number, z: number, seed: number, mats: ZoneMaterials): void {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 2.6, 5), mats.wood);
+  trunk.position.set(x, 1.3, z);
+  parent.add(trunk);
+  const radius = 1.6 + hash01(seed) * 0.8;
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(radius, 7, 5), mats.hillGreen);
+  canopy.position.set(x, 3.2, z);
+  parent.add(canopy);
+}
+
+/** Palms around the plaza and mesquite trees along the avenues. */
+function buildStreetTrees(mats: ZoneMaterials, zone: 'hermosillo' | 'costa'): THREE.Group {
+  const trees = new THREE.Group();
+  trees.name = zone === 'hermosillo' ? 'hermosillo_trees' : 'costa_trees';
+
+  if (zone === 'hermosillo') {
+    for (const [ox, oz] of [[-70, -70], [70, -70], [-70, 70], [70, 70]] as const) {
+      addPalm(trees, 3500 + ox, 800 + oz, mats);
+    }
+    let seed = 11;
+    for (let avenue = 3100; avenue <= 3900; avenue += 200) {
+      for (let z = 250; z <= 1350; z += 250) {
+        seed += 1;
+        addMesquite(trees, avenue + 9, z, seed, mats);
+      }
+    }
+  } else {
+    for (let i = 0; i < 5; i += 1) {
+      addMesquite(trees, 1420 + i * 180, 1010, i + 3, mats);
+    }
+    addPalm(trees, 2200, 565, mats);
+  }
+
+  return trees;
 }
 
 /** Costa Agrícola: cotton fields, barns and the Calle 12 intermediate station. */
@@ -262,5 +308,6 @@ export function buildCostaZone(): THREE.Group {
   root.add(barns);
 
   addStation(root, mats, COSTA_CALLE_12.x, COSTA_CALLE_12.z, 'estacion_calle_12');
+  root.add(buildStreetTrees(mats, 'costa'));
   return root;
 }
