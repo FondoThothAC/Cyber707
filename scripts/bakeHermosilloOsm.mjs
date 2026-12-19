@@ -602,7 +602,7 @@ function main() {
     const nz = ux;
 
     // Large residential lots: one walled property per ~55 m of street side.
-    for (let dist = 30; dist <= len - 30; dist += 60) {
+    for (let dist = 10; dist <= len - 10; dist += 12) {
       for (const row of [0]) {
         for (const side of [-1, 1]) {
           // Front of the house (+Z local) faces the street.
@@ -614,8 +614,8 @@ function main() {
           if (!pointInPolygon(cx, cz, landPolygon)) continue;
 
           const r = seededHash(`infill_${seg.id}_${dist}_${side}_${row}`);
-          const w = round2(14 + r * 6);
-          const d = round2(12 + r * 5);
+          const w = round2(8 + r * 3);
+          const d = round2(7 + r * 3);
           const lotW = round2(42 + r * 13);
           const lotD = round2(38 + r * 8);
           // The lot extends inland from the sidewalk; its center is what occupancy checks.
@@ -664,7 +664,6 @@ function main() {
             colonia: classifyColonia(cx, cz),
             source: 'infill',
           });
-          addOcc(lotCx, lotCz, rad);
         }
       }
     }
