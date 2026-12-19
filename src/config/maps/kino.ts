@@ -184,7 +184,7 @@ const REGIONAL_ROADS: readonly RoadSegment[] = [
     end: { x: 3100 + i * 200, z: 1400 },
     width: 9,
   })),
-  ...Array.from({ length: 7 }, (_, j) => ({
+  ...Array.from({ length: 9 }, (_, j) => ({
     id: `hermosillo_calle_${j}`,
     name: `Calle ${j + 1}`,
     start: { x: 3100, z: 200 + j * 200 },

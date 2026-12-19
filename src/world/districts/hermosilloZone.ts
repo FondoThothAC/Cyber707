@@ -66,43 +66,166 @@ function roofMaterial(mats: ZoneMaterials, colorHex: number): THREE.MeshStandard
   return material;
 }
 
-const WALL_COLORS = [0xf5ecd9, 0xe8d5b7, 0xd9b08c, 0xc98b6b, 0xf0e1c6, 0xb8c4a8] as const;
-const ROOF_COLORS = [0xa84a2a, 0x8b4513, 0x6b4f3a, 0xb8522e] as const;
+const WALL_COLORS = [
+  0xf5ecd9, 0xe8d5b7, 0xd9b08c, 0xc98b6b, 0xf0e1c6, 0xb8c4a8, 0xe4cdb0, 0xd4a373,
+  0xf2e8d5, 0xcbb18f,
+] as const;
+const ROOF_COLORS = [0xa84a2a, 0x8b4513, 0x6b4f3a, 0xb8522e, 0x7c5836] as const;
 
-function addLowHouse(
+type HouseVariant = 'flat' | 'pyramid' | 'porch' | 'shop' | 'two_story';
+const HOUSE_VARIANTS: readonly HouseVariant[] = [
+  'flat',
+  'pyramid',
+  'porch',
+  'shop',
+  'two_story',
+  'flat',
+  'porch',
+];
+
+/** One Sonoran house facing its street, with door, windows and variant roof. */
+function addHouseVariant(
   parent: THREE.Group,
   mats: ZoneMaterials,
   x: number,
   z: number,
+  yaw: number,
   seed: number,
 ): void {
-  const width = 7 + hash01(seed) * 5;
-  const depth = 6 + hash01(seed + 1) * 4;
-  const height = 3.2 + hash01(seed + 2) * 2.4;
-  const yaw = (hash01(seed + 3) - 0.5) * 0.5;
+  const variant = HOUSE_VARIANTS[Math.floor(hash01(seed * 1.7) * HOUSE_VARIANTS.length)] ?? 'flat';
+  const width = 8 + hash01(seed) * 4;
+  const depth = 7 + hash01(seed + 1) * 3;
+  const height = variant === 'two_story' ? 6.2 : 3.0 + hash01(seed + 2) * 1.8;
+  const wallColor = WALL_COLORS[Math.floor(hash01(seed + 4) * WALL_COLORS.length)] ?? 0xf5ecd9;
+  const roofColor = ROOF_COLORS[Math.floor(hash01(seed + 5) * ROOF_COLORS.length)] ?? 0xa84a2a;
+
+  const house = new THREE.Group();
+  house.position.set(x, 0, z);
+  house.rotation.y = yaw;
 
   const body = new THREE.Mesh(
     new THREE.BoxGeometry(width, height, depth),
-    wallMaterial(mats, WALL_COLORS[Math.floor(hash01(seed + 4) * WALL_COLORS.length)] ?? 0xf5ecd9),
+    wallMaterial(mats, wallColor),
   );
-  body.position.set(x, height / 2, z);
-  body.rotation.y = yaw;
+  body.position.y = height / 2;
   body.castShadow = true;
   body.receiveShadow = true;
-  parent.add(body);
+  house.add(body);
 
-  const roof = new THREE.Mesh(
-    new THREE.BoxGeometry(width + 0.5, 0.3, depth + 0.5),
-    roofMaterial(mats, ROOF_COLORS[Math.floor(hash01(seed + 5) * ROOF_COLORS.length)] ?? 0xa84a2a),
-  );
-  roof.position.set(x, height + 0.15, z);
-  roof.rotation.y = yaw;
-  parent.add(roof);
+  if (variant === 'pyramid') {
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(Math.hypot(width, depth) * 0.52, 2.4, 4),
+      roofMaterial(mats, roofColor),
+    );
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = height + 1.2;
+    house.add(roof);
+  } else {
+    const roof = new THREE.Mesh(
+      new THREE.BoxGeometry(width + 0.6, 0.3, depth + 0.6),
+      roofMaterial(mats, roofColor),
+    );
+    roof.position.y = height + 0.15;
+    house.add(roof);
+  }
 
   const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.0, 0.12), mats.wood);
-  door.position.set(x, 1.0, z + depth / 2 + 0.07);
-  door.rotation.y = yaw;
-  parent.add(door);
+  door.position.set(-width * 0.2, 1.0, depth / 2 + 0.07);
+  house.add(door);
+
+  for (const side of [-1, 1] as const) {
+    const window = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.0, 0.12), mats.asphalt);
+    window.position.set(side * width * 0.25, height * 0.55, depth / 2 + 0.07);
+    house.add(window);
+  }
+
+  if (variant === 'porch' || variant === 'shop') {
+    const awning = new THREE.Mesh(new THREE.BoxGeometry(width * 0.9, 0.12, 1.6), mats.stationRoof);
+    awning.position.set(0, 2.6, depth / 2 + 0.8);
+    house.add(awning);
+    for (const side of [-1, 1] as const) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.5, 5), mats.wood);
+      post.position.set(side * width * 0.4, 1.25, depth / 2 + 1.5);
+      house.add(post);
+    }
+  }
+  if (variant === 'shop') {
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(width * 0.7, 0.8, 0.1), mats.station);
+    sign.position.set(0, 3.2, depth / 2 + 0.12);
+    house.add(sign);
+  }
+
+  parent.add(house);
+}
+
+/** Concrete sidewalk ring around one block. */
+function addSidewalkRing(
+  parent: THREE.Group,
+  mats: ZoneMaterials,
+  cx: number,
+  cz: number,
+  innerHalf: number,
+  width: number,
+): void {
+  const outer = innerHalf + width;
+  const strips = [
+    { x: cx, z: cz - innerHalf - width / 2, w: outer * 2, d: width },
+    { x: cx, z: cz + innerHalf + width / 2, w: outer * 2, d: width },
+    { x: cx - innerHalf - width / 2, z: cz, w: width, d: outer * 2 },
+    { x: cx + innerHalf + width / 2, z: cz, w: width, d: outer * 2 },
+  ];
+  for (const strip of strips) {
+    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(strip.w, 0.12, strip.d), mats.plazaTile);
+    sidewalk.position.set(strip.x, 0.06, strip.z);
+    sidewalk.receiveShadow = true;
+    parent.add(sidewalk);
+  }
+}
+
+/** One city block: sidewalk, a perimeter of houses facing every street and a back patio. */
+function buildBlock(
+  parent: THREE.Group,
+  mats: ZoneMaterials,
+  cx: number,
+  cz: number,
+  seedStart: number,
+): void {
+  const blockHalf = 88;
+  addSidewalkRing(parent, mats, cx, cz, 92, 3);
+
+  const sides = [
+    { yaw: Math.PI, nx: 0, nz: -1 },
+    { yaw: 0, nx: 0, nz: 1 },
+    { yaw: Math.PI / 2, nx: 1, nz: 0 },
+    { yaw: -Math.PI / 2, nx: -1, nz: 0 },
+  ] as const;
+
+  let seed = seedStart;
+  for (const side of sides) {
+    for (const row of [0, 1] as const) {
+      for (const along of [-56, 0, 56] as const) {
+        seed += 1;
+        const front = blockHalf - 6 - row * 14;
+        const x = side.nx !== 0 ? cx + side.nx * front : cx + along;
+        const z = side.nz !== 0 ? cz + side.nz * front : cz + along;
+        addHouseVariant(parent, mats, x, z, side.yaw, seed);
+      }
+    }
+  }
+
+  // Back patio: low adobe walls and a shade tree in the middle of the block.
+  const patioHalf = 54;
+  for (const [w, d, ox, oz] of [
+    [patioHalf * 2, 0.5, 0, -patioHalf],
+    [patioHalf * 2, 0.5, 0, patioHalf],
+    [0.5, patioHalf * 2, -patioHalf, 0],
+    [0.5, patioHalf * 2, patioHalf, 0],
+  ] as const) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 1.6, d), mats.station);
+    wall.position.set(cx + ox, 0.8, cz + oz);
+    parent.add(wall);
+  }
+  addMesquite(parent, cx, cz, seed + 99, mats);
 }
 
 function addStation(
@@ -170,16 +293,15 @@ export function buildHermosilloZone(): THREE.Group {
       const cz = 200 + 100 + j * 200;
       // Leave the Plaza Zaragoza block open.
       if (Math.abs(cx - 3500) < 120 && Math.abs(cz - 800) < 120) continue;
-      for (let k = 0; k < 3; k += 1) {
-        seed += 3;
-        addLowHouse(
-          blocks,
-          mats,
-          cx + (hash01(seed) - 0.5) * 90,
-          cz + (hash01(seed + 1) - 0.5) * 90,
-          seed,
-        );
+      // The Cerro de la Campana is a hill, not a block.
+      if (
+        Math.hypot(cx - CERRO_DE_LA_CAMPANA.x, cz - CERRO_DE_LA_CAMPANA.z) <
+        CERRO_DE_LA_CAMPANA.radius + 90
+      ) {
+        continue;
       }
+      seed += 20;
+      buildBlock(blocks, mats, cx, cz, seed);
     }
   }
   root.add(blocks);
@@ -346,7 +468,7 @@ export function buildCostaZone(): THREE.Group {
   for (let i = 0; i < 9; i += 1) {
     const x = 1320 + i * 170;
     const side = i % 2 === 0 ? -1 : 1;
-    addLowHouse(workers, mats, x, 800 + side * 52, i + 300);
+    addHouseVariant(workers, mats, x, 800 + side * 52, side < 0 ? Math.PI : 0, i + 300);
   }
   root.add(workers);
 
