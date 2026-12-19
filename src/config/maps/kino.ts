@@ -32,7 +32,7 @@ import {
  */
 export const KINO_ZONE_HALF_SIZE = 1500;
 /** The world is seamless and asymmetric: Kino in the west, the Costa in the middle, Hermosillo east. */
-export const KINO_WORLD_HALF_SIZE = 4800;
+export const KINO_WORLD_HALF_SIZE = 5400;
 export const WORLD_HALF_SIZE = KINO_WORLD_HALF_SIZE;
 export const HERMOSILLO_STATION = { x: 3040, z: 600 } as const;
 export const CERRO_DE_LA_CAMPANA = { x: 4150, z: 1200, radius: 260, height: 60 } as const;
