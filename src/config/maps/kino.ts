@@ -32,7 +32,7 @@ import {
  */
 export const KINO_ZONE_HALF_SIZE = 1500;
 /** The world is seamless and asymmetric: Kino in the west, the Costa in the middle, Hermosillo east. */
-export const KINO_WORLD_HALF_SIZE = 5400;
+export const KINO_WORLD_HALF_SIZE = 6000;
 export const WORLD_HALF_SIZE = KINO_WORLD_HALF_SIZE;
 export const HERMOSILLO_STATION = { x: 3040, z: 600 } as const;
 export const CERRO_DE_LA_CAMPANA = { x: 4150, z: 1200, radius: 260, height: 60 } as const;
@@ -128,7 +128,8 @@ export function isPointInRiver(x: number, z: number): boolean {
     return false;
   }
   // East of the Kino coastline the region is inland Sonora (Costa + Hermosillo), not sea.
-  if (x > 1490) {
+  // Outside the 3 km Kino square there is no sea either: the Costa and Hermosillo zones are inland.
+  if (x > 1490 || z < -1490 || z > 1490) {
     return false;
   }
   let inside = false;

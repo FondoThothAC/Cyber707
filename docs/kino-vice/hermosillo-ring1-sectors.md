@@ -8,13 +8,13 @@
 
 | Sector | Satellite | Highway ways | Building ways | Leisure | Amenity | Parks (sample) |
 |---|---|---:|---:|---:|---:|---|
-| r-1c-1 | `ring1/r-1c-1.png` | 222 | 70 | 15 | 75 | (7B) Gimnasio Universitario, Parque Pbro. Jaime Salcido Lizarraga, Unidad Deportiva Universidad De Sonora |
+| r-1c-1 | `ring1/r-1c-1.png` | 259 | 73 | 17 | 77 | (7B) Gimnasio Universitario, Parque Pbro. Jaime Salcido Lizarraga, Unidad Deportiva Universidad De Sonora |
 | r-1c0 | `ring1/r-1c0.png` | 315 | 31 | 10 | 22 | 16 de Septiembre, Arena Sonora |
-| r-1c1 | `ring1/r-1c1.png` | 61 | 7 | 1 | 6 | Parque Heriberto Aja |
+| r-1c1 | `ring1/r-1c1.png` | 98 | 8 | 3 | 8 | Parque La Ruina, Parque Heriberto Aja, Parque Ernesto Salazar Girón |
 | r0c-1 | `ring1/r0c-1.png` | 339 | 65 | 67 | 22 | (7B) Gimnasio Universitario, Campo de Sóftbol, Alberca Unison |
 | r0c1 | `ring1/r0c1.png` | 231 | 19 | 14 | 13 | Parque El Mundito, Jardín Benito Juárez, Parque Madero |
-| r1c-1 | `ring1/r1c-1.png` | 305 | 18 | 4 | 13 | Las Granjas, Parque Canal |
+| r1c-1 | `ring1/r1c-1.png` | 398 | 19 | 8 | 14 | Parque Jardines de Mónaco, Las Granjas, Parque Canal |
 | r1c0 | `ring1/r1c0.png` | 472 | 60 | 16 | 161 | Plaza Bicentenario, Plaza Zaragoza, Plaza Catedral |
-| r1c1 | `ring1/r1c1.png` | 212 | 13 | 9 | 148 | Smart Fit, Big League Dreams Mexico, Parque Conmemorativo Bicentenario |
+| r1c1 | `ring1/r1c1.png` | 232 | 14 | 10 | 148 | Smart Fit, Big League Dreams Mexico, Parque Conmemorativo Bicentenario |
 
-Totals: 2157 highway ways, 283 building ways, 136 leisure polygons.
+Totals: 2344 highway ways, 289 building ways, 145 leisure polygons.

@@ -33,8 +33,8 @@ skips them on later runs, so expanding never repeats a request.
 ## OSM extract and world clip
 
 The Overpass extract now covers ring 1 (1,900 m radius, 2.4 MB). The world clip
-expands gradually: 600 → 900 → 1200 → 1500 → **1800 (current, ring 1 complete)**. Aerial capture
-cost: 52.5 s at 900 and 1200, 55.0 s at 1500, 57.6 s at 1800.
+expands gradually: 600 → 900 → 1200 → 1500 → 1800 → **2100 (current)**. Aerial capture
+cost: 52.5 s at 900 and 1200, 55.0 s at 1500, 57.6 s at 1800, 62 s at 2100.
 
 ## Order of work
 

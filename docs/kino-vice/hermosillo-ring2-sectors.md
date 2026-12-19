@@ -8,21 +8,21 @@
 
 | Sector | Satellite | Highway ways | Building ways | Leisure | Amenity | Parks (sample) |
 |---|---|---:|---:|---:|---:|---|
-| r-2c-2 | `ring2/r-2c-2.png` | 0 | 0 | 0 | 0 | — |
-| r-2c-1 | `ring2/r-2c-1.png` | 9 | 0 | 0 | 0 | — |
-| r-2c0 | `ring2/r-2c0.png` | 22 | 1 | 0 | 0 | — |
-| r-2c1 | `ring2/r-2c1.png` | 8 | 1 | 0 | 1 | — |
-| r-2c2 | `ring2/r-2c2.png` | 0 | 0 | 0 | 0 | — |
-| r-1c-2 | `ring2/r-1c-2.png` | 10 | 0 | 0 | 0 | — |
-| r-1c2 | `ring2/r-1c2.png` | 7 | 0 | 0 | 0 | — |
-| r0c-2 | `ring2/r0c-2.png` | 36 | 2 | 3 | 4 | — |
-| r0c2 | `ring2/r0c2.png` | 18 | 2 | 3 | 0 | Ramada San Juan Bautista Tribu Yaqui de Hermosillo |
-| r1c-2 | `ring2/r1c-2.png` | 6 | 0 | 0 | 0 | — |
-| r1c2 | `ring2/r1c2.png` | 8 | 0 | 2 | 0 | Parque Conmemorativo Bicentenario, Ramada San Juan Bautista Tribu Yaqui de Hermosillo |
-| r2c-2 | `ring2/r2c-2.png` | 0 | 0 | 0 | 0 | — |
-| r2c-1 | `ring2/r2c-1.png` | 8 | 1 | 0 | 1 | — |
-| r2c0 | `ring2/r2c0.png` | 38 | 4 | 1 | 6 | Plaza de los Tres Pueblos |
-| r2c1 | `ring2/r2c1.png` | 2 | 2 | 0 | 1 | — |
-| r2c2 | `ring2/r2c2.png` | 0 | 0 | 0 | 0 | — |
+| r-2c-2 | `ring2/r-2c-2.png` | 78 | 15 | 6 | 5 | Copacabana |
+| r-2c-1 | `ring2/r-2c-1.png` | 67 | 11 | 4 | 4 | Parque de la Madre |
+| r-2c0 | `ring2/r-2c0.png` | 198 | 4 | 4 | 6 | Cementerio de la Yañez, Parque Tutuli, Parque Guaymitas |
+| r-2c1 | `ring2/r-2c1.png` | 213 | 18 | 4 | 12 | Parque La Ruina, Parqué Niños Heroes, Parque De La Colonia Pitic |
+| r-2c2 | `ring2/r-2c2.png` | 180 | 19 | 5 | 3 | — |
+| r-1c-2 | `ring2/r-1c-2.png` | 268 | 27 | 15 | 11 | Bol Satélite, Instalaciones Deportivas Hector Espino, Parque Sor Juana |
+| r-1c2 | `ring2/r-1c2.png` | 152 | 5 | 5 | 1 | — |
+| r0c-2 | `ring2/r0c-2.png` | 396 | 33 | 46 | 40 | Bol Satélite, Parque Sor Juana, Parque de las Piedras |
+| r0c2 | `ring2/r0c2.png` | 202 | 23 | 18 | 11 | Parque Revolucion 1, Parque Universitario, Parque Villas del Pitic |
+| r1c-2 | `ring2/r1c-2.png` | 240 | 8 | 3 | 4 | Las Fuentes |
+| r1c2 | `ring2/r1c2.png` | 188 | 11 | 37 | 250 | Bosque Urbano La Sauceda, Campo de futbol, Campo 1 |
+| r2c-2 | `ring2/r2c-2.png` | 229 | 24 | 17 | 5 | Parque El Apache, Cancha polivalente, Campo de Futbol |
+| r2c-1 | `ring2/r2c-1.png` | 338 | 19 | 30 | 37 | Centro Deportivo Nacameri, Parque San Jorge y San Pedro, Campo de Futbol |
+| r2c0 | `ring2/r2c0.png` | 209 | 20 | 8 | 26 | Parque solidaridad, Campo de béisbol 2 plaza de la solidaridad, Plaza de los Tres Pueblos |
+| r2c1 | `ring2/r2c1.png` | 64 | 2 | 4 | 2 | Campo de béisbol 2 plaza de la solidaridad |
+| r2c2 | `ring2/r2c2.png` | 96 | 6 | 6 | 4 | Parque Encinos 2 Etapa 1, Sistema de Presas El Molinito - Abelaro L. Rodríguez |
 
-Totals: 172 highway ways, 13 building ways, 9 leisure polygons.
+Totals: 3118 highway ways, 245 building ways, 212 leisure polygons.
