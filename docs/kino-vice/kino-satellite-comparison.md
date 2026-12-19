@@ -28,3 +28,16 @@ Real satellite imagery: `docs/kino-vice/evidence/satellite/kino-town-wide.png`
 
 - **Parks / canchas:** 12 leisure polygons in OSM (Plaza Municipal, baseball and football fields, sports courts, Kino Mágico, Billares Brenda...), all visible on the satellite as green or dirt courts, all rendered in the game.
 - **Canals:** the Kino extract has no `waterway` features. The visible water is the Mar de Cortés and the estuary, both handled as water outside the land polygon.
+
+## Street-level sources checked (2026-12-18)
+
+| Source | Access | Coverage in Kino |
+|---|---|---|
+| **Google Street View** | Needs a Google API key; terms forbid programmatic access | Blocked |
+| **Mapillary / KartaView** | API tokens required | Blocked |
+| **Panoramax** (open, no key) | Public API reachable (`HTTP 200`) | **No imagery** (`features: []` for the Kino bbox) |
+
+So per-building floor counts cannot be verified from street level in this
+environment. To continue, provide Google Street View API access (or street-level
+imagery with a token). Until then the floors come from OSM tags where present
+(3 + 6 buildings) and from the baked height estimate (3.4–5.8 m → 1–2 floors).
