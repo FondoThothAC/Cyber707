@@ -1,0 +1,4107 @@
+{
+ "generatedAt": "2026-12-19T03:48:07.331Z",
+ "cellSize": 250,
+ "summary": {
+  "desierto": 55,
+  "urbano": 47,
+  "parque": 6,
+  "agua": 36
+ },
+ "cells": [
+  {
+   "id": "r00c00",
+   "row": 0,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -1500,
+    "maxX": -1250,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c01",
+   "row": 0,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -1500,
+    "maxX": -1000,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c02",
+   "row": 0,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -1500,
+    "maxX": -750,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c03",
+   "row": 0,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -1500,
+    "maxX": -500,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c04",
+   "row": 0,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -1500,
+    "maxX": -250,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c05",
+   "row": 0,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -1500,
+    "maxX": 0,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c06",
+   "row": 0,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -1500,
+    "maxX": 250,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c07",
+   "row": 0,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -1500,
+    "maxX": 500,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c08",
+   "row": 0,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -1500,
+    "maxX": 750,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c09",
+   "row": 0,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -1500,
+    "maxX": 1000,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c10",
+   "row": 0,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -1500,
+    "maxX": 1250,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r00c11",
+   "row": 0,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -1375
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -1500,
+    "maxX": 1500,
+    "maxZ": -1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c00",
+   "row": 1,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -1250,
+    "maxX": -1250,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c01",
+   "row": 1,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -1250,
+    "maxX": -1000,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c02",
+   "row": 1,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -1250,
+    "maxX": -750,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c03",
+   "row": 1,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -1250,
+    "maxX": -500,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c04",
+   "row": 1,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -1250,
+    "maxX": -250,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c05",
+   "row": 1,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -1250,
+    "maxX": 0,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c06",
+   "row": 1,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -1250,
+    "maxX": 250,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c07",
+   "row": 1,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -1250,
+    "maxX": 500,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c08",
+   "row": 1,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -1250,
+    "maxX": 750,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c09",
+   "row": 1,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -1250,
+    "maxX": 1000,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c10",
+   "row": 1,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -1250,
+    "maxX": 1250,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r01c11",
+   "row": 1,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -1125
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -1250,
+    "maxX": 1500,
+    "maxZ": -1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c00",
+   "row": 2,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -1000,
+    "maxX": -1250,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c01",
+   "row": 2,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -1000,
+    "maxX": -1000,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c02",
+   "row": 2,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -1000,
+    "maxX": -750,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c03",
+   "row": 2,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -1000,
+    "maxX": -500,
+    "maxZ": -750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 32,
+    "houses": 32,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   }
+  },
+  {
+   "id": "r02c04",
+   "row": 2,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -1000,
+    "maxX": -250,
+    "maxZ": -750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 85,
+    "houses": 85,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r02c05",
+   "row": 2,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -875
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -1000,
+    "maxX": 0,
+    "maxZ": -750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 16,
+    "houses": 16,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r02c06",
+   "row": 2,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -1000,
+    "maxX": 250,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c07",
+   "row": 2,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -1000,
+    "maxX": 500,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c08",
+   "row": 2,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -1000,
+    "maxX": 750,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c09",
+   "row": 2,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -1000,
+    "maxX": 1000,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c10",
+   "row": 2,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -1000,
+    "maxX": 1250,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r02c11",
+   "row": 2,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -875
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -1000,
+    "maxX": 1500,
+    "maxZ": -750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c00",
+   "row": 3,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -750,
+    "maxX": -1250,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 1,
+    "houses": 1,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 2
+   }
+  },
+  {
+   "id": "r03c01",
+   "row": 3,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -750,
+    "maxX": -1000,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c02",
+   "row": 3,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -750,
+    "maxX": -750,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c03",
+   "row": 3,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -750,
+    "maxX": -500,
+    "maxZ": -500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 9,
+    "houses": 9,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r03c03.png"
+  },
+  {
+   "id": "r03c04",
+   "row": 3,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -750,
+    "maxX": -250,
+    "maxZ": -500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 79,
+    "houses": 79,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r03c04.png"
+  },
+  {
+   "id": "r03c05",
+   "row": 3,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -625
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -750,
+    "maxX": 0,
+    "maxZ": -500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 63,
+    "houses": 63,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r03c05.png"
+  },
+  {
+   "id": "r03c06",
+   "row": 3,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -750,
+    "maxX": 250,
+    "maxZ": -500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 25,
+    "houses": 25,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r03c06.png"
+  },
+  {
+   "id": "r03c07",
+   "row": 3,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -750,
+    "maxX": 500,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c08",
+   "row": 3,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -750,
+    "maxX": 750,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c09",
+   "row": 3,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -750,
+    "maxX": 1000,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c10",
+   "row": 3,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -750,
+    "maxX": 1250,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r03c11",
+   "row": 3,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -625
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -750,
+    "maxX": 1500,
+    "maxZ": -500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r04c00",
+   "row": 4,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -500,
+    "maxX": -1250,
+    "maxZ": -250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 22,
+    "houses": 21,
+    "commercial": 1,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c00.png"
+  },
+  {
+   "id": "r04c01",
+   "row": 4,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -500,
+    "maxX": -1000,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 5,
+    "houses": 5,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r04c02",
+   "row": 4,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -500,
+    "maxX": -750,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 1,
+    "houses": 0,
+    "commercial": 1,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 2
+   }
+  },
+  {
+   "id": "r04c03",
+   "row": 4,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -500,
+    "maxX": -500,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 3,
+    "houses": 3,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 1,
+    "avg": 1
+   }
+  },
+  {
+   "id": "r04c04",
+   "row": 4,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -500,
+    "maxX": -250,
+    "maxZ": -250
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Campo de Beisbol",
+    "Cancha Deportiva",
+    "Campo de Futbol"
+   ],
+   "buildings": {
+    "total": 23,
+    "houses": 21,
+    "commercial": 2,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c04.png"
+  },
+  {
+   "id": "r04c05",
+   "row": 4,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -375
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -500,
+    "maxX": 0,
+    "maxZ": -250
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Cancha Deportiva"
+   ],
+   "buildings": {
+    "total": 21,
+    "houses": 16,
+    "commercial": 0,
+    "civic": 5
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c05.png"
+  },
+  {
+   "id": "r04c06",
+   "row": 4,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -500,
+    "maxX": 250,
+    "maxZ": -250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 54,
+    "houses": 54,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.1
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c06.png"
+  },
+  {
+   "id": "r04c07",
+   "row": 4,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -500,
+    "maxX": 500,
+    "maxZ": -250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 31,
+    "houses": 31,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c07.png"
+  },
+  {
+   "id": "r04c08",
+   "row": 4,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -500,
+    "maxX": 750,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 5,
+    "houses": 5,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 1,
+    "avg": 1
+   }
+  },
+  {
+   "id": "r04c09",
+   "row": 4,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -500,
+    "maxX": 1000,
+    "maxZ": -250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 9,
+    "houses": 9,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r04c09.png"
+  },
+  {
+   "id": "r04c10",
+   "row": 4,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -500,
+    "maxX": 1250,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 7,
+    "houses": 7,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   }
+  },
+  {
+   "id": "r04c11",
+   "row": 4,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -375
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -500,
+    "maxX": 1500,
+    "maxZ": -250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r05c00",
+   "row": 5,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": -250,
+    "maxX": -1250,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 17,
+    "houses": 17,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c00.png"
+  },
+  {
+   "id": "r05c01",
+   "row": 5,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": -250,
+    "maxX": -1000,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 26,
+    "houses": 26,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c01.png"
+  },
+  {
+   "id": "r05c02",
+   "row": 5,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": -250,
+    "maxX": -750,
+    "maxZ": 0
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r05c03",
+   "row": 5,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": -250,
+    "maxX": -500,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 56,
+    "houses": 55,
+    "commercial": 1,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c03.png"
+  },
+  {
+   "id": "r05c04",
+   "row": 5,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": -250,
+    "maxX": -250,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 97,
+    "houses": 97,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c04.png"
+  },
+  {
+   "id": "r05c05",
+   "row": 5,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": -125
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": -250,
+    "maxX": 0,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 95,
+    "houses": 87,
+    "commercial": 8,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c05.png"
+  },
+  {
+   "id": "r05c06",
+   "row": 5,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": -250,
+    "maxX": 250,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 104,
+    "houses": 99,
+    "commercial": 4,
+    "civic": 1
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c06.png"
+  },
+  {
+   "id": "r05c07",
+   "row": 5,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": -250,
+    "maxX": 500,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 87,
+    "houses": 87,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c07.png"
+  },
+  {
+   "id": "r05c08",
+   "row": 5,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": -250,
+    "maxX": 750,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 88,
+    "houses": 88,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c08.png"
+  },
+  {
+   "id": "r05c09",
+   "row": 5,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": -250,
+    "maxX": 1000,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 80,
+    "houses": 80,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c09.png"
+  },
+  {
+   "id": "r05c10",
+   "row": 5,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": -250,
+    "maxX": 1250,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 51,
+    "houses": 51,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c10.png"
+  },
+  {
+   "id": "r05c11",
+   "row": 5,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": -125
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": -250,
+    "maxX": 1500,
+    "maxZ": 0
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 13,
+    "houses": 13,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r05c11.png"
+  },
+  {
+   "id": "r06c00",
+   "row": 6,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 0,
+    "maxX": -1250,
+    "maxZ": 250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r06c01",
+   "row": 6,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 0,
+    "maxX": -1000,
+    "maxZ": 250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r06c02",
+   "row": 6,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 0,
+    "maxX": -750,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 17,
+    "houses": 17,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c02.png"
+  },
+  {
+   "id": "r06c03",
+   "row": 6,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 0,
+    "maxX": -500,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 94,
+    "houses": 93,
+    "commercial": 1,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c03.png"
+  },
+  {
+   "id": "r06c04",
+   "row": 6,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 0,
+    "maxX": -250,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 84,
+    "houses": 84,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c04.png"
+  },
+  {
+   "id": "r06c05",
+   "row": 6,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 125
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 0,
+    "maxX": 0,
+    "maxZ": 250
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Plaza Municipal",
+    "Cancha Deportiva",
+    "Cancha Deportiva",
+    "Cancha Deportiva"
+   ],
+   "buildings": {
+    "total": 90,
+    "houses": 80,
+    "commercial": 3,
+    "civic": 7
+   },
+   "floors": {
+    "max": 3,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c05.png"
+  },
+  {
+   "id": "r06c06",
+   "row": 6,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 0,
+    "maxX": 250,
+    "maxZ": 250
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Cancha Deportiva"
+   ],
+   "buildings": {
+    "total": 87,
+    "houses": 83,
+    "commercial": 1,
+    "civic": 3
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c06.png"
+  },
+  {
+   "id": "r06c07",
+   "row": 6,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 0,
+    "maxX": 500,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 81,
+    "houses": 79,
+    "commercial": 2,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.1
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c07.png"
+  },
+  {
+   "id": "r06c08",
+   "row": 6,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 0,
+    "maxX": 750,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 84,
+    "houses": 84,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c08.png"
+  },
+  {
+   "id": "r06c09",
+   "row": 6,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 0,
+    "maxX": 1000,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 96,
+    "houses": 96,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c09.png"
+  },
+  {
+   "id": "r06c10",
+   "row": 6,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 0,
+    "maxX": 1250,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 76,
+    "houses": 76,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c10.png"
+  },
+  {
+   "id": "r06c11",
+   "row": 6,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 125
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 0,
+    "maxX": 1500,
+    "maxZ": 250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 56,
+    "houses": 56,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r06c11.png"
+  },
+  {
+   "id": "r07c00",
+   "row": 7,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 250,
+    "maxX": -1250,
+    "maxZ": 500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r07c01",
+   "row": 7,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 250,
+    "maxX": -1000,
+    "maxZ": 500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r07c02",
+   "row": 7,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 250,
+    "maxX": -750,
+    "maxZ": 500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r07c03",
+   "row": 7,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 250,
+    "maxX": -500,
+    "maxZ": 500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 5,
+    "houses": 5,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r07c04",
+   "row": 7,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 250,
+    "maxX": -250,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 63,
+    "houses": 63,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c04.png"
+  },
+  {
+   "id": "r07c05",
+   "row": 7,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 375
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 250,
+    "maxX": 0,
+    "maxZ": 500
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Billares Brenda"
+   ],
+   "buildings": {
+    "total": 101,
+    "houses": 77,
+    "commercial": 16,
+    "civic": 8
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c05.png"
+  },
+  {
+   "id": "r07c06",
+   "row": 7,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 250,
+    "maxX": 250,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 108,
+    "houses": 107,
+    "commercial": 0,
+    "civic": 1
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.4
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c06.png"
+  },
+  {
+   "id": "r07c07",
+   "row": 7,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 250,
+    "maxX": 500,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 80,
+    "houses": 80,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c07.png"
+  },
+  {
+   "id": "r07c08",
+   "row": 7,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 250,
+    "maxX": 750,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 82,
+    "houses": 82,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c08.png"
+  },
+  {
+   "id": "r07c09",
+   "row": 7,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 250,
+    "maxX": 1000,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 83,
+    "houses": 83,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c09.png"
+  },
+  {
+   "id": "r07c10",
+   "row": 7,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 250,
+    "maxX": 1250,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 80,
+    "houses": 80,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c10.png"
+  },
+  {
+   "id": "r07c11",
+   "row": 7,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 375
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 250,
+    "maxX": 1500,
+    "maxZ": 500
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 34,
+    "houses": 34,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r07c11.png"
+  },
+  {
+   "id": "r08c00",
+   "row": 8,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 500,
+    "maxX": -1250,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r08c01",
+   "row": 8,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 500,
+    "maxX": -1000,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r08c02",
+   "row": 8,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 500,
+    "maxX": -750,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r08c03",
+   "row": 8,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 500,
+    "maxX": -500,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r08c04",
+   "row": 8,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 500,
+    "maxX": -250,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r08c05",
+   "row": 8,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 625
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 500,
+    "maxX": 0,
+    "maxZ": 750
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [
+    "Plaza"
+   ],
+   "buildings": {
+    "total": 19,
+    "houses": 17,
+    "commercial": 1,
+    "civic": 1
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   }
+  },
+  {
+   "id": "r08c06",
+   "row": 8,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 500,
+    "maxX": 250,
+    "maxZ": 750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 90,
+    "houses": 90,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r08c06.png"
+  },
+  {
+   "id": "r08c07",
+   "row": 8,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 500,
+    "maxX": 500,
+    "maxZ": 750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 85,
+    "houses": 85,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r08c07.png"
+  },
+  {
+   "id": "r08c08",
+   "row": 8,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 500,
+    "maxX": 750,
+    "maxZ": 750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 60,
+    "houses": 60,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r08c08.png"
+  },
+  {
+   "id": "r08c09",
+   "row": 8,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 500,
+    "maxX": 1000,
+    "maxZ": 750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 75,
+    "houses": 75,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r08c09.png"
+  },
+  {
+   "id": "r08c10",
+   "row": 8,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 500,
+    "maxX": 1250,
+    "maxZ": 750
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 73,
+    "houses": 73,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   },
+   "satelliteCrop": "evidence/satellite/blocks/r08c10.png"
+  },
+  {
+   "id": "r08c11",
+   "row": 8,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 625
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 500,
+    "maxX": 1500,
+    "maxZ": 750
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 3,
+    "houses": 3,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 1,
+    "avg": 1
+   }
+  },
+  {
+   "id": "r09c00",
+   "row": 9,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 750,
+    "maxX": -1250,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c01",
+   "row": 9,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 750,
+    "maxX": -1000,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c02",
+   "row": 9,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 750,
+    "maxX": -750,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c03",
+   "row": 9,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 750,
+    "maxX": -500,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c04",
+   "row": 9,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 750,
+    "maxX": -250,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c05",
+   "row": 9,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 875
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 750,
+    "maxX": 0,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r09c06",
+   "row": 9,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 750,
+    "maxX": 250,
+    "maxZ": 1000
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 14,
+    "houses": 14,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r09c07",
+   "row": 9,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 750,
+    "maxX": 500,
+    "maxZ": 1000
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 86,
+    "houses": 86,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r09c08",
+   "row": 9,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 750,
+    "maxX": 750,
+    "maxZ": 1000
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 69,
+    "houses": 69,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.2
+   }
+  },
+  {
+   "id": "r09c09",
+   "row": 9,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 750,
+    "maxX": 1000,
+    "maxZ": 1000
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 58,
+    "houses": 58,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.1
+   }
+  },
+  {
+   "id": "r09c10",
+   "row": 9,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 750,
+    "maxX": 1250,
+    "maxZ": 1000
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 28,
+    "houses": 28,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   }
+  },
+  {
+   "id": "r09c11",
+   "row": 9,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 875
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 750,
+    "maxX": 1500,
+    "maxZ": 1000
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c00",
+   "row": 10,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 1000,
+    "maxX": -1250,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c01",
+   "row": 10,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 1000,
+    "maxX": -1000,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c02",
+   "row": 10,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 1000,
+    "maxX": -750,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c03",
+   "row": 10,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 1000,
+    "maxX": -500,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c04",
+   "row": 10,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 1000,
+    "maxX": -250,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c05",
+   "row": 10,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 1000,
+    "maxX": 0,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c06",
+   "row": 10,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 1000,
+    "maxX": 250,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c07",
+   "row": 10,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 1000,
+    "maxX": 500,
+    "maxZ": 1250
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 10,
+    "houses": 9,
+    "commercial": 1,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.1
+   }
+  },
+  {
+   "id": "r10c08",
+   "row": 10,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 1000,
+    "maxX": 750,
+    "maxZ": 1250
+   },
+   "classification": "parque",
+   "water": false,
+   "parks": [
+    "Kino Mágico"
+   ],
+   "buildings": {
+    "total": 12,
+    "houses": 12,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   }
+  },
+  {
+   "id": "r10c09",
+   "row": 10,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 1000,
+    "maxX": 1000,
+    "maxZ": 1250
+   },
+   "classification": "urbano",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 43,
+    "houses": 43,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 2,
+    "avg": 1.3
+   }
+  },
+  {
+   "id": "r10c10",
+   "row": 10,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 1000,
+    "maxX": 1250,
+    "maxZ": 1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r10c11",
+   "row": 10,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 1125
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 1000,
+    "maxX": 1500,
+    "maxZ": 1250
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c00",
+   "row": 11,
+   "col": 0,
+   "center": {
+    "x": -1375,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -1500,
+    "minZ": 1250,
+    "maxX": -1250,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c01",
+   "row": 11,
+   "col": 1,
+   "center": {
+    "x": -1125,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -1250,
+    "minZ": 1250,
+    "maxX": -1000,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c02",
+   "row": 11,
+   "col": 2,
+   "center": {
+    "x": -875,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -1000,
+    "minZ": 1250,
+    "maxX": -750,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c03",
+   "row": 11,
+   "col": 3,
+   "center": {
+    "x": -625,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -750,
+    "minZ": 1250,
+    "maxX": -500,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c04",
+   "row": 11,
+   "col": 4,
+   "center": {
+    "x": -375,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -500,
+    "minZ": 1250,
+    "maxX": -250,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c05",
+   "row": 11,
+   "col": 5,
+   "center": {
+    "x": -125,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": -250,
+    "minZ": 1250,
+    "maxX": 0,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c06",
+   "row": 11,
+   "col": 6,
+   "center": {
+    "x": 125,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 0,
+    "minZ": 1250,
+    "maxX": 250,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c07",
+   "row": 11,
+   "col": 7,
+   "center": {
+    "x": 375,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 250,
+    "minZ": 1250,
+    "maxX": 500,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c08",
+   "row": 11,
+   "col": 8,
+   "center": {
+    "x": 625,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 500,
+    "minZ": 1250,
+    "maxX": 750,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c09",
+   "row": 11,
+   "col": 9,
+   "center": {
+    "x": 875,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 750,
+    "minZ": 1250,
+    "maxX": 1000,
+    "maxZ": 1500
+   },
+   "classification": "agua",
+   "water": true,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c10",
+   "row": 11,
+   "col": 10,
+   "center": {
+    "x": 1125,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 1000,
+    "minZ": 1250,
+    "maxX": 1250,
+    "maxZ": 1500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  },
+  {
+   "id": "r11c11",
+   "row": 11,
+   "col": 11,
+   "center": {
+    "x": 1375,
+    "z": 1375
+   },
+   "bounds": {
+    "minX": 1250,
+    "minZ": 1250,
+    "maxX": 1500,
+    "maxZ": 1500
+   },
+   "classification": "desierto",
+   "water": false,
+   "parks": [],
+   "buildings": {
+    "total": 0,
+    "houses": 0,
+    "commercial": 0,
+    "civic": 0
+   },
+   "floors": {
+    "max": 0,
+    "avg": 0
+   }
+  }
+ ]
+}
