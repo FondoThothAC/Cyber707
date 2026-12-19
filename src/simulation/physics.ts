@@ -145,6 +145,20 @@ const DRIVABLE_LANDMARK_IDS: ReadonlySet<LandmarkId> = new Set([
 const VEHICLE_HANDLING_PROFILES: Readonly<
   Record<VehicleKind, VehicleHandlingProfile>
 > = {
+  // A quarter horse: much slower than a car, short reverse, very nimble.
+  horse: {
+    baseMaxSpeedMps: 14,
+    boostMaxSpeedMps: 17,
+    maxReverseSpeedMps: -3,
+    accelMps2: 8,
+    boostAccelMps2: 10,
+    brakeDecelMps2: 12,
+    reverseAccelMps2: 3,
+    coastDragMps2: 3.5,
+    baseTurnRate: 2.9,
+    driftTurnMultiplier: 1.2,
+    maxSteerAngle: 0.6,
+  },
   renault4_turbo: {
     baseMaxSpeedMps: 41,
     boostMaxSpeedMps: 56,

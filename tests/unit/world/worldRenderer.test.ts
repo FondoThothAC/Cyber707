@@ -399,6 +399,7 @@ describe('shouldUseFerrariModel & shouldRebuildVehicleMesh', () => {
 describe('resolveHeadlightHeight', () => {
   it('returns calibrated headlight mount heights for every Kino vehicle kind', () => {
     const expectedHeights: Readonly<Record<VehicleKind, number>> = {
+      horse: 1.55,
       renault4_turbo: 0.68,
       spark_gt_turbo: 0.62,
       willys_v8: 0.84,

@@ -42,6 +42,8 @@ export interface RiggedCharacterActions {
   readonly walk?: THREE.AnimationAction;
   readonly run?: THREE.AnimationAction;
   readonly dance?: THREE.AnimationAction;
+  readonly jump?: THREE.AnimationAction;
+  readonly die?: THREE.AnimationAction;
 }
 
 export interface RiggedCharacterRig {
@@ -3940,6 +3942,77 @@ function buildPoliceMesh(colorHex: number, accentHex: number): THREE.Group {
 }
 
 /**
+ * Sculpts a Sonoran quarter horse with coat, mane, tail, saddle and blanket.
+ * Front is +Z and hooves rest on y = 0, the same convention as the cars.
+ */
+export function buildHorseMesh(colorHex: number, accentHex: number): THREE.Group {
+  const group = new THREE.Group();
+  group.name = 'vehicle_horse';
+
+  const coatMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.82 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.9 });
+  const hoofMat = new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 0.65 });
+  const saddleMat = new THREE.MeshStandardMaterial({ color: 0x6b3a1e, roughness: 0.55 });
+  const blanketMat = new THREE.MeshStandardMaterial({ color: 0xb03a2e, roughness: 0.85 });
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0d0906, roughness: 0.25 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xb8b2a4, roughness: 0.35, metalness: 0.7 });
+
+  // Torso along Z.
+  addMesh(group, new THREE.CapsuleGeometry(0.36, 1.0, 4, 10), coatMat, {
+    y: 1.18,
+    z: -0.02,
+    rx: Math.PI / 2,
+    sx: 0.82,
+  });
+  // Chest.
+  addMesh(group, new THREE.SphereGeometry(0.34, 10, 8), coatMat, { y: 1.24, z: 0.5, sx: 0.85 });
+  // Hindquarters.
+  addMesh(group, new THREE.SphereGeometry(0.38, 10, 8), coatMat, { y: 1.22, z: -0.52, sx: 0.9 });
+
+  // Neck rising forward.
+  addMesh(group, new THREE.CylinderGeometry(0.16, 0.26, 0.8, 8), coatMat, {
+    y: 1.62,
+    z: 0.62,
+    rx: 0.42,
+  });
+  // Head and muzzle.
+  addMesh(group, new THREE.BoxGeometry(0.24, 0.3, 0.5), coatMat, { y: 1.98, z: 0.86, rx: 0.55 });
+  addMesh(group, new THREE.BoxGeometry(0.18, 0.2, 0.28), coatMat, { y: 1.88, z: 1.12, rx: 0.55 });
+  // Ears.
+  for (const ex of [-0.08, 0.08] as const) {
+    addMesh(group, new THREE.ConeGeometry(0.045, 0.14, 5), coatMat, { x: ex, y: 2.12, z: 0.76 });
+  }
+  // Eyes.
+  for (const ex of [-0.13, 0.13] as const) {
+    addMesh(group, new THREE.SphereGeometry(0.035, 6, 5), eyeMat, { x: ex, y: 2.02, z: 0.98, castShadow: false });
+  }
+  // Mane along the neck.
+  addMesh(group, new THREE.BoxGeometry(0.08, 0.62, 0.22), darkMat, { y: 1.7, z: 0.58, rx: 0.42 });
+  // Tail.
+  addMesh(group, new THREE.CylinderGeometry(0.05, 0.1, 0.62, 6), darkMat, { y: 1.18, z: -0.8, rx: -0.55 });
+
+  // Legs and hooves.
+  for (const [lx, lz] of [[-0.2, 0.42], [0.2, 0.42], [-0.2, -0.44], [0.2, -0.44]] as const) {
+    addMesh(group, new THREE.CylinderGeometry(0.06, 0.045, 0.92, 6), coatMat, { x: lx, y: 0.5, z: lz });
+    addMesh(group, new THREE.CylinderGeometry(0.062, 0.07, 0.1, 6), hoofMat, { x: lx, y: 0.05, z: lz });
+  }
+
+  // Saddle, blanket and stirrups.
+  addMesh(group, new THREE.BoxGeometry(0.48, 0.05, 0.62), blanketMat, { y: 1.52, z: 0.02 });
+  addMesh(group, new THREE.BoxGeometry(0.36, 0.1, 0.44), saddleMat, { y: 1.59, z: 0.02 });
+  addMesh(group, new THREE.BoxGeometry(0.22, 0.12, 0.1), saddleMat, { y: 1.66, z: 0.24 });
+  for (const sx of [-0.26, 0.26] as const) {
+    addMesh(group, new THREE.BoxGeometry(0.03, 0.36, 0.04), darkMat, { x: sx, y: 1.36, z: 0.02, castShadow: false });
+    addMesh(group, new THREE.TorusGeometry(0.06, 0.015, 5, 8), metalMat, { x: sx, y: 1.16, z: 0.02, castShadow: false });
+  }
+  // Bridle.
+  addMesh(group, new THREE.BoxGeometry(0.2, 0.06, 0.06), darkMat, { y: 1.94, z: 1.02, rx: 0.55, castShadow: false });
+  addMesh(group, new THREE.BoxGeometry(0.06, 0.3, 0.06), darkMat, { y: 2.02, z: 0.98, rx: 0.55, castShadow: false });
+
+  return group;
+}
+
+/**
  * Constructs a distinct sculpted clearcoat PBR 3D vehicle mesh for every Kino VehicleKind
  * (classic fleet and motos delegate to classicFleetMeshes / motorcycleMeshes), complete with authentic front & rear Sonoran license plates, interior cabin, concave
  * 5-spoke alloys, headlights/brakelights, and optional neon underglow on player cars.
@@ -3951,6 +4024,8 @@ export function createVehicleMesh(
   neonHex?: number,
 ): THREE.Group {
   switch (kind) {
+    case 'horse':
+      return buildHorseMesh(colorHex, accentHex ?? 0x2b1d12);
     case 'renault4_turbo':
       return buildRenault4TurboMesh(colorHex, accentHex ?? 0x1e222e, neonHex);
     case 'spark_gt_turbo':
@@ -4660,7 +4735,14 @@ function findAnimationClip(
     return exact;
   }
   const lower = expectedName.toLowerCase();
-  return clips.find((clip) => clip.name.toLowerCase() === lower);
+  const direct = clips.find((clip) => clip.name.toLowerCase() === lower);
+  if (direct) {
+    return direct;
+  }
+  // The Kenney mini-character set names some clips differently.
+  const aliases: Readonly<Record<string, string>> = { run: 'sprint', dance: 'emote-yes' };
+  const alias = aliases[lower];
+  return alias ? clips.find((clip) => clip.name.toLowerCase() === alias) : undefined;
 }
 
 /**
@@ -4754,6 +4836,10 @@ export function createRiggedCharacterMesh(
   const idle = idleClip ? mixer.clipAction(idleClip) : undefined;
   const walk = walkClip ? mixer.clipAction(walkClip) : undefined;
   const run = runClip ? mixer.clipAction(runClip) : undefined;
+  const jumpClip = findAnimationClip(characterAsset.animations, 'Jump');
+  const dieClip = findAnimationClip(characterAsset.animations, 'Die');
+  const jump = jumpClip ? mixer.clipAction(jumpClip) : undefined;
+  const die = dieClip ? mixer.clipAction(dieClip) : undefined;
 
   if (idle) {
     idle.play();
@@ -4766,6 +4852,8 @@ export function createRiggedCharacterMesh(
       ...(idle ? { idle } : {}),
       ...(walk ? { walk } : {}),
       ...(run ? { run } : {}),
+      ...(jump ? { jump } : {}),
+      ...(die ? { die } : {}),
     },
   };
 }
@@ -5848,11 +5936,15 @@ export function createValeriaPlayerMesh(
   const danceClip =
     findAnimationClip(valeriaAsset.animations, 'SambaDance') ??
     findAnimationClip(valeriaAsset.animations, 'Dance');
+  const jumpClip =
+    findAnimationClip(locomotionClips, 'Jump') ??
+    findAnimationClip(valeriaAsset.animations, 'Jump');
 
   const idle = idleClip ? mixer.clipAction(idleClip) : undefined;
   const walk = walkClip ? mixer.clipAction(walkClip) : undefined;
   const run = runClip ? mixer.clipAction(runClip) : undefined;
   const dance = danceClip ? mixer.clipAction(danceClip) : undefined;
+  const jump = jumpClip ? mixer.clipAction(jumpClip) : undefined;
 
   if (idle) {
     idle.play();
@@ -5867,6 +5959,7 @@ export function createValeriaPlayerMesh(
       ...(walk ? { walk } : {}),
       ...(run ? { run } : {}),
       ...(dance ? { dance } : {}),
+      ...(jump ? { jump } : {}),
     },
   };
 }

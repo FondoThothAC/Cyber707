@@ -572,6 +572,8 @@ export const KINO_MAP: WorldMapConfig = {
     },
   ],
   parkedVehicles: [
+    { id: 'parked_horse_muelle', vehicleKind: 'horse', x: -135, z: 505, heading: 0.8, colorHex: 0x6f4e37 },
+    { id: 'parked_horse_colisio', vehicleKind: 'horse', x: -245, z: -410, heading: 1.2, colorHex: 0x5c3a21 },
     { id: 'parked_station_classic', vehicleKind: 'willys_v8', x: 3010, z: 640, heading: Math.PI / 2, colorHex: 0x8b4513 },
     { id: 'parked_muelle_1', vehicleKind: 'willys_v8', x: -150, z: 515, heading: -Math.PI / 4, colorHex: 0x5c6b57 },
     { id: 'parked_muelle_2', vehicleKind: 'renault4_turbo', x: -185, z: 505, heading: -Math.PI / 4, colorHex: 0x2b6cb0 },

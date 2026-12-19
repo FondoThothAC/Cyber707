@@ -234,11 +234,9 @@ export function buildKinoTraditionalTransports(): THREE.Group {
   const root = new THREE.Group();
   root.name = 'kino_traditional_transports';
 
-  // Horses & donkeys in Colisio, Centro & Artesanos
+  // Donkeys in the street (the rideable horses are real parked vehicles now).
   const animals: readonly { readonly x: number; readonly z: number; readonly yaw: number; readonly color: number; readonly scale: number }[] = [
-    { x: -135, z: 505, yaw: 0.8, color: 0x6f4e37, scale: 1.0 }, // Horse near Muelle
     { x: -35, z: 118, yaw: -0.5, color: 0x8d8780, scale: 0.76 }, // Donkey near Plaza Municipal
-    { x: -245, z: -410, yaw: 1.2, color: 0x5c3a21, scale: 1.0 }, // Horse in Colisio
     { x: -410, z: -340, yaw: 0.4, color: 0x8d8780, scale: 0.76 }, // Donkey near Artesanos
   ];
   for (const a of animals) {

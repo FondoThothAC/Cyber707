@@ -44,6 +44,7 @@ export type PlayerCarKind =
   | MotorcycleKind;
 
 export type VehicleKind =
+  | 'horse'
   | PlayerCarKind
   | 'taxi'
   | 'mio_bus'

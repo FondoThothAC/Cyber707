@@ -445,6 +445,8 @@ export function shouldRebuildVehicleMesh(
  */
 export function resolveHeadlightHeight(kind: VehicleKind): number {
   switch (kind) {
+    case 'horse':
+      return 1.55;
     case 'renault4_turbo':
       return 0.68;
     case 'spark_gt_turbo':
@@ -546,7 +548,7 @@ export function resolveExhaustBackfire(
   return null;
 }
 
-type CharacterLocomotionState = 'idle' | 'walk' | 'run' | 'dance';
+type CharacterLocomotionState = 'idle' | 'walk' | 'run' | 'dance' | 'jump' | 'die';
 
 interface RoadblockOfficerEntry {
   readonly group: THREE.Group;
@@ -2037,15 +2039,23 @@ export class WorldRenderer {
           CRISTO_REY_PLAYER_DANCE_DISTANCE_SQ,
         );
       const gait = resolveLocomotionPlayback(player.speedMps, player.isSprinting);
-      const targetState: CharacterLocomotionState = shouldDanceAtCristoRey
-        ? 'dance'
-        : gait.state;
+      const airborne = player.isGrounded === false;
+      const targetState: CharacterLocomotionState = airborne
+        ? 'jump'
+        : shouldDanceAtCristoRey
+          ? 'dance'
+          : gait.state;
 
       this.transitionCharacterState(targetState);
 
       // Match stride cadence to the simulated ground speed so feet stay planted (no sliding).
       const activeAction = this.characterActions[this.activeCharacterState];
-      if (activeAction && this.activeCharacterState !== 'dance') {
+      if (
+        activeAction &&
+        this.activeCharacterState !== 'dance' &&
+        this.activeCharacterState !== 'jump' &&
+        this.activeCharacterState !== 'die'
+      ) {
         activeAction.timeScale = gait.timeScale;
       }
 
@@ -2084,12 +2094,14 @@ export class WorldRenderer {
     const prevAction = this.characterActions[this.activeCharacterState];
     const nextAction = this.characterActions[targetState];
     if (nextAction) {
+      const isOneShot = targetState === 'jump' || targetState === 'die';
       nextAction
         .reset()
-        .setLoop(THREE.LoopRepeat, Infinity)
+        .setLoop(isOneShot ? THREE.LoopOnce : THREE.LoopRepeat, isOneShot ? 1 : Infinity)
         .setEffectiveTimeScale(1)
         .setEffectiveWeight(1)
         .play();
+      nextAction.clampWhenFinished = isOneShot;
       if (prevAction && prevAction !== nextAction) {
         prevAction.crossFadeTo(nextAction, CHARACTER_CROSSFADE_SECONDS, false);
       }

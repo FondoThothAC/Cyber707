@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>FBX → GLB (herramienta local)</title>
+  </head>
+  <body style="font-family: system-ui; padding: 24px; background: #1c1c1c; color: #eee">
+    <h1>FBX → GLB</h1>
+    <p>Herramienta de desarrollo: convierte un FBX de Mixamo a GLB usando three.js en el navegador.</p>
+    <input type="file" id="file" accept=".fbx" style="margin: 12px 0" />
+    <pre id="status" style="white-space: pre-wrap"></pre>
+    <script type="module">
+      import * as THREE from 'three';
+      import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
+      import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+
+      const input = document.getElementById('file');
+      const status = document.getElementById('status');
+      input.addEventListener('change', async () => {
+        const file = input.files[0];
+        if (!file) return;
+        try {
+          status.textContent = `Leyendo ${file.name} (${file.size} bytes)...`;
+          const buffer = await file.arrayBuffer();
+          const fbx = new FBXLoader().parse(buffer, '');
+          const clipNames = fbx.animations.map((clip) => clip.name).join(', ') || '(sin clips)';
+          const boneNames = [];
+          fbx.traverse((node) => {
+            if (node.isBone) boneNames.push(node.name);
+          });
+          status.textContent =
+            `Clips: ${clipNames}\nHuesos (${boneNames.length}): ${boneNames.slice(0, 12).join(', ')}...\n` +
+            'Exportando GLB...';
+          const exporter = new GLTFExporter();
+          const glb = await exporter.parseAsync(fbx, {
+            binary: true,
+            animations: fbx.animations,
+            onlyVisible: false,
+          });
+          const blob = new Blob([glb], { type: 'model/gltf-binary' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = file.name.replace(/\.fbx$/i, '.glb');
+          link.click();
+          status.textContent += `\nListo: ${file.name.replace(/\.fbx$/i, '.glb')} (${glb.byteLength} bytes)`;
+          window.__conversion = { clipNames, bones: boneNames.length, bytes: glb.byteLength };
+        } catch (error) {
+          status.textContent = `Error: ${error}`;
+          window.__conversion = { error: String(error) };
+        }
+      });
+    </script>
+  </body>
+</html>

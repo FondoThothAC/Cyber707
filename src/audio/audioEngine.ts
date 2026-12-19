@@ -186,6 +186,12 @@ const CHIVA_CUCARACHA_NOTES: readonly {
 ];
 
 const VEHICLE_ENGINE_CURVES: Readonly<Record<VehicleKind, VehicleEngineCurve>> = {
+  // Hooves, not an engine: a low, quiet curve.
+  horse: {
+    thresholdsKmh: [0, 12, 24, 36, 48, 60],
+    minHz: 60,
+    maxHz: 150,
+  },
   renault4_turbo: {
     thresholdsKmh: [0, 38, 78, 122, 168, 222],
     minHz: 82,

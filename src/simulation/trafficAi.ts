@@ -97,6 +97,7 @@ export interface CreateInitialVehiclesOptions {
 }
 
 const VEHICLE_DIMENSIONS: Readonly<Record<VehicleKind, VehicleDimensions>> = {
+  horse: { halfWidth: 0.38, halfLength: 1.2 },
   renault4_turbo: { halfWidth: 0.94, halfLength: 2.05 },
   spark_gt_turbo: { halfWidth: 0.92, halfLength: 1.98 },
   willys_v8: { halfWidth: 1.04, halfLength: 2.15 },
