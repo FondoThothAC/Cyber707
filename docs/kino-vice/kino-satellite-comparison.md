@@ -63,3 +63,24 @@ At the ~1.4 m/px Esri resolution the roof shadows of the dense blocks read as
 single-storey flat roofs with occasional two-storey volumes, matching the census
 estimate (1–2 floors, max 3 for the church/commercial). This is an eyeball
 estimate, not a measured count.
+
+## Mapillary coverage (2026-12-18, token available)
+
+Mapillary was queried with the project token (`MAPILLARY_TOKEN` in `.env.local`):
+
+| Area | Query | Images |
+|---|---|---|
+| Kino (3 km zone) | bbox −111.955,28.817,−111.924,28.834 | **0** |
+| Hermosillo centro | bbox −110.99,29.06,−110.93,29.10 | 100+ (limit reached) |
+| CDMX (sanity check) | bbox −99.20,19.38,−99.10,19.46 | 100+ (limit reached) |
+
+`scripts/fetchStreetLevel.mjs` now covers both zones: it saves Mapillary
+thumbnails per 250 m cell and only falls back to Google when Mapillary has
+nothing (Google is skipped automatically while billing is disabled).
+
+- Kino: 53 cells → 0 images (no Mapillary coverage at all).
+- Hermosillo: 36 cells → **90 images in 30 cells**, saved under
+  `docs/kino-vice/evidence/streetview/hermosillo/mapillary/` (6 cells empty).
+
+So for Kino, street-level verification remains impossible with Mapillary;
+Google Street View needs billing enabled on the Cloud project.

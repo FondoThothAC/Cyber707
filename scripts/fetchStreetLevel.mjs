@@ -1,25 +1,23 @@
 #!/usr/bin/env node
 /**
- * Street-level imagery fetcher for the Kino block census.
+ * Street-level imagery fetcher for the KINO VICE zones.
  *
  * Reads credentials from .env.local (gitignored):
  *   MAPILLARY_TOKEN=...      Mapillary API token (preferred source)
- *   GOOGLE_MAPS_API_KEY=...   Street View Static API (fallback)
+ *   GOOGLE_MAPS_API_KEY=...   Street View Static API (fallback, needs billing)
  *
- * For every urban/park cell of docs/kino-vice/kino-block-census.json it tries
- * Mapillary first and falls back to Street View when Mapillary has no imagery:
- *   - Mapillary: searches images inside the cell bbox and downloads thumbnails.
- *   - Google: checks Street View metadata at the cell center and downloads the
- *     panorama when coverage exists (status OK).
+ * Cells come from the Kino block census (docs/kino-vice/kino-block-census.json)
+ * or from a 250 m grid over the Hermosillo baked data. For each urban/park
+ * cell it tries Mapillary first and falls back to Street View only when
+ * Mapillary has no imagery.
  *
- * Outputs: docs/kino-vice/evidence/streetview/mapillary/<cell>-<id>.jpg
- *          docs/kino-vice/evidence/streetview/google/<cell>.jpg
+ * Outputs: docs/kino-vice/evidence/streetview/<zone>/<provider>/...
  *
  * Usage:
- *   node scripts/fetchStreetLevel.mjs              # Mapillary first, Google fallback
- *   node scripts/fetchStreetLevel.mjs mapillary    # only Mapillary
- *   node scripts/fetchStreetLevel.mjs google       # only Google
- *   node scripts/fetchStreetLevel.mjs --dry-run    # list cells, no requests
+ *   node scripts/fetchStreetLevel.mjs                       # all zones
+ *   node scripts/fetchStreetLevel.mjs --zone hermosillo     # one zone
+ *   node scripts/fetchStreetLevel.mjs --no-google           # Mapillary only
+ *   node scripts/fetchStreetLevel.mjs --dry-run             # list cells
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,14 +25,24 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const CENSUS = path.join(ROOT, 'docs/kino-vice/kino-block-census.json');
 const ENV_FILE = path.join(ROOT, '.env.local');
 const OUT = path.join(ROOT, 'docs/kino-vice/evidence/streetview');
+const CELL_SIZE = 250;
 
-const LAT0 = 28.825693;
-const LON0 = -111.939444;
 const M_PER_LAT = 111320.0;
-const M_PER_LON = 111320.0 * Math.cos((LAT0 * Math.PI) / 180);
+
+const ZONES = {
+  kino: {
+    lat0: 28.825693,
+    lon0: -111.939444,
+    census: 'docs/kino-vice/kino-block-census.json',
+  },
+  hermosillo: {
+    lat0: 29.080337,
+    lon0: -110.958532,
+    baked: 'src/config/maps/hermosilloBakedData.json',
+  },
+};
 
 function readEnv() {
   const env = {};
@@ -50,20 +58,48 @@ function readEnv() {
 async function download(url, file) {
   const res = await fetch(url);
   if (!res.ok) return false;
-  const buf = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(file, buf);
+  fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   return true;
 }
 
-/** Mapillary imagery for one cell. Returns the number of images saved. */
-async function mapillaryCell(cell, token) {
-  const dir = path.join(OUT, 'mapillary');
+/** Cells of a zone: census cells (Kino) or a grid over the baked data (Hermosillo). */
+function cellsForZone(zone) {
+  if (zone.census) {
+    const census = JSON.parse(fs.readFileSync(path.join(ROOT, zone.census), 'utf8'));
+    return census.cells.filter((c) => c.classification === 'urbano' || c.classification === 'parque');
+  }
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, zone.baked), 'utf8'));
+  const xs = data.buildings.map((b) => b.x);
+  const zs = data.buildings.map((b) => b.z);
+  const minX = Math.floor(Math.min(...xs) / CELL_SIZE) * CELL_SIZE;
+  const minZ = Math.floor(Math.min(...zs) / CELL_SIZE) * CELL_SIZE;
+  const maxX = Math.ceil(Math.max(...xs) / CELL_SIZE) * CELL_SIZE;
+  const maxZ = Math.ceil(Math.max(...zs) / CELL_SIZE) * CELL_SIZE;
+  const cells = [];
+  for (let z = minZ; z < maxZ; z += CELL_SIZE) {
+    for (let x = minX; x < maxX; x += CELL_SIZE) {
+      const count = data.buildings.filter((b) => b.x >= x && b.x < x + CELL_SIZE && b.z >= z && b.z < z + CELL_SIZE).length;
+      if (count === 0) continue;
+      const id = `x${String(x).replace('-', 'm')}z${String(z).replace('-', 'm')}`;
+      cells.push({
+        id,
+        center: { x: x + CELL_SIZE / 2, z: z + CELL_SIZE / 2 },
+        bounds: { minX: x, minZ: z, maxX: x + CELL_SIZE, maxZ: z + CELL_SIZE },
+        buildings: count,
+      });
+    }
+  }
+  return cells;
+}
+
+async function mapillaryCell(cell, token, zone, mPerLon) {
+  const dir = path.join(OUT, zone, 'mapillary');
   fs.mkdirSync(dir, { recursive: true });
   const { minX, minZ, maxX, maxZ } = cell.bounds;
-  const minLon = LON0 + minX / M_PER_LON;
-  const maxLon = LON0 + maxX / M_PER_LON;
-  const maxLat = LAT0 - minZ / M_PER_LAT;
-  const minLat = LAT0 - maxZ / M_PER_LAT;
+  const minLon = ZONES[zone].lon0 + minX / mPerLon;
+  const maxLon = ZONES[zone].lon0 + maxX / mPerLon;
+  const maxLat = ZONES[zone].lat0 - minZ / M_PER_LAT;
+  const minLat = ZONES[zone].lat0 - maxZ / M_PER_LAT;
   const url =
     'https://graph.mapillary.com/images?fields=id,thumb_1024_url,captured_at' +
     `&bbox=${minLon},${minLat},${maxLon},${maxLat}&limit=3&access_token=${token}`;
@@ -78,15 +114,15 @@ async function mapillaryCell(cell, token) {
   return saved;
 }
 
-/** Google Street View for one cell. Returns 1 when a panorama was saved. */
-async function googleCell(cell, key) {
-  const dir = path.join(OUT, 'google');
+async function googleCell(cell, key, zone, mPerLon) {
+  const dir = path.join(OUT, zone, 'google');
   fs.mkdirSync(dir, { recursive: true });
-  const lat = LAT0 - cell.center.z / M_PER_LAT;
-  const lon = LON0 + cell.center.x / M_PER_LON;
+  const lat = ZONES[zone].lat0 - cell.center.z / M_PER_LAT;
+  const lon = ZONES[zone].lon0 + cell.center.x / mPerLon;
   const meta = await fetch(
     `https://maps.googleapis.com/maps/api/streetview/metadata?location=${lat},${lon}&key=${key}`,
   ).then((r) => r.json());
+  if (meta.status === 'REQUEST_DENIED') return 'denied';
   if (meta.status !== 'OK') return 0;
   const img = `https://maps.googleapis.com/maps/api/streetview?size=640x480&location=${lat},${lon}&key=${key}`;
   return (await download(img, path.join(dir, `${cell.id}.jpg`))) ? 1 : 0;
@@ -94,40 +130,45 @@ async function googleCell(cell, key) {
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
-const onlyMapillary = args.includes('mapillary') && !args.includes('google');
-const onlyGoogle = args.includes('google') && !args.includes('mapillary');
-
-const census = JSON.parse(fs.readFileSync(CENSUS, 'utf8'));
-const cells = census.cells.filter((c) => c.classification === 'urbano' || c.classification === 'parque');
-console.log(`${cells.length} urban/park cells`);
-
-if (dryRun) {
-  console.log('mapillary first, google fallback');
-  console.log(cells.slice(0, 5).map((c) => c.id).join(', '), '...');
-  process.exit(0);
-}
+const noGoogle = args.includes('--no-google');
+const zoneArg = args.indexOf('--zone');
+const zoneIds = zoneArg >= 0 ? [args[zoneArg + 1]] : Object.keys(ZONES);
 
 const env = readEnv();
-if (!env.MAPILLARY_TOKEN && !env.GOOGLE_MAPS_API_KEY) {
-  console.log('missing MAPILLARY_TOKEN and GOOGLE_MAPS_API_KEY in .env.local');
-  process.exit(1);
-}
+const stats = {};
+let googleDenied = false;
 
-const stats = { mapillaryCells: 0, mapillaryImages: 0, googleCells: 0, emptyCells: 0 };
-for (const cell of cells) {
-  let got = 0;
-  if (!onlyGoogle && env.MAPILLARY_TOKEN) {
-    got = await mapillaryCell(cell, env.MAPILLARY_TOKEN);
-    if (got > 0) {
-      stats.mapillaryCells += 1;
-      stats.mapillaryImages += got;
+for (const zone of zoneIds) {
+  const conf = ZONES[zone];
+  if (!conf) throw new Error(`unknown zone: ${zone}`);
+  const cells = cellsForZone(conf);
+  const mPerLon = 111320.0 * Math.cos((conf.lat0 * Math.PI) / 180);
+  console.log(`${zone}: ${cells.length} cells`);
+  if (dryRun) continue;
+
+  const s = { mapillaryCells: 0, mapillaryImages: 0, googleCells: 0, emptyCells: 0 };
+  for (const cell of cells) {
+    let got = 0;
+    if (env.MAPILLARY_TOKEN) {
+      got = await mapillaryCell(cell, env.MAPILLARY_TOKEN, zone, mPerLon);
+      if (got > 0) {
+        s.mapillaryCells += 1;
+        s.mapillaryImages += got;
+      }
     }
+    if (got === 0 && !noGoogle && !googleDenied && env.GOOGLE_MAPS_API_KEY) {
+      const g = await googleCell(cell, env.GOOGLE_MAPS_API_KEY, zone, mPerLon);
+      if (g === 'denied') {
+        googleDenied = true;
+        console.log('google: billing not enabled, skipping Google for the rest of the run');
+      } else if (g > 0) {
+        s.googleCells += 1;
+        got = g;
+      }
+    }
+    if (got === 0) s.emptyCells += 1;
   }
-  if (got === 0 && !onlyMapillary && env.GOOGLE_MAPS_API_KEY) {
-    got = await googleCell(cell, env.GOOGLE_MAPS_API_KEY);
-    if (got > 0) stats.googleCells += 1;
-  }
-  if (got === 0) stats.emptyCells += 1;
+  stats[zone] = s;
 }
 
-console.log(JSON.stringify(stats));
+if (!dryRun) console.log(JSON.stringify(stats, null, 1));
