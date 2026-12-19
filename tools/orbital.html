@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KINO VICE — Ciudad Orbital (prototipo)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #05050d;
+        color: #e8e8ff;
+        font-family: system-ui, sans-serif;
+      }
+      #orbital-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .hud {
+        position: fixed;
+        pointer-events: none;
+        text-shadow: 0 1px 3px #000;
+      }
+      #hud-biome {
+        top: 18px;
+        left: 20px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #9ffcff;
+        border: 1px solid #3be8ff55;
+        background: #061a2288;
+        padding: 8px 14px;
+        border-radius: 6px;
+      }
+      #hud-pad {
+        top: 70px;
+        left: 20px;
+        font-size: 13px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: #0008;
+      }
+      #hud-pad.ok {
+        color: #9dff6b;
+        border: 1px solid #9dff6b55;
+      }
+      #hud-pad.pad {
+        color: #ffd54f;
+        border: 1px solid #ffd54f55;
+      }
+      #hud-speed {
+        bottom: 18px;
+        right: 22px;
+        font-size: 26px;
+        font-weight: 700;
+      }
+      #hud-help {
+        bottom: 18px;
+        left: 20px;
+        font-size: 13px;
+        line-height: 1.5;
+        background: #0008;
+        padding: 10px 14px;
+        border-radius: 6px;
+      }
+      kbd {
+        background: #ffffff1c;
+        border: 1px solid #ffffff33;
+        border-radius: 3px;
+        padding: 1px 6px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="orbital-canvas"></canvas>
+    <div class="hud" id="hud-biome">Centro de neón</div>
+    <div class="hud" id="hud-pad">Mando no detectado (usa teclado)</div>
+    <div class="hud" id="hud-speed">0 km/h</div>
+    <div class="hud" id="hud-help">
+      <b>Mando:</b> stick izquierdo mover · stick derecho cámara · <kbd>A</kbd> saltar · <kbd>X</kbd> correr<br />
+      <b>Teclado:</b> <kbd>WASD</kbd> mover · <kbd>Flechas</kbd> cámara · <kbd>Espacio</kbd> saltar · <kbd>Shift</kbd> correr
+    </div>
+    <script type="module" src="/src/orbital/orbitalMain.ts"></script>
+  </body>
+</html>
