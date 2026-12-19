@@ -81,6 +81,13 @@ export const LOCALE_KINO_ES = {
   ] as readonly ControlHintItem[],
 
   missions: {
+    sd_m01_tutorial: {
+      title: 'Bienvenido al Infierno',
+      subtitle: 'M01 · Tutorial · Estación Central de Hermosillo',
+      description: 'Llega a Hermosillo, enfréntate a los matones de Garza, roba un auto clásico y escapa de la patrulla hasta el taller de Don Chema en el Cerro de la Campana.',
+      rewardCop: 150,
+      badge: 'Tutorial',
+    },
     s1_m01_muelle: {
       title: 'Carga en el Muelle',
       subtitle: 'Misión 01 · El primer flete de los Ortega',
@@ -147,6 +154,7 @@ export const LOCALE_KINO_ES = {
     audioMutedBadge: 'Silenciado',
     landmarksLabel: 'Lugares vistos',
     tickerTag: 'KINO VIRAL',
+    weaponLabel: 'Arma',
     directionStraight: 'De frente',
     directionLeft: 'A la izquierda',
     directionRight: 'A la derecha',

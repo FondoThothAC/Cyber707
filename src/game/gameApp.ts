@@ -677,6 +677,9 @@ export class GameApp {
       enableRivals: false,
     });
     applyRendererGarageAppearance(this.worldRenderer, this.garageConfig);
+    if (missionId === 'sd_m01_tutorial') {
+      this.world.equipItem('revolver');
+    }
     const missionSnap = this.missionDirector.startMission(missionId, options);
     this.resetVoiceAndPursuitTrackers(start.initialWantedStars);
     this.syncSpokenMissionDialogue(missionSnap);

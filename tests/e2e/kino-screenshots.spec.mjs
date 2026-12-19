@@ -38,6 +38,23 @@ test.describe('KINO VICE gameplay screens', () => {
     await page.keyboard.press('KeyG');
     await page.waitForTimeout(500);
 
+    // Sol de Plomo tutorial starts at Hermosillo Central Station.
+    await page.getByTestId('btn-mission-0').click();
+    await page.waitForFunction(
+      () =>
+        window.__KINO_VICE__?.mode === 'playing' &&
+        window.__KINO_VICE__?.mission.activeMission === 'sd_m01_tutorial',
+      undefined,
+      { timeout: 60_000 },
+    );
+    await page.waitForTimeout(2500);
+    await shot(page, '06-tutorial-hermosillo.png');
+    await page.keyboard.press('Escape');
+    await page.getByTestId('btn-pause-title').click();
+    await page.waitForFunction(() => window.__KINO_VICE__?.mode === 'title', undefined, {
+      timeout: 30_000,
+    });
+
     // Mission 1 on foot.
     await page.getByTestId('btn-mission-1').click();
     await page.waitForFunction(() => window.__KINO_VICE__?.mode === 'playing', undefined, {

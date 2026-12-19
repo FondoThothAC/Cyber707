@@ -12,6 +12,7 @@ export type GameMode =
   | 'victory';
 
 export type MissionId =
+  | 'sd_m01_tutorial'
   | 's1_m01_muelle'
   | 's1_m02_corredor'
   | 's1_m03_mina'

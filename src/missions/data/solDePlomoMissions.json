@@ -1,0 +1,377 @@
+{
+  "campaign": "Sol de Plomo",
+  "era": 1954,
+  "missions": [
+    {
+      "id": "M01",
+      "number": 1,
+      "title": "El regreso",
+      "titleEn": "The Return",
+      "chapter": "tutorial"
+    },
+    {
+      "id": "M02",
+      "number": 2,
+      "title": "El aceitoso",
+      "titleEn": "The Oily One",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M03",
+      "number": 3,
+      "title": "La deuda de Julián",
+      "titleEn": "Julián's Debt",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M04",
+      "number": 4,
+      "title": "Cantina La Paloma",
+      "titleEn": "The Dove Cantina",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M05",
+      "number": 5,
+      "title": "El mensaje",
+      "titleEn": "The Message",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M06",
+      "number": 6,
+      "title": "La Catedral",
+      "titleEn": "The Cathedral",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M07",
+      "number": 7,
+      "title": "El cobrador",
+      "titleEn": "The Collector",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M08",
+      "number": 8,
+      "title": "La pensión",
+      "titleEn": "The Boarding House",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M09",
+      "number": 9,
+      "title": "La patrulla",
+      "titleEn": "The Patrol",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M10",
+      "number": 10,
+      "title": "El taller cerrado",
+      "titleEn": "The Shop Closes",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M11",
+      "number": 11,
+      "title": "Rumbo a la costa",
+      "titleEn": "To the Coast",
+      "chapter": "chapter_1"
+    },
+    {
+      "id": "M12",
+      "number": 12,
+      "title": "La Recta del Diablo",
+      "titleEn": "The Devil's Straight",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M13",
+      "number": 13,
+      "title": "El barón",
+      "titleEn": "The Baron",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M14",
+      "number": 14,
+      "title": "La pista de tierra",
+      "titleEn": "The Dirt Airstrip",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M15",
+      "number": 15,
+      "title": "El pozo",
+      "titleEn": "The Well",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M16",
+      "number": 16,
+      "title": "La pizca",
+      "titleEn": "The Harvest",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M17",
+      "number": 17,
+      "title": "El Ingeniero",
+      "titleEn": "The Engineer",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M18",
+      "number": 18,
+      "title": "La bodega",
+      "titleEn": "The Warehouse",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M19",
+      "number": 19,
+      "title": "La carrera clandestina",
+      "titleEn": "The Street Race",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M20",
+      "number": 20,
+      "title": "El incendio del algodón",
+      "titleEn": "Cotton Fire",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M21",
+      "number": 21,
+      "title": "La presa",
+      "titleEn": "The Dam",
+      "chapter": "chapter_2"
+    },
+    {
+      "id": "M22",
+      "number": 22,
+      "title": "El Expreso del Desierto",
+      "titleEn": "The Desert Express",
+      "chapter": "intermediate"
+    },
+    {
+      "id": "M23",
+      "number": 23,
+      "title": "Huyendo del Plomo",
+      "titleEn": "Running from Lead",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M24",
+      "number": 24,
+      "title": "Bloqueo en la 100",
+      "titleEn": "Blockade on the 100",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M25",
+      "number": 25,
+      "title": "Casino de Arena",
+      "titleEn": "Sand Casino",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M26",
+      "number": 26,
+      "title": "Cacería en la Isla",
+      "titleEn": "Island Hunt",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M27",
+      "number": 27,
+      "title": "El Tren Fantasma",
+      "titleEn": "The Ghost Train",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M28",
+      "number": 28,
+      "title": "Fuego Cruzado en el Muelle",
+      "titleEn": "Crossfire at the Pier",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M29",
+      "number": 29,
+      "title": "Muerte al Tiburón",
+      "titleEn": "Death to the Shark",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M30",
+      "number": 30,
+      "title": "Convoy de Arizona",
+      "titleEn": "Arizona Convoy",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M31",
+      "number": 31,
+      "title": "Sangre en el Bungalow",
+      "titleEn": "Blood in the Bungalow",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M32",
+      "number": 32,
+      "title": "Adiós al Gringo",
+      "titleEn": "Goodbye to the Gringo",
+      "chapter": "chapter_3"
+    },
+    {
+      "id": "M33",
+      "number": 33,
+      "title": "El Regreso del Hijo Pródigo",
+      "titleEn": "The Prodigal Son Returns",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M34",
+      "number": 34,
+      "title": "Prensa Libre",
+      "titleEn": "Free Press",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M35",
+      "number": 35,
+      "title": "Campos en Llamas",
+      "titleEn": "Fields Ablaze",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M36",
+      "number": 36,
+      "title": "Dinero Sucio",
+      "titleEn": "Dirty Money",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M37",
+      "number": 37,
+      "title": "La Emboscada de Villa de Seris",
+      "titleEn": "Villa de Seris Ambush",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M38",
+      "number": 38,
+      "title": "Sabotaje en las Compuertas",
+      "titleEn": "Sabotage at the Sluice Gates",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M39",
+      "number": 39,
+      "title": "El Abogado del Diablo",
+      "titleEn": "The Devil's Lawyer",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M40",
+      "number": 40,
+      "title": "Asalto a la Hacienda",
+      "titleEn": "Assault on the Hacienda",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M41",
+      "number": 41,
+      "title": "Cenizas de Algodón",
+      "titleEn": "Cotton Ashes",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M42",
+      "number": 42,
+      "title": "Estado de Sitio",
+      "titleEn": "State of Siege",
+      "chapter": "chapter_4"
+    },
+    {
+      "id": "M43",
+      "number": 43,
+      "title": "Rescate en los Separos",
+      "titleEn": "Jailhouse Rescue",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M44",
+      "number": 44,
+      "title": "Ojos en el Cielo",
+      "titleEn": "Eyes in the Sky",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M45",
+      "number": 45,
+      "title": "El Tren Blindado",
+      "titleEn": "The Armored Train",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M46",
+      "number": 46,
+      "title": "Traición en el Cabaret",
+      "titleEn": "Betrayal at the Cabaret",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M47",
+      "number": 47,
+      "title": "Carreras de Supervivencia",
+      "titleEn": "Survival Races",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M48",
+      "number": 48,
+      "title": "La Voz de Sonora",
+      "titleEn": "The Voice of Sonora",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M49",
+      "number": 49,
+      "title": "Limpieza en la Carretera",
+      "titleEn": "Highway Sweep",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M50",
+      "number": 50,
+      "title": "El Último Vagón",
+      "titleEn": "The Last Car",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M51",
+      "number": 51,
+      "title": "Noche de Plomo en la Catedral",
+      "titleEn": "Lead Night at the Cathedral",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M52",
+      "number": 52,
+      "title": "Fuga al Mar",
+      "titleEn": "Escape to the Sea",
+      "chapter": "chapter_5"
+    },
+    {
+      "id": "M53",
+      "number": 53,
+      "title": "Sol de Plomo",
+      "titleEn": "Lead Sun",
+      "chapter": "final"
+    }
+  ]
+}

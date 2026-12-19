@@ -71,3 +71,8 @@ export function cycleEquippedItem(current: EquippedItemId, delta = 1): EquippedI
 export function getEquippedItem(id: EquippedItemId): EquippedItemDef {
   return PLAYER_ITEMS.find((item) => item.id === id) ?? PLAYER_ITEMS[0]!;
 }
+
+/** Resolves an arbitrary snapshot id to a known item (fists when unknown). */
+export function resolveEquippedItem(id: string | null | undefined): EquippedItemDef {
+  return PLAYER_ITEMS.find((item) => item.id === id) ?? PLAYER_ITEMS[0]!;
+}

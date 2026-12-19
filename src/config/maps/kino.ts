@@ -339,6 +339,14 @@ export const KINO_MAP: WorldMapConfig = {
   playerStart: KINO_DEFAULT_START.playerSpawn,
   playerCarSpawn: KINO_DEFAULT_START.carSpawn,
   missionStarts: {
+    sd_m01_tutorial: {
+      playerSpawn: { x: 3090, z: 650, heading: Math.PI },
+      carSpawn: { x: 3010, z: 640, heading: Math.PI / 2 },
+      startInVehicle: false,
+      initialWantedStars: 2 as const,
+      maxWantedStars: 2 as const,
+      defaultTimeOfDay: 'golden_hour' as const,
+    },
     s1_m01_muelle: KINO_DEFAULT_START,
     s1_m02_corredor: KINO_DEFAULT_START,
     s1_m03_mina: KINO_DEFAULT_START,
@@ -475,6 +483,7 @@ export const KINO_MAP: WorldMapConfig = {
     },
   ],
   parkedVehicles: [
+    { id: 'parked_station_classic', vehicleKind: 'willys_v8', x: 3010, z: 640, heading: Math.PI / 2, colorHex: 0x8b4513 },
     { id: 'parked_muelle_1', vehicleKind: 'willys_v8', x: -150, z: 515, heading: -Math.PI / 4, colorHex: 0x5c6b57 },
     { id: 'parked_muelle_2', vehicleKind: 'renault4_turbo', x: -185, z: 505, heading: -Math.PI / 4, colorHex: 0x2b6cb0 },
     { id: 'parked_plaza_1', vehicleKind: 'renault4_turbo', x: 5, z: 112, heading: Math.PI / 2, colorHex: 0xc26d38 },

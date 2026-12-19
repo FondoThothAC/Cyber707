@@ -33,11 +33,13 @@ import type {
 } from '../types/game';
 import { MissionRunner } from './runner';
 import { SEASON_1_VERTICAL_SLICE_MISSIONS } from './defs/season-1/verticalSlice';
+import { SOL_DE_PLOMO_MISSIONS } from './defs/sol-de-plomo/m01Tutorial';
 import type { MissionDef, ObjectiveDef } from '../types/mission';
 
 export const STORAGE_KEY = 'kino_vice_records_v1';
 
 const VALID_MISSIONS: ReadonlySet<string> = new Set<MissionId>([
+  'sd_m01_tutorial',
   's1_m01_muelle',
   's1_m02_corredor',
   's1_m03_mina',
@@ -333,8 +335,13 @@ export class StorageAdapter {
   }
 }
 
+const ALL_MISSION_DEFS: readonly MissionDef[] = [
+  ...SOL_DE_PLOMO_MISSIONS,
+  ...SEASON_1_VERTICAL_SLICE_MISSIONS,
+];
+
 function findMissionDef(missionId: MissionId): MissionDef | null {
-  return SEASON_1_VERTICAL_SLICE_MISSIONS.find((def) => def.id === missionId) ?? null;
+  return ALL_MISSION_DEFS.find((def) => def.id === missionId) ?? null;
 }
 
 function objectiveKind(type: ObjectiveDef['type']): ObjectiveKind {
@@ -411,7 +418,7 @@ export class MissionDirector {
     this.isNewRecord = false;
     this.failureReason = null;
     this.minigameCompleted = false;
-    this.targetWantedStars = 0;
+    this.targetWantedStars = this.map.missionStarts[missionId]?.initialWantedStars ?? 0;
     this.timeOfDay = this.map.missionStarts[missionId]?.defaultTimeOfDay ?? 'golden_hour';
 
     this.activeDef = findMissionDef(missionId);

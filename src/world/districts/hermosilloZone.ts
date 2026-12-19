@@ -146,7 +146,6 @@ export function buildHermosilloZone(): THREE.Group {
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(2850, -0.01, 0);
   ground.receiveShadow = true;
-  ground.userData.surfaceRole = 'terrain';
   root.add(ground);
 
   // Cerro de la Campana: the iconic hill, with a green lower ring.

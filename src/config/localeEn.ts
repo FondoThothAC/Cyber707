@@ -49,6 +49,14 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
   ],
 
   missions: {
+    sd_m01_tutorial: {
+      title: 'Welcome to Hell',
+      subtitle: 'M01 · Tutorial · Hermosillo Central Station',
+      description:
+        "Arrive in Hermosillo, face Garza's thugs, steal a classic car and escape the patrol to Don Chema's workshop at the Cerro de la Campana.",
+      rewardCop: 150,
+      badge: 'Tutorial',
+    },
     s1_m01_muelle: {
       title: 'Cargo at the Pier',
       subtitle: 'Mission 01 · The Ortegas’ first haul',
@@ -115,6 +123,7 @@ export const LOCALE_KINO_EN: LocaleKinoShape = {
     audioMutedBadge: 'Muted',
     landmarksLabel: 'Places seen',
     tickerTag: 'KINO VIRAL',
+    weaponLabel: 'Weapon',
     directionStraight: 'Straight ahead',
     directionLeft: 'Turn left',
     directionRight: 'Turn right',

@@ -518,6 +518,11 @@ export class GameWorld {
     }
   }
 
+  /** Gives the player a specific item (used by scripted missions such as the tutorial). */
+  public equipItem(id: EquippedItemId): void {
+    this.equippedItem = id;
+  }
+
   public getSandboxSnapshot(): {
     readonly survival: PlayerSurvivalState;
     readonly vehicleDamage: VehicleDamageState;

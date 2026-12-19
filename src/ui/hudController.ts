@@ -5,6 +5,7 @@
  */
 
 import { getDayPhase, getPhaseLabelEs } from '../simulation/dayNightCycle';
+import { resolveEquippedItem } from '../simulation/playerActions';
 import { KINO_INTERACTIVE_ZONES } from '../config/maps/kinoInteriors';
 import {
   KINO_BAKED_PIER,
@@ -219,6 +220,7 @@ export class HudController {
 
   // Title screen dynamic badges
   private readonly titleGarageSummary: HTMLElement;
+  private readonly tutorialCard: MissionCardRefs;
   private readonly mission1Card: MissionCardRefs;
   private readonly mission2Card: MissionCardRefs;
   private readonly mission3Card: MissionCardRefs;
@@ -282,6 +284,7 @@ export class HudController {
   private readonly nitroFill: HTMLElement;
   private readonly radioButton: HTMLButtonElement;
   private readonly radioLabel: HTMLElement;
+  private readonly weaponPill: HTMLElement;
   private readonly voicesButton: HTMLButtonElement;
   private readonly muteButton: HTMLButtonElement;
 
@@ -322,6 +325,7 @@ export class HudController {
     const titleParts = this.buildTitleScreen();
     this.titleScreen = titleParts.section;
     this.titleGarageSummary = titleParts.titleGarageSummary;
+    this.tutorialCard = titleParts.tutorial;
     this.mission1Card = titleParts.mission1;
     this.mission2Card = titleParts.mission2;
     this.mission3Card = titleParts.mission3;
@@ -374,6 +378,7 @@ export class HudController {
     this.nitroFill = hudParts.nitroFill;
     this.radioButton = hudParts.radioButton;
     this.radioLabel = hudParts.radioLabel;
+    this.weaponPill = hudParts.weaponPill;
     this.voicesButton = hudParts.voicesButton;
     this.muteButton = hudParts.muteButton;
     this.minimapRenderer = new MinimapRenderer(hudParts.minimapCanvas, this.map);
@@ -575,6 +580,7 @@ export class HudController {
   }
 
   private renderTitleCards(mission: MissionSnapshot): void {
+    this.updateMissionCard(this.tutorialCard, 'sd_m01_tutorial', mission);
     this.updateMissionCard(this.mission1Card, 's1_m01_muelle', mission);
     this.updateMissionCard(this.mission2Card, 's1_m02_corredor', mission);
     this.updateMissionCard(this.mission3Card, 's1_m03_mina', mission);
@@ -715,6 +721,10 @@ export class HudController {
       : audio.stationLabel;
     setText(this.radioLabel, radioDisplay);
     this.radioButton.dataset.station = audio.station;
+    setText(
+      this.weaponPill,
+      `${LOCALE_KINO.hud.weaponLabel}: ${resolveEquippedItem(world.player.equippedItem).nameEs}`,
+    );
 
     this.muteButton.setAttribute('aria-pressed', String(audio.muted));
     setText(
@@ -899,6 +909,7 @@ export class HudController {
   private buildTitleScreen(): {
     section: HTMLElement;
     titleGarageSummary: HTMLElement;
+    tutorial: MissionCardRefs;
     mission1: MissionCardRefs;
     mission2: MissionCardRefs;
     mission3: MissionCardRefs;
@@ -929,11 +940,13 @@ export class HudController {
     this.onClick(titleGarageBtn, () => this.callbacks.onToggleGarage?.());
 
     const missionGrid = createEl('div', 'kv-mission-grid');
+    const tutorial = this.createMissionCard('sd_m01_tutorial', 'btn-mission-0', false);
     const mission1 = this.createMissionCard('s1_m01_muelle', 'btn-mission-1', true);
     const mission2 = this.createMissionCard('s1_m02_corredor', 'btn-mission-2', false);
     const mission3 = this.createMissionCard('s1_m03_mina', 'btn-mission-3', false);
     const freeRoam = this.createMissionCard('free_roam', 'btn-free-roam', false);
     missionGrid.append(
+      tutorial.button,
       mission1.button,
       mission2.button,
       mission3.button,
@@ -959,7 +972,7 @@ export class HudController {
     section.append(hero, titleGarageBtn, missionGrid, controlsPanel);
     section.appendChild(this.buildLanguageToggle('title'));
 
-    return { section, titleGarageSummary, mission1, mission2, mission3, freeRoam };
+    return { section, titleGarageSummary, tutorial, mission1, mission2, mission3, freeRoam };
   }
 
   private createMissionCard(
@@ -1051,6 +1064,7 @@ export class HudController {
     nitroFill: HTMLElement;
     radioButton: HTMLButtonElement;
     radioLabel: HTMLElement;
+    weaponPill: HTMLElement;
     voicesButton: HTMLButtonElement;
     muteButton: HTMLButtonElement;
   } {
@@ -1289,6 +1303,8 @@ export class HudController {
     drivePanel.append(speedWrap, nitroWrap);
 
     const audioRow = createEl('div', 'kv-audio-row');
+    const weaponPill = createEl('div', 'kv-weapon-pill', 'hud-weapon');
+    weaponPill.textContent = LOCALE_KINO.hud.weaponLabel;
     const radioButton = createEl('button', 'kv-radio-pill', 'hud-radio');
     radioButton.type = 'button';
     const radioLabel = createEl('span', 'kv-radio-label');
@@ -1323,7 +1339,7 @@ export class HudController {
       hints.appendChild(span);
     }
 
-    bottomRight.append(drivePanel, audioRow, hints);
+    bottomRight.append(drivePanel, weaponPill, audioRow, hints);
     section.append(topLeft, topCenter, topRight, bannerBox, bottomLeft, bottomCenter, bottomRight);
 
     return {
@@ -1373,6 +1389,7 @@ export class HudController {
       nitroFill,
       radioButton,
       radioLabel,
+      weaponPill,
       voicesButton,
       muteButton,
     };

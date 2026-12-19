@@ -17,6 +17,7 @@ export interface KinoBusinessMarkerSpec {
 export const KINO_BUSINESS_MARKERS: readonly KinoBusinessMarkerSpec[] = [
   { id: 'abarrotes_ortega', name: 'Abarrotes Ortega', x: -38, z: 138, accentHex: 0xc9972c },
   { id: 'taller_kino', name: 'Taller Kino', x: -124, z: 516, accentHex: 0x2b6cb0 },
+  { id: 'taller_don_chema', name: 'Taller Don Chema', x: 3700, z: 900, accentHex: 0xc9972c },
 ];
 
 export function buildKinoBusinessMarkers(): THREE.Group {

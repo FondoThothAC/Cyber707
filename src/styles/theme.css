@@ -1424,6 +1424,23 @@ body {
   white-space: nowrap;
 }
 
+.kv-weapon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-xs) 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-glass);
+  color: var(--color-text);
+  border: 1px solid var(--color-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .kv-voices-pill {
   min-height: 44px;
   max-width: 100%;
