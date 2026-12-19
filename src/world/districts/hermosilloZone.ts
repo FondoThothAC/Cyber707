@@ -340,6 +340,16 @@ export function buildCostaZone(): THREE.Group {
   }
   root.add(barns);
 
+  // Farm worker houses lining Carretera 100 so the corridor reads as inhabited.
+  const workers = new THREE.Group();
+  workers.name = 'costa_worker_houses';
+  for (let i = 0; i < 9; i += 1) {
+    const x = 1320 + i * 170;
+    const side = i % 2 === 0 ? -1 : 1;
+    addLowHouse(workers, mats, x, 800 + side * 52, i + 300);
+  }
+  root.add(workers);
+
   addStation(root, mats, COSTA_CALLE_12.x, COSTA_CALLE_12.z, 'estacion_calle_12');
   root.add(buildStreetTrees(mats, 'costa'));
   return root;

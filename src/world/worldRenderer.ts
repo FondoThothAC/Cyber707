@@ -320,7 +320,7 @@ export function sampleGpsRoutePose(
 
 /** Every fifth pedestrian uses a Kenney mini character for extra variety. */
 function isMiniCharacterVariant(index: number): boolean {
-  return index % 5 === 2;
+  return index % 4 === 1;
 }
 
 function hashPedestrianSeed(id: string): number {

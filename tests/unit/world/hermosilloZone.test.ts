@@ -16,6 +16,7 @@ describe('Hermosillo and Costa zones', () => {
     expect(zone.name).toBe('costa_agricola_zone');
     expect(zone.getObjectByName('cotton_fields')?.children.length).toBeGreaterThan(50);
     expect(zone.getObjectByName('costa_barns')).toBeDefined();
+    expect(zone.getObjectByName('costa_worker_houses')?.children.length).toBeGreaterThan(8);
     expect(zone.getObjectByName('estacion_calle_12')).toBeDefined();
     expect(zone.getObjectByName('costa_trees')?.children.length).toBeGreaterThan(3);
   });
