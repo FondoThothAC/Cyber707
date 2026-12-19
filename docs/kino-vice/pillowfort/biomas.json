@@ -1,0 +1,17 @@
+{
+  "project": "KINO VICE: Ciudad Orbital",
+  "style": "cyberpunk dense megacity on a mini planet",
+  "planet": { "radiusMeters": 846, "surfaceKm2": 9, "wrap": "full sphere" },
+  "biomes": [
+    { "id": "neon", "nameEs": "Centro de neón", "ground": "#2b2733", "building": "#4a4258", "accent": "#ff2e93", "neon": "#00f0ff" },
+    { "id": "jungle", "nameEs": "Domo de selva hidropónica", "ground": "#1f4d2a", "building": "#3d6b3f", "accent": "#8bc34a", "neon": "#7cffb2" },
+    { "id": "water", "nameEs": "Reservorio de agua", "ground": "#1b4a63", "building": "#3d7089", "accent": "#4fc3f7", "neon": "#40e0ff" },
+    { "id": "gardens", "nameEs": "Jardines elevados", "ground": "#35502e", "building": "#5f7a52", "accent": "#c5e1a4", "neon": "#a8ff8f" },
+    { "id": "spaceport", "nameEs": "Puerto espacial industrial", "ground": "#3b3a38", "building": "#6b665e", "accent": "#ffb300", "neon": "#ffd54f" },
+    { "id": "dunes", "nameEs": "Desierto de droides", "ground": "#8a6a3f", "building": "#a88453", "accent": "#e0b96b", "neon": "#ffe082" },
+    { "id": "frozen", "nameEs": "Sector congelado", "ground": "#9fb6c6", "building": "#c4d4e0", "accent": "#82e9ff", "neon": "#9ffcff" },
+    { "id": "undercity", "nameEs": "Sub-ciudad", "ground": "#211d24", "building": "#3a3140", "accent": "#b388ff", "neon": "#ff8a65" }
+  ],
+  "palette": { "space": "#05050d", "windowWarm": "#ffd86b", "windowCool": "#7cfcff" },
+  "controls": { "pad": "standard mapping", "move": "left stick", "camera": "right stick", "jump": "A", "sprint": "X", "cameraToggle": "Y" }
+}
