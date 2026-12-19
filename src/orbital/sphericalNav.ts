@@ -6,6 +6,7 @@
  * re-normalizing after every step.
  */
 import type { Vec3 } from './orbitalCity';
+import { DEFAULT_PAD_MAPPING, readBoundAxis, type PadMapping } from './padMapper';
 
 export function normalizeVec(v: Vec3): Vec3 {
   const len = Math.hypot(v.x, v.y, v.z) || 1;
@@ -95,22 +96,24 @@ function applyDeadzone(value: number | undefined): number {
  * Maps a standard-mapping gamepad (W3C "standard" layout) to the game actions:
  * left stick moves, right stick looks, A jumps, X sprints. `baseline` holds the
  * resting axis values captured at startup, so quirky controllers whose axes do
- * not rest at 0 (e.g. NSW wired pads) are neutralized.
+ * not rest at 0 (e.g. NSW wired pads) are neutralized. `mapping` overrides the
+ * axis/sign bindings (see padMapper.ts), which is how inverted or unusual sticks
+ * are corrected.
  */
 export function readStandardGamepad(
   pad: GamepadLike | null | undefined,
   baseline?: readonly number[],
+  mapping: PadMapping = DEFAULT_PAD_MAPPING,
 ): StandardGamepadState {
   if (!pad) {
     return { connected: false, moveX: 0, moveY: 0, lookX: 0, lookY: 0, jump: false, sprint: false };
   }
-  const axis = (index: number): number => (pad.axes[index] ?? 0) - (baseline?.[index] ?? 0);
   return {
     connected: true,
-    moveX: applyDeadzone(axis(0)),
-    moveY: applyDeadzone(axis(1)),
-    lookX: applyDeadzone(axis(2)),
-    lookY: applyDeadzone(axis(3)),
+    moveX: applyDeadzone(readBoundAxis(pad, baseline, mapping.moveX)),
+    moveY: applyDeadzone(readBoundAxis(pad, baseline, mapping.moveY)),
+    lookX: applyDeadzone(readBoundAxis(pad, baseline, mapping.lookX)),
+    lookY: applyDeadzone(readBoundAxis(pad, baseline, mapping.lookY)),
     jump: pad.buttons[0]?.pressed ?? false,
     sprint: pad.buttons[2]?.pressed ?? false,
   };

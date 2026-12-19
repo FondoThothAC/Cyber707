@@ -27,6 +27,15 @@ wired controller, no descansan en 0). El HUD indica si el mando fue detectado.
 
 - **Esfera completa** con cuadrícula cubo-esfera: 1,536 celdas, 3,275 edificios
   instanciados, 1,565 NPCs, 12 carriles de naves, árboles y neones.
+- **Texturas procedurales** (canvas, sin assets externos): fachadas con ventanas
+  encendidas (mapa emisivo) y suelo de paneles tecnológicos.
+- **Subniveles por bioma**: la sub-ciudad se hunde 30 m, la selva sube 8 m, el
+  agua baja 6 m, los jardines suben 6 m; el jugador cae o trepa al cruzar.
+- **Mapeador de mando**: botón "Calibrar mando" guía 4 gestos (stick izquierdo
+  derecha/arriba, stick derecho derecha/arriba), detecta eje y signo, y guarda el
+  mapeo en localStorage. Corrige sticks invertidos o con ejes raros.
+- **Dos cámaras**: tercera persona (por defecto) y primera persona con
+  <kbd>C</kbd> o botón Y del mando; el stick derecho controla giro y altura.
 - **8 biomas** por coordenadas esféricas (casquetes + 6 sectores de 60°):
   Centro de neón, Domo de selva hidropónica, Reservorio de agua, Jardines
   elevados, Puerto espacial industrial, Desierto de droides, Sector congelado

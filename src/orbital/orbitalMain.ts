@@ -1,17 +1,31 @@
 /**
  * Orbital City prototype entry: mini planet (3x3 km), 8 biomes, third-person
  * player with radial gravity, wandering NPCs, orbiting ships and standard
- * gamepad support (left stick moves, right stick looks, A jumps, X sprints).
+ * gamepad support with an on-screen axis mapper (sticks are never assumed).
  */
 import * as THREE from 'three';
-import { generateOrbitalCity, orbitalBiomeAt } from './orbitalCity';
+import { generateOrbitalCity, groundOffsetAt, orbitalBiomeAt } from './orbitalCity';
 import { createOrbitalScene } from './orbitalScene';
 import { readStandardGamepad, type StandardGamepadState } from './sphericalNav';
+import {
+  CALIBRATION_STEPS,
+  bindingFromGesture,
+  detectAxis,
+  loadPadMapping,
+  savePadMapping,
+  withBinding,
+  type PadMapping,
+} from './padMapper';
 
 const canvas = document.getElementById('orbital-canvas') as HTMLCanvasElement;
 const hudBiome = document.getElementById('hud-biome');
 const hudPad = document.getElementById('hud-pad');
 const hudSpeed = document.getElementById('hud-speed');
+const hudView = document.getElementById('hud-view');
+const calibrateButton = document.getElementById('btn-calibrate') as HTMLButtonElement | null;
+const calibrationOverlay = document.getElementById('calibration');
+const calibrationPrompt = document.getElementById('calibration-prompt');
+const calibrationStep = document.getElementById('calibration-step');
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -22,18 +36,21 @@ renderer.toneMappingExposure = 1.25;
 const city = generateOrbitalCity({ seed: 'kino-vice-orbital' });
 const orbital = createOrbitalScene(city);
 const { scene } = orbital;
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 20000);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.4, 20000);
 const RADIUS = city.radiusMeters;
 
 // --- Player state (radial gravity on the mini planet) ---
 const player = {
   dir: new THREE.Vector3(0, 0.35, -0.94).normalize(),
-  altitude: 0,
+  /** Absolute elevation above the base sphere radius (the ground varies by biome). */
+  elevation: 0,
   verticalVel: 0,
-  yaw: 0,
   camYaw: 0,
   camPitch: 0.4,
+  camMode: 'third' as 'third' | 'first',
 };
+
+const groundAt = (dir: THREE.Vector3): number => groundOffsetAt({ x: dir.x, y: dir.y, z: dir.z });
 
 interface InputState {
   moveX: number;
@@ -49,19 +66,90 @@ const keys = new Set<string>();
 window.addEventListener('keydown', (event) => {
   keys.add(event.code);
   if (event.code === 'Space') event.preventDefault();
+  if (event.code === 'KeyC') toggleCameraMode();
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
 
 let padBaseline: number[] | null = null;
+let padMapping: PadMapping = loadPadMapping(window.localStorage);
+let calibration: { step: number; rest: number[]; waitingRelease: boolean } | null = null;
+let prevCameraToggle = false;
+
+function currentPad(): Gamepad | null {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  return [...pads].find((candidate): candidate is Gamepad => candidate !== null) ?? null;
+}
+
+function toggleCameraMode(): void {
+  player.camMode = player.camMode === 'third' ? 'first' : 'third';
+  if (hudView) {
+    hudView.textContent = player.camMode === 'third' ? 'Cámara: Tercera persona' : 'Cámara: Primera persona';
+  }
+}
+
+function startCalibration(): void {
+  const pad = currentPad();
+  if (!pad) {
+    if (calibrationPrompt) calibrationPrompt.textContent = 'No hay mando conectado. Conéctalo y vuelve a intentar.';
+    calibrationOverlay?.classList.add('visible');
+    return;
+  }
+  calibration = { step: 0, rest: [...pad.axes], waitingRelease: false };
+  calibrationOverlay?.classList.add('visible');
+  updateCalibrationPrompt();
+}
+
+function updateCalibrationPrompt(): void {
+  if (!calibration) return;
+  const step = CALIBRATION_STEPS[calibration.step];
+  if (calibrationPrompt && step) calibrationPrompt.textContent = step.promptEs;
+  if (calibrationStep) calibrationStep.textContent = `${calibration.step + 1} / ${CALIBRATION_STEPS.length}`;
+}
+
+calibrateButton?.addEventListener('click', startCalibration);
 
 function readInput(): InputState {
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-  const pad = [...pads].find((candidate): candidate is Gamepad => candidate !== null);
+  const pad = currentPad();
   if (pad && padBaseline === null) {
     padBaseline = [...pad.axes];
     console.info('gamepad baseline', pad.id, padBaseline.map((value) => Math.round(value * 100) / 100));
   }
-  const gamepad: StandardGamepadState = readStandardGamepad(pad, padBaseline ?? undefined);
+
+  // Axis mapper: while calibrating, watch the pad and record the moving axis.
+  // The rest reference is captured once, and each step waits for the stick to
+  // return to rest, so a held stick cannot poison the next step.
+  if (calibration && pad) {
+    const detected = detectAxis(calibration.rest, pad.axes);
+    if (calibration.waitingRelease) {
+      if (!detected) {
+        calibration.waitingRelease = false;
+      }
+    } else if (detected) {
+      const step = CALIBRATION_STEPS[calibration.step];
+      if (step) {
+        padMapping = withBinding(padMapping, step.binding, bindingFromGesture(detected, step.expected));
+        calibration.step += 1;
+        if (calibration.step >= CALIBRATION_STEPS.length) {
+          savePadMapping(window.localStorage, padMapping);
+          calibration = null;
+          calibrationOverlay?.classList.remove('visible');
+        } else {
+          calibration.waitingRelease = true;
+          updateCalibrationPrompt();
+        }
+      }
+    }
+  }
+
+  const gamepad: StandardGamepadState = calibration
+    ? { connected: pad !== null, moveX: 0, moveY: 0, lookX: 0, lookY: 0, jump: false, sprint: false }
+    : readStandardGamepad(pad, padBaseline ?? undefined, padMapping);
+
+  // Camera toggle on the Y/Triangle button (edge triggered).
+  const cameraToggle = pad?.buttons[3]?.pressed ?? false;
+  if (cameraToggle && !prevCameraToggle) toggleCameraMode();
+  prevCameraToggle = cameraToggle;
+
   let moveX = gamepad.moveX;
   let moveY = gamepad.moveY;
   if ((moveX === 0 && moveY === 0) || !gamepad.connected) {
@@ -117,36 +205,48 @@ function frame(): void {
   const speed = input.sprint ? 18 : 8;
   if (moving) {
     move.normalize();
-    player.yaw = Math.atan2(move.dot(camRight), move.dot(camForward));
     const step = move.multiplyScalar((speed * dt) / RADIUS);
     player.dir.add(step).normalize();
   }
 
-  // Jump and radial gravity.
-  if (input.jump && player.altitude <= 0.001 && player.verticalVel === 0) {
+  // Ground level varies by biome (sublevels); gravity is radial.
+  const ground = groundAt(player.dir);
+  if (input.jump && player.elevation <= ground + 0.001 && player.verticalVel <= 0) {
     player.verticalVel = 8;
   }
   player.verticalVel -= 9.8 * dt;
-  player.altitude = Math.max(0, player.altitude + player.verticalVel * dt);
-  if (player.altitude === 0 && player.verticalVel < 0) {
+  player.elevation += player.verticalVel * dt;
+  if (player.elevation <= ground) {
+    player.elevation = ground;
     player.verticalVel = 0;
   }
 
-  const playerPos = player.dir.clone().multiplyScalar(RADIUS + player.altitude);
+  const playerPos = player.dir.clone().multiplyScalar(RADIUS + player.elevation);
   avatar.position.copy(playerPos).addScaledVector(up, 1.05);
   avatar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
   orbital.update(dt, elapsed, up);
 
-  // Third-person camera with the planet's up.
-  const camDistance = 9;
-  const camHeight = 3.1 + player.camPitch * 6;
-  const cameraPos = playerPos
-    .clone()
-    .addScaledVector(up, camHeight)
-    .addScaledVector(camForward, -camDistance);
+  // Camera: third person (orbit) or first person.
   camera.up.copy(up);
-  camera.position.lerp(cameraPos, 1 - Math.exp(-10 * dt));
-  camera.lookAt(playerPos.clone().addScaledVector(up, 1.4).addScaledVector(camForward, 2.5));
+  if (player.camMode === 'third') {
+    const camDistance = 9;
+    const camHeight = 3.1 + player.camPitch * 6;
+    const cameraPos = playerPos
+      .clone()
+      .addScaledVector(up, camHeight)
+      .addScaledVector(camForward, -camDistance);
+    camera.position.lerp(cameraPos, 1 - Math.exp(-10 * dt));
+    camera.lookAt(playerPos.clone().addScaledVector(up, 1.4).addScaledVector(camForward, 2.5));
+  } else {
+    const eye = playerPos.clone().addScaledVector(up, 1.65);
+    const pitch = THREE.MathUtils.clamp(player.camPitch - 0.4, -0.6, 0.9);
+    const lookDir = camForward
+      .clone()
+      .multiplyScalar(Math.cos(pitch))
+      .addScaledVector(up, Math.sin(pitch));
+    camera.position.copy(eye);
+    camera.lookAt(eye.clone().add(lookDir));
+  }
 
   // HUD.
   if (hudBiome) {
@@ -171,7 +271,7 @@ window.addEventListener('resize', () => {
 });
 
 if (import.meta.env.DEV) {
-  (window as unknown as { __ORBITAL__: unknown }).__ORBITAL__ = { scene, player, orbital, renderer };
+  (window as unknown as { __ORBITAL__: unknown }).__ORBITAL__ = { scene, player, orbital, renderer, padMapping: () => padMapping };
 }
 
 requestAnimationFrame(frame);

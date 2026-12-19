@@ -49,6 +49,27 @@ export const ORBITAL_BIOMES: readonly OrbitalBiome[] = [
 
 export const ORBITAL_RADIUS_METERS = 846;
 
+/**
+ * Vertical offset of each biome's ground level relative to the base sphere.
+ * This is the first cut of the sublevels: the undercity sinks into the planet,
+ * the hydroponic dome and gardens rise above the street level.
+ */
+export const ORBITAL_GROUND_OFFSETS: Readonly<Record<OrbitalBiomeId, number>> = {
+  neon: 0,
+  jungle: 8,
+  water: -6,
+  gardens: 6,
+  spaceport: 0,
+  dunes: 4,
+  frozen: 2,
+  undercity: -30,
+};
+
+/** Ground offset (meters) at a world direction. */
+export function groundOffsetAt(direction: Vec3): number {
+  return ORBITAL_GROUND_OFFSETS[biomeForDirection(direction)];
+}
+
 export interface OrbitalBuilding {
   /** Tangent offset from the cell centre, in meters. */
   readonly x: number;

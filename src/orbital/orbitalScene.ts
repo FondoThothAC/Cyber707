@@ -10,12 +10,14 @@ import {
   ORBITAL_BIOMES,
   biomeById,
   biomeForDirection,
+  groundOffsetAt,
   orbitalBiomeAt,
   type OrbitalCity,
   type OrbitalShipLane,
   type Vec3,
 } from './orbitalCity';
 import { normalizeVec } from './sphericalNav';
+import { createFacadeTextures, createGroundTexture } from './orbitalTextures';
 
 export interface OrbitalNpc {
   dir: THREE.Vector3;
@@ -60,25 +62,44 @@ export function createOrbitalScene(city: OrbitalCity): OrbitalScene {
   for (let i = 0; i < position.count; i += 1) {
     const dir = normalizeVec({ x: position.getX(i), y: position.getY(i), z: position.getZ(i) });
     const biome = biomeForDirection(dir);
+    // Sublevels: each biome sits at its own ground height (undercity sinks, jungle rises).
+    const surfaceRadius = radius + groundOffsetAt(dir);
+    position.setXYZ(i, dir.x * surfaceRadius, dir.y * surfaceRadius, dir.z * surfaceRadius);
     color.setHex(biomeById(biome).groundHex);
     const shade = 0.88 + ((i * 2654435761) % 1000) / 1000 * 0.24;
     colors[i * 3] = color.r * shade;
     colors[i * 3 + 1] = color.g * shade;
     colors[i * 3 + 2] = color.b * shade;
   }
+  position.needsUpdate = true;
+  groundGeo.computeVertexNormals();
   groundGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const groundMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.05 });
+  const groundMap = createGroundTexture();
+  const groundMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    map: groundMap,
+    roughness: 0.95,
+    metalness: 0.05,
+  });
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.name = 'orbital_planet';
   scene.add(ground);
-  disposables.push(groundGeo, groundMat);
+  disposables.push(groundGeo, groundMat, groundMap);
 
   // --- Buildings (one instanced draw call) and neon strips ---
   const buildings = city.cells.flatMap((cell) =>
     cell.buildings.map((b) => ({ cell, b })),
   );
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
-  const buildingMat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.25 });
+  const facade = createFacadeTextures();
+  const buildingMat = new THREE.MeshStandardMaterial({
+    map: facade.map,
+    emissiveMap: facade.emissiveMap,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.55,
+    roughness: 0.62,
+    metalness: 0.25,
+  });
   const buildingMesh = new THREE.InstancedMesh(boxGeo, buildingMat, buildings.length);
   buildingMesh.name = 'orbital_buildings';
   const neonCount = buildings.filter(({ b }) => b.neonHex !== null).length;
@@ -103,7 +124,8 @@ export function createOrbitalScene(city: OrbitalCity): OrbitalScene {
     // Local tangent axes for the offset.
     tangent.set(1, 0, 0).applyQuaternion(quat);
     tangentZ.set(0, 0, 1).applyQuaternion(quat);
-    pos.copy(up).multiplyScalar(radius + b.h / 2).addScaledVector(tangent, b.x).addScaledVector(tangentZ, b.z);
+    const surface = radius + groundOffsetAt(cell.center);
+    pos.copy(up).multiplyScalar(surface + b.h / 2).addScaledVector(tangent, b.x).addScaledVector(tangentZ, b.z);
     scale.set(b.w, b.h, b.d);
     matrix.compose(pos, quat, scale);
     buildingMesh.setMatrixAt(index, matrix);
@@ -139,7 +161,7 @@ export function createOrbitalScene(city: OrbitalCity): OrbitalScene {
       const angle = (t / Math.max(1, cell.treeCount)) * Math.PI * 2;
       pos
         .copy(up)
-        .multiplyScalar(radius + 2.6)
+        .multiplyScalar(radius + groundOffsetAt({ x: up.x, y: up.y, z: up.z }) + 2.6)
         .addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(quat), Math.cos(angle) * 8)
         .addScaledVector(new THREE.Vector3(0, 0, 1).applyQuaternion(quat), Math.sin(angle) * 8);
       scale.set(2.2, 5.2, 2.2);
@@ -262,7 +284,7 @@ export function createOrbitalScene(city: OrbitalCity): OrbitalScene {
         .addScaledVector(right, Math.sin(npc.yaw))
         .multiplyScalar(npc.speed * dt);
       npc.dir.add(step).normalize();
-      npcPos.copy(npc.dir).multiplyScalar(radius + 1.0);
+      npcPos.copy(npc.dir).multiplyScalar(radius + groundOffsetAt({ x: npc.dir.x, y: npc.dir.y, z: npc.dir.z }) + 1.0);
       quaternionFromUp(npc.dir, npcQuat);
       npcMatrix.compose(npcPos, npcQuat, npcScale);
       npcMesh.setMatrixAt(index, npcMatrix);
