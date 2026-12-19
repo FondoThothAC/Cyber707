@@ -22,8 +22,8 @@ const M_PER_LAT = 111320.0;
 const M_PER_LON = 111320.0 * Math.cos((LAT0 * Math.PI) / 180);
 
 // World half-size = 1500m (3.0 km x 3.0 km); clip features inside [-1460, 1460] x [-1180, 1180]
-const CLIP_X = 1500;
-const CLIP_Z = 1500;
+const CLIP_X = 1800;
+const CLIP_Z = 1800;
 
 function toXZ(lat, lon) {
   return {
