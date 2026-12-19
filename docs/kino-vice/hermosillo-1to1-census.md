@@ -7,11 +7,11 @@
 | Category | Count |
 |---|---:|
 | **Houses (OSM real footprints)** | 23 |
-| **Houses (Deterministic block infill)** | 1754 |
-| **Total Houses** | **1777** |
+| **Houses (Deterministic block infill)** | 1502 |
+| **Total Houses** | **1525** |
 | **Commercial Shops / Restaurants / Hotels** | **26** |
 | **Civic / Public (Schools, Churches, Police, Clinic)** | **81** |
-| **Total Buildings** | **1884** |
+| **Total Buildings** | **1632** |
 | **Parks, Plazas & Sports Fields** | **78** |
 | **Road Segments** | **670** |
 
@@ -19,10 +19,10 @@
 
 | Colonia | Houses (OSM) | Houses (Infill) | Commercial | Civic | Parks |
 |---|---:|---:|---:|---:|---:|
-| Centro | 5 | 458 | 5 | 13 | 22 |
-| Pitic | 2 | 158 | 2 | 27 | 11 |
-| San Benito | 7 | 397 | 11 | 40 | 32 |
-| Villa de Seris | 9 | 741 | 8 | 1 | 13 |
+| Centro | 5 | 400 | 5 | 13 | 22 |
+| Pitic | 2 | 143 | 2 | 27 | 11 |
+| San Benito | 7 | 322 | 11 | 40 | 32 |
+| Villa de Seris | 9 | 637 | 8 | 1 | 13 |
 
 ## Parks, Plazas & Sports Fields (78)
 

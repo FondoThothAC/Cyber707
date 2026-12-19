@@ -602,8 +602,8 @@ function main() {
     const nz = ux;
 
     // Denser infill: rows every 9 m on both sides, front row at the curb, second row inland.
-    for (let dist = 8; dist <= len - 8; dist += 9) {
-      for (const row of [0, 1]) {
+    for (let dist = 10; dist <= len - 10; dist += 12) {
+      for (const row of [0]) {
         for (const side of [-1, 1]) {
           // Front of the house (+Z local) faces the street.
           const yaw = round3(Math.atan2(-nx * side, -nz * side));
@@ -614,8 +614,8 @@ function main() {
           if (!pointInPolygon(cx, cz, landPolygon)) continue;
 
           const r = seededHash(`infill_${seg.id}_${dist}_${side}_${row}`);
-          const w = round2(6.5 + r * 2.5);
-          const d = round2(5.5 + r * 2.0);
+          const w = round2(8 + r * 3);
+          const d = round2(7 + r * 3);
           const rad = Math.hypot(w, d) * 0.5 + 0.8;
 
           if (isOccupied(cx, cz, rad)) continue;
@@ -640,7 +640,7 @@ function main() {
           }
           if (onRoad) continue;
 
-          addOcc(cx, cz, rad);
+          // Infill houses do not block each other: they line the street as row houses.
           const style = r < 0.35 ? 'block' : r < 0.7 ? 'stucco' : 'terracotta';
           buildings.push({
             id: `inf_h_${infillIdx++}`,

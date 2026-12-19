@@ -108,8 +108,19 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
   const wallMat = getWallMat(palette, b.colorHex);
   const trimMat = getTrimMat(palette, b.trimHex);
 
+  // Ground levels: street (0.014) < sidewalk (0.02) < patio (0.06) < house floor (0.12).
+  const PATIO_Y = 0.06;
+  const FLOOR_Y = 0.12;
+  const lot = new THREE.Mesh(
+    new THREE.BoxGeometry(b.w + 1.8, 0.12, b.d + 1.8),
+    palette.plazaTile,
+  );
+  lot.position.y = PATIO_Y;
+  lot.receiveShadow = true;
+  group.add(lot);
+
   const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), wallMat);
-  body.position.y = b.h / 2;
+  body.position.y = FLOOR_Y + b.h / 2;
   body.castShadow = true;
   body.receiveShadow = true;
   body.userData.surfaceRole = wallRole;
@@ -117,14 +128,14 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
 
   // Colored roof parapet
   const parapet = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.35, 0.4, b.d + 0.35), trimMat);
-  parapet.position.y = b.h + 0.2;
+  parapet.position.y = FLOOR_Y + b.h + 0.2;
   parapet.userData.surfaceRole = 'plaster';
   group.add(parapet);
 
   // Roof water tank (tinaco) on houses and shops
   if (b.style !== 'church') {
     const tinaco = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.1, 6), palette.tinaco);
-    tinaco.position.set(b.w * 0.22, b.h + 0.9, -b.d * 0.2);
+    tinaco.position.set(b.w * 0.22, FLOOR_Y + b.h + 0.9, -b.d * 0.2);
     group.add(tinaco);
   }
 
@@ -137,22 +148,66 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
     new THREE.BoxGeometry(doorWidth, doorHeight, 0.12),
     isCommercial ? palette.shutter : palette.woodDoor,
   );
-  door.position.set(0, doorHeight / 2, frontZ);
+  door.position.set(0, FLOOR_Y + doorHeight / 2, frontZ);
   group.add(door);
 
   if (b.w >= 7) {
     const winW = isCommercial ? Math.min(2.2, b.w * 0.22) : 1.4;
     for (const side of [-1, 1]) {
       const win = new THREE.Mesh(new THREE.BoxGeometry(winW, 1.25, 0.12), palette.glass);
-      win.position.set(side * b.w * 0.3, 2.2, frontZ);
+      win.position.set(side * b.w * 0.3, FLOOR_Y + 2.2, frontZ);
       group.add(win);
     }
+  }
+
+  // Front yard: low fence with a gate gap, plus a patio wash basin on some lots.
+  const seed = hashString(b.id);
+  if (b.style !== 'church') {
+    const fenceW = (b.w + 1.6) * 0.5 - 0.9;
+    for (const side of [-1, 1] as const) {
+      const fence = new THREE.Mesh(new THREE.BoxGeometry(fenceW, 0.55, 0.12), trimMat);
+      fence.position.set(side * (fenceW / 2 + 0.75), PATIO_Y + 0.275, frontZ + 1.1);
+      group.add(fence);
+    }
+    if (seed > 0.5) {
+      const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.4, 0.5, 6), palette.plazaTile);
+      basin.position.set(b.w * 0.32, PATIO_Y + 0.25, frontZ + 1.4);
+      group.add(basin);
+    }
+  }
+
+  // Porch for flat-roof houses.
+  if (b.style === 'block' && b.category === 'house') {
+    const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.72, 0.14, 1.8), palette.kioskRoof);
+    porchRoof.position.set(0, FLOOR_Y + 2.6, frontZ + 0.9);
+    group.add(porchRoof);
+    for (const side of [-1, 1] as const) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.4, 0.14), palette.woodDoor);
+      post.position.set(side * b.w * 0.3, FLOOR_Y + 1.2, frontZ + 1.7);
+      group.add(post);
+    }
+  }
+
+  // A second floor on some stucco houses.
+  if (b.style === 'stucco' && b.category === 'house' && seed > 0.6) {
+    const upperW = b.w * 0.62;
+    const upperH = b.h * 0.55;
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(upperW, upperH, b.d * 0.62), wallMat);
+    upper.position.set(0, FLOOR_Y + b.h + upperH / 2, -b.d * 0.15);
+    upper.castShadow = true;
+    group.add(upper);
+    const upperRoof = new THREE.Mesh(
+      new THREE.BoxGeometry(upperW + 0.5, 0.3, b.d * 0.62 + 0.5),
+      trimMat,
+    );
+    upperRoof.position.set(0, FLOOR_Y + b.h + upperH + 0.15, -b.d * 0.15);
+    group.add(upperRoof);
   }
 
   // Commercial awning (marquesina)
   if (isCommercial) {
     const awning = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.9, 0.22, 1.5), trimMat);
-    awning.position.set(0, Math.min(b.h - 0.8, 3.2), b.d / 2 + 0.75);
+    awning.position.set(0, FLOOR_Y + Math.min(b.h - 0.8, 3.2), b.d / 2 + 0.75);
     group.add(awning);
   }
 
@@ -168,26 +223,35 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
     });
     const signW = Math.min(Math.max(b.w * 0.8, 4.2), 9.0);
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(signW, 1.35), signMat);
-    sign.position.set(0, b.h - 0.55, b.d / 2 + 0.15);
+    sign.position.set(0, FLOOR_Y + b.h - 0.55, b.d / 2 + 0.15);
     group.add(sign);
   }
 
   // Church bell tower & gold cross
   if (b.style === 'church') {
     const tower = new THREE.Mesh(new THREE.BoxGeometry(3.6, 5.2, 3.6), wallMat);
-    tower.position.set(0, b.h + 2.6, -b.d * 0.18);
+    tower.position.set(0, FLOOR_Y + b.h + 2.6, -b.d * 0.18);
     tower.userData.surfaceRole = 'stucco';
     group.add(tower);
 
     const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.0, 0.32), palette.goldCross);
-    vBar.position.set(0, b.h + 6.1, -b.d * 0.18);
+    vBar.position.set(0, FLOOR_Y + b.h + 6.1, -b.d * 0.18);
     group.add(vBar);
     const hBar = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.32, 0.32), palette.goldCross);
-    hBar.position.set(0, b.h + 6.4, -b.d * 0.18);
+    hBar.position.set(0, FLOOR_Y + b.h + 6.4, -b.d * 0.18);
     group.add(hBar);
   }
 
   return group;
+}
+
+function hashString(value: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) / 4294967295;
 }
 
 function addPalmTree(parent: THREE.Group, x: number, z: number, palette: SharedMaterialPalette): void {
