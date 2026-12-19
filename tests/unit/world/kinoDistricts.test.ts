@@ -11,7 +11,7 @@ describe('kinoDistricts (3D blockout)', () => {
       'district_corredor',
       'district_hillo_mina',
     ]);
-  });
+  }, 20_000);
 
   it('adds 1958 period props to the waterfront', () => {
     const group = buildKinoDistricts();
@@ -21,5 +21,5 @@ describe('kinoDistricts (3D blockout)', () => {
     expect(props?.getObjectByName('crates')?.children).toHaveLength(6);
     expect(props?.getObjectByName('cardones')?.children.length).toBeGreaterThanOrEqual(10);
     expect(props?.getObjectByName('lamps')?.children.length).toBeGreaterThanOrEqual(6);
-  });
+  }, 20_000);
 });

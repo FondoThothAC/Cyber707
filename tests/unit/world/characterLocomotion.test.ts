@@ -9,6 +9,7 @@ import {
 } from '../../../src/world/vehicleMeshes';
 import {
   LOCOMOTION_CLIP_GROUND_SPEED_MPS,
+  resolveLocomotionBlend,
   resolveLocomotionPlayback,
 } from '../../../src/world/citizenPeople';
 
@@ -170,5 +171,35 @@ describe('resolveLocomotionPlayback', () => {
 
   it('is safe for non-finite speeds', () => {
     expect(resolveLocomotionPlayback(Number.NaN, false)).toEqual({ state: 'idle', timeScale: 1 });
+  });
+});
+
+describe('resolveLocomotionBlend', () => {
+  it('is fully idle at rest and fully walking at walking speed', () => {
+    expect(resolveLocomotionBlend(0, false)).toMatchObject({ idle: 1, walk: 0, run: 0 });
+    const walk = resolveLocomotionBlend(LOCOMOTION_CLIP_GROUND_SPEED_MPS.walk, false);
+    expect(walk.idle).toBe(0);
+    expect(walk.walk).toBeCloseTo(1, 5);
+    expect(walk.run).toBeCloseTo(0, 5);
+  });
+
+  it('shares weight between walk and run in the transition band', () => {
+    const mid = resolveLocomotionBlend(3.75, false);
+    expect(mid.walk).toBeGreaterThan(0.2);
+    expect(mid.run).toBeGreaterThan(0.2);
+    expect(mid.idle + mid.walk + mid.run).toBeCloseTo(1, 6);
+  });
+
+  it('reaches full run at run speed, and sprinting forces most of the weight to run', () => {
+    const fast = resolveLocomotionBlend(LOCOMOTION_CLIP_GROUND_SPEED_MPS.run, false);
+    expect(fast.run).toBeCloseTo(1, 5);
+    const sprint = resolveLocomotionBlend(2.2, true);
+    expect(sprint.run).toBeGreaterThanOrEqual(0.75);
+  });
+
+  it('reverses the time scales when backing up', () => {
+    const back = resolveLocomotionBlend(-2.5, false);
+    expect(back.walkTimeScale).toBeLessThan(0);
+    expect(back.runTimeScale).toBeLessThan(0);
   });
 });

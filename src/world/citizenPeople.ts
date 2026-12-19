@@ -28,6 +28,54 @@ export interface LocomotionPlayback {
   readonly timeScale: number;
 }
 
+export interface LocomotionBlend {
+  /** 0..1 weight per gait clip; the renderer re-normalizes over the clips a rig actually has. */
+  readonly idle: number;
+  readonly walk: number;
+  readonly run: number;
+  /** Signed time scales so each stride matches the ground speed (negative when backing up). */
+  readonly walkTimeScale: number;
+  readonly runTimeScale: number;
+}
+
+const blendClamp01 = (value: number): number => Math.min(1, Math.max(0, value));
+const smoothstep01 = (value: number): number => {
+  const t = blendClamp01(value);
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Continuous walk<->run blend (instead of a hard clip switch) driven by ground speed.
+ * Below walking speed the idle clip fades in; between walk and run speeds both gait clips
+ * share weight with a smoothstep ramp so the transition has no pop, and sprinting forces run.
+ */
+export function resolveLocomotionBlend(speedMps: number, isSprinting: boolean): LocomotionBlend {
+  const rawSpeed = Number.isFinite(speedMps) ? speedMps : 0;
+  const absSpeed = Math.abs(rawSpeed);
+  const sign = rawSpeed < 0 ? -1 : 1;
+
+  const moving = smoothstep01((absSpeed - IDLE_SPEED_THRESHOLD_MPS) / IDLE_SPEED_THRESHOLD_MPS);
+  const runRamp = smoothstep01(
+    (absSpeed - WALK_TO_RUN_SPEED_MPS) / (LOCOMOTION_CLIP_GROUND_SPEED_MPS.run - WALK_TO_RUN_SPEED_MPS),
+  );
+  const runShare = isSprinting ? Math.max(runRamp, 0.75) : runRamp;
+
+  const rateFor = (groundSpeed: number): number =>
+    sign *
+    Math.min(
+      MAX_PLAYBACK_RATE,
+      Math.max(MIN_PLAYBACK_RATE, absSpeed / groundSpeed),
+    );
+
+  return {
+    idle: 1 - moving,
+    walk: moving * (1 - runShare),
+    run: moving * runShare,
+    walkTimeScale: rateFor(LOCOMOTION_CLIP_GROUND_SPEED_MPS.walk),
+    runTimeScale: rateFor(LOCOMOTION_CLIP_GROUND_SPEED_MPS.run),
+  };
+}
+
 /**
  * Chooses the gait clip and its playback rate so the animated stride matches the simulated
  * on-foot ground speed (no foot sliding), reversing the gait for backwards movement.

@@ -61,11 +61,13 @@ import {
   buildAmbientRoleSpots,
   CHARACTER_HIDE_DISTANCE_METERS,
   resolveCharacterLod,
+  resolveLocomotionBlend,
   resolveLocomotionPlayback,
 } from './citizenPeople';
 import { AmbientRoleCast } from './citizenRoles';
 import { isSharedCharacterAsset } from './citizenWardrobe';
 import { ParticleSystem, SkidMarkPool } from './particles';
+import { stripRootMotion } from './animationClips';
 import type { QualityPreset } from '../game/qualityGovernor';
 import { RenderStatsRecorder } from './renderStats';
 import { batchStaticMeshes, updateDetailBatchCulling } from './staticBatcher';
@@ -140,7 +142,6 @@ const BACKFIRE_AIRBORNE_THRESHOLD_METERS = 0.15;
 const BACKFIRE_HIGH_RPM_SPEED_MPS = 10;
 const BACKFIRE_HIGH_RPM_ACCEL_MPS2 = 5.5;
 const CHARACTER_CROSSFADE_SECONDS = 0.22;
-const PEDESTRIAN_CROSSFADE_SECONDS = 0.2;
 const CRISTO_REY_DANCER_ACTIVE_DISTANCE_METERS = 110;
 const CRISTO_REY_DANCER_ACTIVE_DISTANCE_SQ =
   CRISTO_REY_DANCER_ACTIVE_DISTANCE_METERS *
@@ -1537,7 +1538,7 @@ export class WorldRenderer {
       const loader = new GLTFLoader();
       const gltfs = await Promise.all(KENNEY_CROWD_URLS.map((url) => loader.loadAsync(url)));
       for (const gltf of gltfs) {
-        this.miniCharacterTemplates.push({ scene: gltf.scene, clips: gltf.animations });
+        this.miniCharacterTemplates.push({ scene: gltf.scene, clips: gltf.animations.map(stripRootMotion) });
       }
       this.upgradePooledPedestriansToMini();
     } catch {
@@ -2085,6 +2086,50 @@ export class WorldRenderer {
     if (rightLeg) rightLeg.rotation.x = -swing;
     if (leftArm) leftArm.rotation.x = -swing * 0.7;
     if (rightArm) rightArm.rotation.x = swing * 0.7;
+  }
+
+  /**
+   * Continuous walk<->run blending for rigged characters: weights come from
+   * resolveLocomotionBlend, re-normalized over the clips the rig actually has,
+   * and the run clip is phase-locked to the walk stride while both are active.
+   */
+  private applyLocomotionBlend(
+    actions: RiggedCharacterActions,
+    speedMps: number,
+    isSprinting: boolean,
+  ): void {
+    const blend = resolveLocomotionBlend(speedMps, isSprinting);
+    const layers = [
+      { action: actions.idle, weight: blend.idle, timeScale: 1 },
+      { action: actions.walk, weight: blend.walk, timeScale: blend.walkTimeScale },
+      { action: actions.run, weight: blend.run, timeScale: blend.runTimeScale },
+    ].filter(
+      (layer): layer is { action: THREE.AnimationAction; weight: number; timeScale: number } =>
+        layer.action !== undefined,
+    );
+    if (layers.length === 0) {
+      return;
+    }
+    const total = layers.reduce((sum, layer) => sum + layer.weight, 0);
+    layers.forEach((layer, index) => {
+      const weight = total > 1e-4 ? layer.weight / total : index === 0 ? 1 : 0;
+      layer.action.enabled = weight > 1e-3;
+      layer.action.setEffectiveWeight(weight);
+      layer.action.timeScale = layer.timeScale;
+      if (weight > 1e-3 && !layer.action.isRunning()) {
+        layer.action.play();
+      }
+    });
+
+    const walk = actions.walk;
+    const run = actions.run;
+    if (walk && run && walk.getEffectiveWeight() > 0.01 && run.getEffectiveWeight() > 0.01) {
+      const walkDuration = walk.getClip().duration;
+      const runDuration = run.getClip().duration;
+      if (walkDuration > 0.05 && runDuration > 0.05) {
+        run.time = ((walk.time % walkDuration) / walkDuration) * runDuration;
+      }
+    }
   }
 
   private transitionCharacterState(targetState: CharacterLocomotionState): void {
@@ -2717,36 +2762,7 @@ export class WorldRenderer {
 
       if (entry.isRigged && entry.mixer) {
         if (!this.reducedMotion) {
-          const gait = resolveLocomotionPlayback(ped.speedMps, ped.fleeing);
-          const targetAction: CharacterLocomotionState = gait.state;
-          if (targetAction !== entry.activeActionName) {
-            const prevAction = entry.activeActionName
-              ? entry.actions[entry.activeActionName]
-              : undefined;
-            const nextAction = entry.actions[targetAction];
-            if (nextAction) {
-              const clipDuration = nextAction.getClip().duration;
-              nextAction.reset();
-              if (clipDuration > 0.05) {
-                nextAction.time = entry.phaseOffsetSeconds % clipDuration;
-              }
-              nextAction.setEffectiveTimeScale(1).setEffectiveWeight(1).play();
-              if (prevAction && prevAction !== nextAction) {
-                prevAction.crossFadeTo(
-                  nextAction,
-                  PEDESTRIAN_CROSSFADE_SECONDS,
-                  false,
-                );
-              }
-              entry.activeActionName = targetAction;
-            }
-          }
-          const activeAction = entry.activeActionName
-            ? entry.actions[entry.activeActionName]
-            : undefined;
-          if (activeAction) {
-            activeAction.timeScale = gait.timeScale;
-          }
+          this.applyLocomotionBlend(entry.actions, ped.speedMps, ped.fleeing);
           if (lod.updateInterval === 0) {
             entry.pendingAnimDt = 0;
           } else {
