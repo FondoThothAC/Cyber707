@@ -8,6 +8,7 @@ import {
   recolorValeriaAtlasPixels,
   resolveCharacterLod,
   resolveCivilianLook,
+  SONORAN_SKIN_TONES,
   valeriaRecolorKey,
 } from '../../../src/world/citizenPeople';
 
@@ -199,16 +200,24 @@ describe('resolveCivilianLook', () => {
     expect(new Set(looks.map((look) => look.outfit))).toEqual(new Set(OUTFIT_IDS));
   });
 
-  it('mixes gorras (some backwards), bare heads, sunglasses and only a rare sombrero vueltiao', () => {
+  it('mixes gorras (some backwards), bandanas, tejano hats, bare heads, sunglasses and a rare sombrero vueltiao', () => {
     const count = (head: string) => citizens.filter((look) => look.headAccessory === head).length;
     expect(count('gorra')).toBeGreaterThan(0);
     expect(count('gorra_reversa')).toBeGreaterThan(0);
     expect(count('none')).toBeGreaterThan(0);
     expect(count('sombrero_vueltiao')).toBeGreaterThan(0);
     expect(count('sombrero_vueltiao')).toBeLessThanOrEqual(citizens.length / 6);
+    expect(count('sombrero_tejano')).toBeGreaterThan(0);
+    expect(count('paliacate')).toBeGreaterThan(0);
     expect(citizens.some((look) => look.sunglasses)).toBe(true);
     expect(citizens.some((look) => look.showBeard)).toBe(true);
     expect(citizens.some((look) => !look.showBeard)).toBe(true);
+  });
+
+  it('covers a wide range of Sonoran complexions', () => {
+    expect(new Set(citizens.map((look) => look.skinHex)).size).toBeGreaterThanOrEqual(5);
+    expect(Math.min(...SONORAN_SKIN_TONES)).toBeLessThanOrEqual(0x5c3a28);
+    expect(Math.max(...SONORAN_SKIN_TONES)).toBeGreaterThanOrEqual(0xf0cfae);
   });
 
   it('keeps women with their natural curly hair (no hats) and varied skin tones', () => {

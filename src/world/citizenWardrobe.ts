@@ -416,6 +416,35 @@ function buildSombreroVueltiao(kit: AccessoryKit, radius: number): THREE.Group {
   return hat;
 }
 
+function buildSombreroTejano(kit: AccessoryKit, radius: number): THREE.Group {
+  const hat = new THREE.Group();
+  hat.name = 'accessory_sombrero_tejano';
+  const felt = kit.strawMat.clone();
+  felt.color.setHex(0x6b4f3a);
+  const crown = new THREE.Mesh(kit.hatCrown, felt);
+  crown.scale.set(radius * 1.08, radius * 1.3, radius * 1.08);
+  crown.position.y = radius * 0.5;
+  hat.add(crown);
+  const brim = new THREE.Mesh(kit.hatBrim, felt);
+  brim.scale.setScalar(radius * 2.9);
+  brim.position.y = -radius * 0.02;
+  hat.add(brim);
+  return hat;
+}
+
+function buildPaliacate(kit: AccessoryKit, radius: number): THREE.Group {
+  const band = new THREE.Group();
+  band.name = 'accessory_paliacate';
+  const cloth = kit.stripeMat.clone();
+  cloth.color.setHex(0xb3282b);
+  const wrap = new THREE.Mesh(kit.hatStripe, cloth);
+  wrap.rotation.x = -Math.PI / 2;
+  wrap.scale.setScalar(radius * 1.2);
+  wrap.position.y = radius * 0.55;
+  band.add(wrap);
+  return band;
+}
+
 function buildGafas(kit: AccessoryKit, left: THREE.Vector3, right: THREE.Vector3): THREE.Group {
   const glasses = new THREE.Group();
   glasses.name = 'accessory_gafas';
@@ -478,6 +507,14 @@ export function attachCitizenAccessories(
     const hat = buildSombreroVueltiao(kit, radius);
     hat.position.set(headTop.x, headTop.y - radius * 0.35, headTop.z);
     mount(hat);
+  } else if (options.headAccessory === 'sombrero_tejano') {
+    const hat = buildSombreroTejano(kit, radius);
+    hat.position.set(headTop.x, headTop.y - radius * 0.3, headTop.z);
+    mount(hat);
+  } else if (options.headAccessory === 'paliacate') {
+    const band = buildPaliacate(kit, radius);
+    band.position.set(headTop.x, headTop.y - radius * 1.05, headTop.z);
+    mount(band);
   }
 
   if (options.sunglasses) {

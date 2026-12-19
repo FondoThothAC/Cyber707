@@ -265,16 +265,27 @@ export function recolorValeriaAtlasPixels(
 // Civilian looks
 // ---------------------------------------------------------------------------------------------
 
-export type CitizenHeadAccessory = 'none' | 'gorra' | 'gorra_reversa' | 'sombrero_vueltiao';
+export type CitizenHeadAccessory =
+  | 'none'
+  | 'gorra'
+  | 'gorra_reversa'
+  | 'sombrero_vueltiao'
+  | 'sombrero_tejano'
+  | 'paliacate';
 
-/** Vallecaucano skin tones from deep Afro-Pacific brown to warm tan. */
+/**
+ * Complexions of 1954 Sonora: mestizo, Yaqui/Mayo, Seri, Afro-mexican,
+ * Chinese-mexican, Lebanese-mexican and European families, from deep brown to light olive.
+ */
 export const SONORAN_SKIN_TONES: readonly number[] = [
-  0x6e4630, // Deep Afro-Pacific brown
-  0x8c5a3c, // Deep bronze
+  0x5c3a28, // Afro-Sonoran deep brown
+  0x6e4630, // Deep bronze
+  0x8c5a3c, // Warm brown
   0xa86f4c, // Rich cinnamon
-  0xc48b66, // Warm cinnamon
+  0xc48b66, // Mestizo cinnamon
   0xd6a47e, // Golden olive
   0xe4ba98, // Warm tan
+  0xf0cfae, // Light olive
 ];
 
 /** Sonoran skin targets for Rosa's atlas; `undefined` keeps her natural Afro-Sonoran tone. */
@@ -282,12 +293,14 @@ const CITIZEN_WOMAN_SKIN_TONES: readonly (number | undefined)[] = [
   undefined,
   0x8c5a3c,
   0xa86f4c,
+  0xd6a47e,
   undefined,
+  0x5c3a28,
+  0xe4ba98,
   0xc48b66,
-  0x6e4630,
 ];
 
-/** One rare sombrero vueltiao in nine Sonoran heads; gorras (some backwards) are common. */
+/** Hats, bandanas and caps across Sonoran heads; one sombrero per rotation. */
 const CITIZEN_HEAD_ROTATION: readonly CitizenHeadAccessory[] = [
   'gorra',
   'none',
@@ -295,9 +308,12 @@ const CITIZEN_HEAD_ROTATION: readonly CitizenHeadAccessory[] = [
   'none',
   'sombrero_vueltiao',
   'gorra',
+  'paliacate',
   'none',
   'gorra_reversa',
+  'sombrero_tejano',
   'none',
+  'gorra',
 ];
 
 export interface CivilianLook {

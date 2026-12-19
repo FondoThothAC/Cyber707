@@ -200,18 +200,51 @@ export function buildHermosilloZone(): THREE.Group {
   kioskRoof.position.set(3500, 3.6, 800);
   plaza.add(kioskRoof);
 
-  const cathedral = new THREE.Mesh(new THREE.BoxGeometry(26, 12, 16), mats.station);
-  cathedral.position.set(3500, 6, 880);
+  const cathedral = new THREE.Group();
+  cathedral.name = 'catedral_hermosillo';
+  const nave = new THREE.Mesh(new THREE.BoxGeometry(24, 10, 14), mats.station);
+  nave.position.set(3500, 5, 880);
+  nave.castShadow = true;
+  cathedral.add(nave);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(5, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), mats.stationRoof);
+  dome.position.set(3500, 10, 880);
+  cathedral.add(dome);
+  for (const offset of [-9, 9] as const) {
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(6, 17, 6), mats.station);
+    tower.position.set(3500 + offset, 8.5, 880);
+    tower.castShadow = true;
+    cathedral.add(tower);
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(4.4, 4, 6), mats.stationRoof);
+    spire.position.set(3500 + offset, 19, 880);
+    cathedral.add(spire);
+  }
+  const portal = new THREE.Mesh(new THREE.BoxGeometry(4, 6, 0.4), mats.wood);
+  portal.position.set(3500, 3, 887.2);
+  cathedral.add(portal);
+  for (const offset of [-6, 0, 6] as const) {
+    const window = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3, 0.3), mats.asphalt);
+    window.position.set(3500 + offset, 6.2, 887.2);
+    cathedral.add(window);
+  }
   plaza.add(cathedral);
-  const towers = [-9, 9].map((offset) => {
-    const tower = new THREE.Mesh(new THREE.BoxGeometry(6, 18, 6), mats.station);
-    tower.position.set(3500 + offset, 9, 880);
-    return tower;
-  });
-  plaza.add(...towers);
 
-  const palacio = new THREE.Mesh(new THREE.BoxGeometry(34, 9, 14), mats.station);
-  palacio.position.set(3500, 4.5, 720);
+  const palacio = new THREE.Group();
+  palacio.name = 'palacio_gobierno';
+  const palacioBody = new THREE.Mesh(new THREE.BoxGeometry(34, 9, 14), mats.station);
+  palacioBody.position.set(3500, 4.5, 720);
+  palacioBody.castShadow = true;
+  palacio.add(palacioBody);
+  const palacioRoof = new THREE.Mesh(new THREE.BoxGeometry(35, 0.6, 15), mats.stationRoof);
+  palacioRoof.position.set(3500, 9.3, 720);
+  palacio.add(palacioRoof);
+  for (let i = 0; i < 7; i += 1) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 6, 8), mats.plazaTile);
+    column.position.set(3486 + i * 4.6, 3, 712);
+    palacio.add(column);
+  }
+  const pediment = new THREE.Mesh(new THREE.ConeGeometry(7, 3, 3), mats.stationRoof);
+  pediment.position.set(3500, 10.6, 720);
+  palacio.add(pediment);
   plaza.add(palacio);
   root.add(plaza);
 

@@ -75,6 +75,13 @@ describe('Sonoran wardrobe: no cowboy hat, Kino accessories on the Head bone', (
     expect(vueltiao.group.getObjectByName('accessory_sombrero_vueltiao')).toBeDefined();
   });
 
+  it('dresses the head with a tejano hat and a red paliacate', () => {
+    const tejano = createCitizenCharacterRig(citizen, donor, { headAccessory: 'sombrero_tejano' });
+    expect(tejano.group.getObjectByName('accessory_sombrero_tejano')).toBeDefined();
+    const paliacate = createCitizenCharacterRig(citizen, donor, { headAccessory: 'paliacate' });
+    expect(paliacate.group.getObjectByName('accessory_paliacate')).toBeDefined();
+  });
+
   it('trims the GLB wedding tailcoat into a waist-length jersey (no long coat tails)', () => {
     const rig = createCitizenCharacterRig(citizen, donor, { outfit: 'marinero' });
     rig.group.updateMatrixWorld(true);
