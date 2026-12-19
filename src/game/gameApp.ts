@@ -51,6 +51,7 @@ declare global {
       teleport(x: number, z: number): void;
       setWanted(stars: WantedLevel): void;
       buyBusiness(id: string): boolean;
+      aerial(x: number, z: number, height?: number): void;
     };
   }
 }
@@ -1134,6 +1135,9 @@ export class GameApp {
         teleport: (x, z) => this.world.teleportPlayer(x, z),
         setWanted: (stars) => this.world.setWantedStars(stars),
         buyBusiness: (id) => this.buyBusiness(id),
+        aerial: (x, z, height = 160) => {
+          this.worldRenderer?.setDebugAerialView({ x, z, height });
+        },
       };
     }
   }

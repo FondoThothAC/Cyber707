@@ -802,6 +802,7 @@ export class WorldRenderer {
   private currentBoostMix = 0;
   private elapsedSeconds = 0;
   private orbitAngle = 0;
+  private debugAerial: { x: number; z: number; height: number } | null = null;
   private sparkCooldown = 0;
   private backfireCooldown = 0;
   private wasPlayerAirborne = false;
@@ -1202,6 +1203,12 @@ export class WorldRenderer {
       this.reducedMotion,
       this.cameraOrbit,
     );
+    if (this.debugAerial) {
+      const { x, z, height } = this.debugAerial;
+      this.camera.position.set(x, height, z + height * 0.5);
+      this.camera.lookAt(x, 0, z);
+      this.camera.updateMatrixWorld();
+    }
     if (this.skyDome.visible) {
       this.skyDome.position.set(this.camera.position.x, 0, this.camera.position.z);
     }
@@ -1296,6 +1303,11 @@ export class WorldRenderer {
 
   /** Hides collectible mission props the player already collected. */
 
+
+  /** Dev-only: pins the camera to an aerial view of a zone (used by the capture suite). */
+  public setDebugAerialView(view: { x: number; z: number; height: number } | null): void {
+    this.debugAerial = view;
+  }
 
   public dispose(): void {
     if (this.disposed) {
