@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   ORBITAL_BIOMES,
   ORBITAL_RADIUS_METERS,
+  ORBITAL_SUBLEVEL_DEPTH,
   biomeForDirection,
   generateOrbitalCity,
+  generateOrbitalShafts,
+  resolveSublevelGround,
 } from '../../../src/orbital/orbitalCity';
 
 describe('orbitalCity generator', () => {
@@ -46,5 +49,50 @@ describe('orbitalCity generator', () => {
       expect(lane.altitude).toBeGreaterThan(0);
       expect(lane.altitude).toBeLessThan(200);
     }
+  });
+});
+
+describe('sublevels', () => {
+  const shafts = generateOrbitalShafts(4);
+  const shaftDir = shafts[0]!;
+  const awayDir = { x: 0.31, y: 0.52, z: 0.79 };
+
+  it('spreads the shafts over the sphere', () => {
+    expect(shafts).toHaveLength(4);
+    for (const shaft of shafts) {
+      expect(Math.hypot(shaft.x, shaft.y, shaft.z)).toBeCloseTo(1, 6);
+    }
+  });
+
+  it('drops into the undercity through a shaft and stays there outside it', () => {
+    const onShaft = resolveSublevelGround(shaftDir, { elevation: 0, verticalVelocity: 0, layer: 'surface' }, shafts, 0);
+    expect(onShaft.layer).toBe('undercity');
+    expect(onShaft.ground).toBe(-ORBITAL_SUBLEVEL_DEPTH);
+    const under = resolveSublevelGround(awayDir, { elevation: -60, verticalVelocity: 0, layer: 'undercity' }, shafts, 0);
+    expect(under.layer).toBe('undercity');
+    expect(under.ground).toBe(-ORBITAL_SUBLEVEL_DEPTH);
+  });
+
+  it('keeps the surface ground away from the shafts', () => {
+    const surface = resolveSublevelGround(awayDir, { elevation: 0, verticalVelocity: 0, layer: 'surface' }, shafts, 4);
+    expect(surface.layer).toBe('surface');
+    expect(surface.ground).toBe(4);
+  });
+
+  it('returns to the surface when rising inside a shaft', () => {
+    const rising = resolveSublevelGround(shaftDir, { elevation: -10, verticalVelocity: 5, layer: 'undercity' }, shafts, 0);
+    expect(rising.layer).toBe('surface');
+    expect(rising.ground).toBe(0);
+  });
+
+  it('keeps falling into the undercity while descending near the surface', () => {
+    const falling = resolveSublevelGround(
+      shaftDir,
+      { elevation: 0, verticalVelocity: -9.8, layer: 'undercity' },
+      shafts,
+      0,
+    );
+    expect(falling.layer).toBe('undercity');
+    expect(falling.ground).toBe(-ORBITAL_SUBLEVEL_DEPTH);
   });
 });

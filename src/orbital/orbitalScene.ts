@@ -8,6 +8,8 @@
 import * as THREE from 'three';
 import {
   ORBITAL_BIOMES,
+  ORBITAL_SHAFT_RADIUS,
+  ORBITAL_SUBLEVEL_FLOOR,
   biomeById,
   biomeForDirection,
   groundOffsetAt,
@@ -80,11 +82,82 @@ export function createOrbitalScene(city: OrbitalCity): OrbitalScene {
     map: groundMap,
     roughness: 0.95,
     metalness: 0.05,
+    // Double sided: from the undercity this surface is the ceiling and must occlude the city above.
+    side: THREE.DoubleSide,
   });
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.name = 'orbital_planet';
   scene.add(ground);
   disposables.push(groundGeo, groundMat, groundMap);
+
+  // --- Sub-level shell: undercity floor, shafts and lower towers ---
+  const sublevelRadius = radius - ORBITAL_SUBLEVEL_FLOOR;
+  const subGeo = new THREE.SphereGeometry(sublevelRadius, 96, 64);
+  const subMat = new THREE.MeshStandardMaterial({
+    color: 0x16121c,
+    roughness: 0.92,
+    metalness: 0.12,
+    side: THREE.BackSide,
+  });
+  const subShell = new THREE.Mesh(subGeo, subMat);
+  subShell.name = 'orbital_sublevel_shell';
+  scene.add(subShell);
+  disposables.push(subGeo, subMat);
+
+  // Shafts connecting the surface with the undercity.
+  const shaftGeo = new THREE.CylinderGeometry(
+    ORBITAL_SHAFT_RADIUS,
+    ORBITAL_SHAFT_RADIUS,
+    ORBITAL_SUBLEVEL_FLOOR,
+    16,
+    1,
+    true,
+  );
+  const shaftMat = new THREE.MeshBasicMaterial({
+    color: 0x7cfcff,
+    transparent: true,
+    opacity: 0.3,
+    side: THREE.DoubleSide,
+    toneMapped: false,
+  });
+  for (const shaft of city.shafts) {
+    const mesh = new THREE.Mesh(shaftGeo, shaftMat);
+    const dir = new THREE.Vector3(shaft.x, shaft.y, shaft.z).normalize();
+    mesh.position.copy(dir).multiplyScalar(radius - ORBITAL_SUBLEVEL_FLOOR / 2);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    mesh.name = 'orbital_shaft';
+    scene.add(mesh);
+  }
+  disposables.push(shaftGeo, shaftMat);
+
+  // Sparse towers rising from the undercity floor.
+  const lowerCells = city.cells.filter((_, index) => index % 3 === 0);
+  const lowerBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const lowerMat = new THREE.MeshStandardMaterial({
+    color: 0x2c2432,
+    roughness: 0.8,
+    emissive: 0x1a1024,
+    emissiveIntensity: 0.7,
+  });
+  const lowerMesh = new THREE.InstancedMesh(lowerBoxGeo, lowerMat, lowerCells.length);
+  lowerMesh.name = 'orbital_undercity_towers';
+  const lowerUp = new THREE.Vector3();
+  const lowerQuat = new THREE.Quaternion();
+  const lowerPos = new THREE.Vector3();
+  const lowerScale = new THREE.Vector3();
+  const lowerMatrix = new THREE.Matrix4();
+  lowerCells.forEach((cell, index) => {
+    lowerUp.set(cell.center.x, cell.center.y, cell.center.z).normalize();
+    quaternionFromUp(lowerUp, lowerQuat);
+    const height = 18 + ((index * 37) % 24);
+    lowerPos.copy(lowerUp).multiplyScalar(sublevelRadius + height / 2);
+    lowerScale.set(12, height, 12);
+    lowerMatrix.compose(lowerPos, lowerQuat, lowerScale);
+    lowerMesh.setMatrixAt(index, lowerMatrix);
+  });
+  lowerMesh.instanceMatrix.needsUpdate = true;
+  scene.add(lowerMesh);
+  disposables.push(lowerBoxGeo, lowerMat);
 
   // --- Buildings (one instanced draw call) and neon strips ---
   const buildings = city.cells.flatMap((cell) =>

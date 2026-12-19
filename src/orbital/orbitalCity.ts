@@ -70,6 +70,81 @@ export function groundOffsetAt(direction: Vec3): number {
   return ORBITAL_GROUND_OFFSETS[biomeForDirection(direction)];
 }
 
+// --- Sublevels -------------------------------------------------------------
+
+/** Depth of the sub-level floor below the local surface. */
+export const ORBITAL_SUBLEVEL_DEPTH = 60;
+/** Radius of the lower shell (below the base sphere radius). */
+export const ORBITAL_SUBLEVEL_FLOOR = 90;
+/** Radius (meters on the surface) of the shafts that connect both levels. */
+export const ORBITAL_SHAFT_RADIUS = 16;
+
+export interface OrbitalShaft {
+  /** Unit direction of the shaft on the sphere. */
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+/** Deterministic, evenly spread shafts (Fibonacci sphere). */
+export function generateOrbitalShafts(count = 8): readonly OrbitalShaft[] {
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const shafts: OrbitalShaft[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const y = count === 1 ? 0 : 1 - (i / (count - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    shafts.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+  }
+  return shafts;
+}
+
+export type OrbitalLayer = 'surface' | 'undercity';
+
+export interface SublevelResolution {
+  readonly layer: OrbitalLayer;
+  readonly ground: number;
+  readonly inShaft: boolean;
+}
+
+export interface SublevelQuery {
+  readonly elevation: number;
+  readonly verticalVelocity: number;
+  readonly layer: OrbitalLayer;
+}
+
+/**
+ * Two-layer ground rule: walking into a shaft drops the ground to the
+ * sub-level floor (you fall in); from below, rising inside a shaft back to the
+ * surface hands the ground back to the surface level. Rising is required so
+ * the drop and the exit rules do not fight at street level.
+ */
+export function resolveSublevelGround(
+  direction: Vec3,
+  query: SublevelQuery,
+  shafts: readonly OrbitalShaft[],
+  surfaceGround: number,
+  radius = ORBITAL_RADIUS_METERS,
+): SublevelResolution {
+  const dir = normalize(direction);
+  const inShaft = shafts.some((shaft) => {
+    const dot = Math.max(-1, Math.min(1, dir.x * shaft.x + dir.y * shaft.y + dir.z * shaft.z));
+    return Math.acos(dot) * radius <= ORBITAL_SHAFT_RADIUS;
+  });
+  const lowerGround = surfaceGround - ORBITAL_SUBLEVEL_DEPTH;
+
+  if (query.layer === 'surface') {
+    if (inShaft && query.elevation <= surfaceGround + 0.5) {
+      return { layer: 'undercity', ground: lowerGround, inShaft };
+    }
+    return { layer: 'surface', ground: surfaceGround, inShaft };
+  }
+  if (inShaft && query.verticalVelocity > 0 && query.elevation >= surfaceGround - 20) {
+    return { layer: 'surface', ground: surfaceGround, inShaft };
+  }
+  return { layer: 'undercity', ground: lowerGround, inShaft };
+}
+
 export interface OrbitalBuilding {
   /** Tangent offset from the cell centre, in meters. */
   readonly x: number;
@@ -110,6 +185,7 @@ export interface OrbitalCity {
   readonly cellSizeMeters: number;
   readonly cells: readonly OrbitalCell[];
   readonly shipLanes: readonly OrbitalShipLane[];
+  readonly shafts: readonly OrbitalShaft[];
 }
 
 export function biomeById(id: OrbitalBiomeId): OrbitalBiome {
@@ -263,7 +339,7 @@ export function generateOrbitalCity(options: GenerateOptions = {}): OrbitalCity 
     });
   }
 
-  return { radiusMeters: radius, cellSizeMeters: cellSize, cells, shipLanes };
+  return { radiusMeters: radius, cellSizeMeters: cellSize, cells, shipLanes, shafts: generateOrbitalShafts() };
 }
 
 /** Biome under a world direction (used by the HUD and the ground colours). */

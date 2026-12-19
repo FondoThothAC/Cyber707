@@ -4,7 +4,13 @@
  * gamepad support with an on-screen axis mapper (sticks are never assumed).
  */
 import * as THREE from 'three';
-import { generateOrbitalCity, groundOffsetAt, orbitalBiomeAt } from './orbitalCity';
+import {
+  generateOrbitalCity,
+  groundOffsetAt,
+  orbitalBiomeAt,
+  resolveSublevelGround,
+  type OrbitalLayer,
+} from './orbitalCity';
 import { createOrbitalScene } from './orbitalScene';
 import { readStandardGamepad, type StandardGamepadState } from './sphericalNav';
 import {
@@ -48,6 +54,7 @@ const player = {
   camYaw: 0,
   camPitch: 0.4,
   camMode: 'third' as 'third' | 'first',
+  layer: 'surface' as OrbitalLayer,
 };
 
 const groundAt = (dir: THREE.Vector3): number => groundOffsetAt({ x: dir.x, y: dir.y, z: dir.z });
@@ -209,10 +216,23 @@ function frame(): void {
     player.dir.add(step).normalize();
   }
 
-  // Ground level varies by biome (sublevels); gravity is radial.
-  const ground = groundAt(player.dir);
+  // Two-layer ground: the surface, or the undercity through a shaft.
+  const surfaceGround = groundAt(player.dir);
+  const sublevel = resolveSublevelGround(
+    { x: player.dir.x, y: player.dir.y, z: player.dir.z },
+    { elevation: player.elevation, verticalVelocity: player.verticalVel, layer: player.layer },
+    city.shafts,
+    surfaceGround,
+    RADIUS,
+  );
+  player.layer = sublevel.layer;
+  const ground = sublevel.ground;
   if (input.jump && player.elevation <= ground + 0.001 && player.verticalVel <= 0) {
     player.verticalVel = 8;
+  }
+  // Shaft elevator: holding jump inside a shaft lifts you back to the surface.
+  if (sublevel.inShaft && player.layer === 'undercity' && input.jump) {
+    player.verticalVel = Math.min(player.verticalVel + 26 * dt, 12);
   }
   player.verticalVel -= 9.8 * dt;
   player.elevation += player.verticalVel * dt;
@@ -250,7 +270,7 @@ function frame(): void {
 
   // HUD.
   if (hudBiome) {
-    hudBiome.textContent = orbitalBiomeAt({ x: player.dir.x, y: player.dir.y, z: player.dir.z }).nameEs;
+    hudBiome.textContent = orbitalBiomeAt({ x: player.dir.x, y: player.dir.y, z: player.dir.z }).nameEs + (player.layer === 'undercity' ? ' · Subnivel' : '');
   }
   if (hudSpeed) {
     hudSpeed.textContent = moving ? `${Math.round(speed * 3.6)} km/h` : '0 km/h';
