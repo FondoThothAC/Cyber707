@@ -444,13 +444,19 @@ function main() {
             ? 'stucco'
             : 'terracotta';
 
+    const osmLevels = Number.parseInt(w.tags['building:levels'] ?? '', 10);
+    const osmHeight = Number.parseFloat(w.tags.height ?? '');
     const h = isChurch
       ? 6.5
-      : category === 'commercial'
-        ? round2(4.4 + r * 2.2)
-        : category === 'civic'
-          ? round2(5.0 + r * 2.5)
-          : round2(3.4 + r * 2.4);
+      : Number.isFinite(osmHeight) && osmHeight > 0
+        ? round2(osmHeight)
+        : Number.isFinite(osmLevels) && osmLevels > 0
+          ? round2(osmLevels * 3.2 + 0.6)
+          : category === 'commercial'
+            ? round2(4.4 + r * 2.2)
+            : category === 'civic'
+              ? round2(5.0 + r * 2.5)
+              : round2(3.4 + r * 2.4);
 
     const colorHex =
       category === 'commercial'
