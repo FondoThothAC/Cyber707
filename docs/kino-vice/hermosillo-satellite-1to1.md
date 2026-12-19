@@ -54,3 +54,19 @@ including OSM's "Parque Canal" in r1c-1.
 2. ~~Expand the OSM extract to ring 1.~~ Done: ring-1 extract baked; world clip at 1500 m.
 3. Mapillary pass over the centre cells (max 1 image per cell) to check floors
    from street level where imagery exists.
+
+## World clip ceiling (measured 2026-12-18)
+
+The 3D world clip was grown step by step: 600 → 900 → 1200 → 1500 → 1800 → 2100 m.
+Trying 2400 m (to cover every captured satellite sector) hit three limits at once:
+
+| Limit | Evidence at 2400 m |
+|---|---|
+| Mesh cost | 40,403 individual building meshes; `kinoDistricts` unit test times out (5 s) |
+| Zone overlap | a Hermosillo building at (1281, 1463) falls inside Kino's sea polygon |
+| Ground coverage | the Hermosillo ground plane (x 1490–4210) does not reach the outer buildings |
+
+Aerial capture still passed (66 s), but the game needs LOD/instancing before the
+3D world grows further, so the clip stays at **2100 m** (30,246 buildings,
+aerial 62 s). The satellite/map 1:1 cross-check does not depend on the world
+clip: it is complete for rings 0–2.
