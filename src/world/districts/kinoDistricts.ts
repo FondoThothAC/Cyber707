@@ -74,7 +74,7 @@ function createSharedPalette(): SharedMaterialPalette {
       polygonOffsetUnits: -6,
     }),
     palmTrunk: new THREE.MeshStandardMaterial({ color: 0x7c5836, roughness: 0.9 }),
-    palmLeaf: new THREE.MeshStandardMaterial({ color: 0x3b7a3d, roughness: 0.78 }),
+    palmLeaf: new THREE.MeshStandardMaterial({ color: 0x4e8f45, roughness: 0.9 }),
     kioskBase: new THREE.MeshStandardMaterial({ color: 0xf4ebd9, roughness: 0.8 }),
     kioskRoof: new THREE.MeshStandardMaterial({ color: 0xb8522e, roughness: 0.7 }),
     islandRock: new THREE.MeshStandardMaterial({ color: 0x9b805c, roughness: 0.95 }),
@@ -148,7 +148,7 @@ function buildKinoBuilding(
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.4, 5), palette.palmTrunk);
     trunk.position.set(lotW * 0.24, PATIO_Y + 1.2, backZ + 5);
     group.add(trunk);
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(2.1, 7, 5), palette.palmLeaf);
+    const canopy = new THREE.Mesh(new THREE.SphereGeometry(2.1, 11, 8), palette.palmLeaf);
     canopy.position.set(lotW * 0.24, PATIO_Y + 3.4, backZ + 5);
     group.add(canopy);
   }

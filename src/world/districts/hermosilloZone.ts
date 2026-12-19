@@ -27,6 +27,8 @@ interface ZoneMaterials {
   readonly cottonRow: THREE.MeshStandardMaterial;
   readonly hill: THREE.MeshStandardMaterial;
   readonly hillGreen: THREE.MeshStandardMaterial;
+  readonly treeGreen: THREE.MeshStandardMaterial;
+  readonly treeGreenDark: THREE.MeshStandardMaterial;
   readonly station: THREE.MeshStandardMaterial;
   readonly stationRoof: THREE.MeshStandardMaterial;
   readonly wood: THREE.MeshStandardMaterial;
@@ -43,6 +45,9 @@ function createMaterials(): ZoneMaterials {
     cottonRow: new THREE.MeshStandardMaterial({ color: 0x6f8f4f, roughness: 1 }),
     hill: new THREE.MeshStandardMaterial({ color: 0xa67c52, roughness: 0.95 }),
     hillGreen: new THREE.MeshStandardMaterial({ color: 0x4d7c4a, roughness: 0.92 }),
+    // Foliage reads almost black at dusk with the hill material; trees get brighter, softer greens.
+    treeGreen: new THREE.MeshStandardMaterial({ color: 0x6aa456, roughness: 0.88 }),
+    treeGreenDark: new THREE.MeshStandardMaterial({ color: 0x4a7d42, roughness: 0.92 }),
     station: new THREE.MeshStandardMaterial({ color: 0xf0e1c6, roughness: 0.85 }),
     stationRoof: new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.8 }),
     wood: new THREE.MeshStandardMaterial({ color: 0x8b6343, roughness: 0.9 }),
@@ -321,9 +326,15 @@ function addPalm(parent: THREE.Group, x: number, z: number, mats: ZoneMaterials)
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 6, 6), mats.wood);
   trunk.position.set(x, 3, z);
   parent.add(trunk);
-  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.8, 6), mats.hillGreen);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.8, 8), mats.treeGreen);
   crown.position.set(x, 6.3, z);
   parent.add(crown);
+  for (const frond of [-1, 0, 1] as const) {
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.5, 5), mats.treeGreenDark);
+    leaf.position.set(x + frond * 0.9, 6.05, z + frond * 0.4);
+    leaf.rotation.z = frond * 0.9;
+    parent.add(leaf);
+  }
 }
 
 function addMesquite(parent: THREE.Group, x: number, z: number, seed: number, mats: ZoneMaterials): void {
@@ -331,9 +342,14 @@ function addMesquite(parent: THREE.Group, x: number, z: number, seed: number, ma
   trunk.position.set(x, 1.3, z);
   parent.add(trunk);
   const radius = 1.6 + hash01(seed) * 0.8;
-  const canopy = new THREE.Mesh(new THREE.SphereGeometry(radius, 7, 5), mats.hillGreen);
+  const canopyMat = hash01(seed + 7) > 0.5 ? mats.treeGreen : mats.treeGreenDark;
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 9), canopyMat);
   canopy.position.set(x, 3.2, z);
+  canopy.scale.y = 0.85;
   parent.add(canopy);
+  const lump = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.62, 10, 7), mats.treeGreen);
+  lump.position.set(x + radius * 0.45, 3.55, z - radius * 0.3);
+  parent.add(lump);
 }
 
 /** Palms around the plaza and mesquite trees along the avenues. */
