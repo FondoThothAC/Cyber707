@@ -24,6 +24,13 @@ import {
   type HermosilloBakedBuilding,
   type HermosilloBakedRoad,
 } from './hermosilloBakedData';
+import {
+  CDMX_BAKED_BUILDINGS,
+  CDMX_BAKED_PARKS,
+  CDMX_BAKED_ROADS,
+  type CdmxBakedBuilding,
+  type CdmxBakedRoad,
+} from './cdmxBakedData';
 
 /**
  * 1-to-1 real-world meter map of Bahía de Kino (1 unit = 1 meter),
@@ -31,14 +38,16 @@ import {
  * 100% offline: all geodata is baked into kinoBakedData.ts at build time.
  */
 export const KINO_ZONE_HALF_SIZE = 1500;
-/** The world is seamless and asymmetric: Kino in the west, the Costa in the middle, Hermosillo east. */
-export const KINO_WORLD_HALF_SIZE = 6000;
+/** The world is seamless and asymmetric: Kino in the west, the Costa in the middle, Hermosillo east, CDMX far east. */
+export const KINO_WORLD_HALF_SIZE = 8000;
 export const WORLD_HALF_SIZE = KINO_WORLD_HALF_SIZE;
 export const HERMOSILLO_STATION = { x: 3040, z: 600 } as const;
 export const CERRO_DE_LA_CAMPANA = { x: 4150, z: 1200, radius: 260, height: 60 } as const;
 export const COSTA_CALLE_12 = { x: 2200, z: 600 } as const;
 /** World offset of the real Hermosillo extract (pin 29.080337,-110.958532 at x=3500). */
 export const HERMOSILLO_OFFSET = { x: 3500, z: 0 } as const;
+/** World offset of the real CDMX centre extract (Zócalo 19.4326,-99.1332 at x=7000). */
+export const CDMX_OFFSET = { x: 7000, z: 0 } as const;
 export const SALT_TRAIN_LOOP_BOUNDS = { westX: -219, eastX: 3040, midZ: 560, radius: 40 } as const;
 export const SALT_TRAIN_STATIONS = [  { id: 'terminal_kino', name: 'Terminal Kino Viejo', x: -219, z: 600 },
   { id: 'estacion_calle_12', name: 'Estación Calle 12', x: 2200, z: 600 },
@@ -102,6 +111,14 @@ export const KINO_BUILDING_SPECS: readonly KinoBuildingSpec[] = [
       x: b.x + HERMOSILLO_OFFSET.x,
       z: b.z + HERMOSILLO_OFFSET.z,
       colonia: `Hermosillo ${b.colonia}`,
+    }),
+  ),
+  ...CDMX_BAKED_BUILDINGS.map(
+    (b: CdmxBakedBuilding): KinoBuildingSpec => ({
+      ...b,
+      x: b.x + CDMX_OFFSET.x,
+      z: b.z + CDMX_OFFSET.z,
+      colonia: `CDMX ${b.colonia}`,
     }),
   ),
 ];
@@ -267,6 +284,16 @@ const REGIONAL_ROADS: readonly RoadSegment[] = [
       width: road.width,
     }),
   ),
+  // Real CDMX centre street network from the local OSM extract.
+  ...CDMX_BAKED_ROADS.map(
+    (road: CdmxBakedRoad): RoadSegment => ({
+      id: `cdmx_${road.id}`,
+      name: road.name,
+      start: { x: road.start.x + CDMX_OFFSET.x, z: road.start.z + CDMX_OFFSET.z },
+      end: { x: road.end.x + CDMX_OFFSET.x, z: road.end.z + CDMX_OFFSET.z },
+      width: road.width,
+    }),
+  ),
 ];
 
 /** Real Hermosillo parks/plazas placed in world coordinates. */
@@ -279,6 +306,19 @@ const HERMOSILLO_WORLD_PARKS: readonly ParkZone[] = HERMOSILLO_BAKED_PARKS.map((
   polygon: park.polygon.map((pt) => ({
     x: pt.x + HERMOSILLO_OFFSET.x,
     z: pt.z + HERMOSILLO_OFFSET.z,
+  })),
+}));
+
+/** Real CDMX centre parks/plazas placed in world coordinates. */
+const CDMX_WORLD_PARKS: readonly ParkZone[] = CDMX_BAKED_PARKS.map((park) => ({
+  ...park,
+  id: `cdmx_${park.id}`,
+  colonia: `CDMX ${park.colonia}`,
+  x: park.x + CDMX_OFFSET.x,
+  z: park.z + CDMX_OFFSET.z,
+  polygon: park.polygon.map((pt) => ({
+    x: pt.x + CDMX_OFFSET.x,
+    z: pt.z + CDMX_OFFSET.z,
   })),
 }));
 
@@ -419,7 +459,7 @@ export const KINO_MAP: WorldMapConfig = {
     },
   ],
   roads: [...KINO_BAKED_ROADS, ...REGIONAL_ROADS],
-  parks: [...KINO_BAKED_PARKS, ...HERMOSILLO_WORLD_PARKS],
+  parks: [...KINO_BAKED_PARKS, ...HERMOSILLO_WORLD_PARKS, ...CDMX_WORLD_PARKS],
   buildingColliders: BUILDING_COLLIDERS,
   propColliders: [
     // Isla Alcatraz far offshore in the Mar de Cortés

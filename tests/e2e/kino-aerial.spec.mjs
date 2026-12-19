@@ -18,6 +18,7 @@ const ZONES = [
   { id: 'costa', x: 2100, z: 700, height: 380 },
   { id: 'hermosillo', x: 3500, z: 0, height: 480 },
   { id: 'sierra_norte', x: 2400, z: -1500, height: 320 },
+  { id: 'cdmx', x: 7000, z: 0, height: 380 },
 ];
 
 test.describe('KINO VICE aerial views', () => {
@@ -45,6 +46,6 @@ test.describe('KINO VICE aerial views', () => {
       await page.screenshot({ path: resolve(EVIDENCE_DIR, `${zone.id}.png`) });
     }
 
-    expect(ZONES).toHaveLength(8);
+    expect(ZONES).toHaveLength(9);
   });
 });

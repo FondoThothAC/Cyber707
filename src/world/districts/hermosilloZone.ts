@@ -221,6 +221,25 @@ export function buildHermosilloZone(): THREE.Group {
   ground.receiveShadow = true;
   root.add(ground);
 
+  // Ground patch for the CDMX centre zone (x ~5600..8400), same terrain function.
+  const cdmxGroundGeo = new THREE.PlaneGeometry(2800, 2800, 70, 70);
+  const cdmxPositions = cdmxGroundGeo.attributes.position;
+  if (cdmxPositions) {
+    for (let i = 0; i < cdmxPositions.count; i += 1) {
+      const worldX = cdmxPositions.getX(i) + 7000;
+      const worldZ = -cdmxPositions.getY(i);
+      cdmxPositions.setZ(i, getTerrainElevation(worldX, worldZ));
+    }
+    cdmxPositions.needsUpdate = true;
+    cdmxGroundGeo.computeVertexNormals();
+  }
+  const cdmxGround = new THREE.Mesh(cdmxGroundGeo, mats.ground);
+  cdmxGround.name = 'cdmx_ground';
+  cdmxGround.rotation.x = -Math.PI / 2;
+  cdmxGround.position.set(7000, 0, 0);
+  cdmxGround.receiveShadow = true;
+  root.add(cdmxGround);
+
   // Sierra Norte backdrop (its height matches the walkable terrain function).
   const sierra = new THREE.Group();
   sierra.name = 'sierra_norte';
