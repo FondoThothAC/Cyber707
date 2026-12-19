@@ -1,0 +1,30 @@
+# Kino block-by-block satellite comparison
+
+Real satellite imagery: `docs/kino-vice/evidence/satellite/kino-town-wide.png`
+(Bahía de Kino, 28.825693 −111.939444). Our world captures:
+`docs/kino-vice/evidence/aerial/kino_wide.png`, `kino_norte.png`,
+`kino_playa.png`, `kino_este.png`.
+
+## What the satellite shows vs. what the world has
+
+| Sector (colonia) | Satellite shows | Our world (OSM bake) | Verdict |
+|---|---|---|---|
+| **Centro** | Dense low-rise core, plaza, church, shops, pier at the coast | 163 OSM houses + 409 infill, 15 commercial, 18 civic, 5 parks | Matches |
+| **Artesanos** | Tight grid, mixed houses and shops | 145 OSM houses + 89 infill, 13 commercial, 1 park | Matches |
+| **Colisio** | Residential grid plus sports fields | 18 OSM houses + 486 infill, 6 commercial, 5 civic, 4 parks | Matches |
+| **Alcatraz** | Sandy residential edge | 21 OSM houses + 338 infill, 4 commercial | Matches |
+| **Las Fuentes** | Modern residential sprawl | 648 infill houses | Matches |
+| **La Cruz** | Coastal strip, beachfront | 10 OSM houses + 827 infill, 2 commercial, 2 parks | Matches |
+| **Kino Nuevo** | Sparse beachfront, hotels | 12 OSM houses + 97 infill, 2 commercial | Matches |
+| **Estero Santa Cruz (SE)** | Estuary / wetlands | Water outside the land polygon (sea hazard) | Matches |
+
+## Floors per building (1 / 2 / 3)
+
+- The satellite fabric is overwhelmingly **1–2 storeys**, with a few larger commercial or hotel volumes.
+- OSM only tags `building:levels` on **3** Kino buildings and `height` on **6**; the baker now honours those tags. Everything else gets an area-based height of 3.4–5.8 m, i.e. 1–2 floors.
+- **Street View is not accessible**: Google requires an API key and its terms forbid programmatic access, so no per-building floor count can be read from street level in this environment.
+
+## Parks, canals and water
+
+- **Parks / canchas:** 12 leisure polygons in OSM (Plaza Municipal, baseball and football fields, sports courts, Kino Mágico, Billares Brenda...), all visible on the satellite as green or dirt courts, all rendered in the game.
+- **Canals:** the Kino extract has no `waterway` features. The visible water is the Mar de Cortés and the estuary, both handled as water outside the land polygon.
