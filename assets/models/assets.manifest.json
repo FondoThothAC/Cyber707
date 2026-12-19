@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-12-19T01:34:58.140Z",
+  "license": "CC0-1.0",
+  "source": "https://kenney.nl",
+  "attribution": "Assets by Kenney (kenney.nl), CC0. Consider donating: https://kenney.nl/donate",
+  "packs": [
+    "mini-characters"
+  ],
+  "assets": [
+    {
+      "id": 37977,
+      "key": "character-female-a",
+      "file": "mini-characters/Models/GLB format/character-female-a.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37978,
+      "key": "character-female-b",
+      "file": "mini-characters/Models/GLB format/character-female-b.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37979,
+      "key": "character-female-c",
+      "file": "mini-characters/Models/GLB format/character-female-c.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37980,
+      "key": "character-female-d",
+      "file": "mini-characters/Models/GLB format/character-female-d.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37981,
+      "key": "character-female-e",
+      "file": "mini-characters/Models/GLB format/character-female-e.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37982,
+      "key": "character-female-f",
+      "file": "mini-characters/Models/GLB format/character-female-f.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37983,
+      "key": "character-male-a",
+      "file": "mini-characters/Models/GLB format/character-male-a.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37984,
+      "key": "character-male-b",
+      "file": "mini-characters/Models/GLB format/character-male-b.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37985,
+      "key": "character-male-c",
+      "file": "mini-characters/Models/GLB format/character-male-c.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37986,
+      "key": "character-male-d",
+      "file": "mini-characters/Models/GLB format/character-male-d.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37987,
+      "key": "character-male-e",
+      "file": "mini-characters/Models/GLB format/character-male-e.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    },
+    {
+      "id": 37988,
+      "key": "character-male-f",
+      "file": "mini-characters/Models/GLB format/character-male-f.glb",
+      "pack": "mini-characters",
+      "width": null,
+      "height": null,
+      "role": "character",
+      "style": null,
+      "animFrame": null,
+      "tileable": false,
+      "dependencies": [
+        "mini-characters/Models/GLB format/Textures/colormap.png"
+      ]
+    }
+  ]
+}
