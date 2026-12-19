@@ -601,8 +601,8 @@ function main() {
     const nx = -uz;
     const nz = ux;
 
-    // Denser infill: rows every 9 m on both sides, front row at the curb, second row inland.
-    for (let dist = 10; dist <= len - 10; dist += 12) {
+    // Large residential lots: one walled property per ~55 m of street side.
+    for (let dist = 30; dist <= len - 30; dist += 60) {
       for (const row of [0]) {
         for (const side of [-1, 1]) {
           // Front of the house (+Z local) faces the street.
@@ -614,11 +614,16 @@ function main() {
           if (!pointInPolygon(cx, cz, landPolygon)) continue;
 
           const r = seededHash(`infill_${seg.id}_${dist}_${side}_${row}`);
-          const w = round2(8 + r * 3);
-          const d = round2(7 + r * 3);
-          const rad = Math.hypot(w, d) * 0.5 + 0.8;
+          const w = round2(14 + r * 6);
+          const d = round2(12 + r * 5);
+          const lotW = round2(42 + r * 13);
+          const lotD = round2(38 + r * 8);
+          // The lot extends inland from the sidewalk; its center is what occupancy checks.
+          const lotCx = round2(cx + nx * side * (lotD / 2 - d / 2 - 1.5));
+          const lotCz = round2(cz + nz * side * (lotD / 2 - d / 2 - 1.5));
+          const rad = Math.max(lotW, lotD) * 0.45;
 
-          if (isOccupied(cx, cz, rad)) continue;
+          if (isOccupied(lotCx, lotCz, rad)) continue;
 
           // Clear of all parks
           let inPark = false;
@@ -633,7 +638,7 @@ function main() {
           // Clear of all roads
           let onRoad = false;
           for (const rd of roads) {
-            if (distToSegment(cx, cz, rd.start.x, rd.start.z, rd.end.x, rd.end.z) < rd.width * 0.5 + Math.max(w, d) * 0.55 + 1.5) {
+            if (distToSegment(cx, cz, rd.start.x, rd.start.z, rd.end.x, rd.end.z) < rd.width * 0.5 + 2.0) {
               onRoad = true;
               break;
             }
@@ -649,6 +654,8 @@ function main() {
             w,
             h: round2(3.5 + r * 1.8),
             d,
+            lotW,
+            lotD,
             yaw,
             category: 'house',
             style,
@@ -657,6 +664,7 @@ function main() {
             colonia: classifyColonia(cx, cz),
             source: 'infill',
           });
+          addOcc(lotCx, lotCz, rad);
         }
       }
     }
@@ -732,6 +740,9 @@ export interface HermosilloBakedBuilding {
   readonly w: number;
   readonly h: number;
   readonly d: number;
+  /** Full lot (patio) footprint in meters. */
+  readonly lotW?: number;
+  readonly lotD?: number;
   readonly yaw: number;
   readonly category: 'house' | 'commercial' | 'civic';
   readonly style: 'stucco' | 'block' | 'terracotta' | 'church' | 'commercial';

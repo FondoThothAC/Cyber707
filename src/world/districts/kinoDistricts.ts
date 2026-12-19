@@ -99,7 +99,10 @@ function getTrimMat(palette: SharedMaterialPalette, trimHex: number): THREE.Mesh
   return mat;
 }
 
-function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette): THREE.Group {
+function buildKinoBuilding(
+  b: KinoBuildingSpec & { readonly lotW?: number; readonly lotD?: number },
+  palette: SharedMaterialPalette,
+): THREE.Group {
   const group = new THREE.Group();
   group.position.set(b.x, 0, b.z);
   group.rotation.y = b.yaw;
@@ -111,13 +114,44 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
   // Ground levels: street (0.014) < sidewalk (0.02) < patio (0.06) < house floor (0.12).
   const PATIO_Y = 0.06;
   const FLOOR_Y = 0.12;
-  const lot = new THREE.Mesh(
-    new THREE.BoxGeometry(b.w + 1.8, 0.12, b.d + 1.8),
-    palette.plazaTile,
-  );
-  lot.position.y = PATIO_Y;
+  const lotW = b.lotW ?? b.w + 1.8;
+  const lotD = b.lotD ?? b.d + 1.8;
+  // The lot runs inland from the sidewalk, with a small front yard before the house.
+  const lotZ = b.d / 2 + 1.5 - lotD / 2;
+  const lot = new THREE.Mesh(new THREE.BoxGeometry(lotW, 0.12, lotD), palette.plazaTile);
+  lot.position.set(0, PATIO_Y, lotZ);
   lot.receiveShadow = true;
   group.add(lot);
+
+  // Walled property: perimeter walls with a gate gap at the front.
+  if (b.lotW !== undefined) {
+    const wallH = 0.9;
+    const frontZ = lotZ + lotD / 2;
+    const backZ = lotZ - lotD / 2;
+    const gateHalf = 2.0;
+    const sideWall = new THREE.BoxGeometry(0.18, wallH, lotD);
+    for (const side of [-1, 1] as const) {
+      const wall = new THREE.Mesh(sideWall, trimMat);
+      wall.position.set(side * lotW / 2, PATIO_Y + wallH / 2, lotZ);
+      group.add(wall);
+    }
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(lotW, wallH, 0.18), trimMat);
+    backWall.position.set(0, PATIO_Y + wallH / 2, backZ);
+    group.add(backWall);
+    const frontWing = (lotW / 2 - gateHalf) / 2;
+    for (const side of [-1, 1] as const) {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(frontWing, wallH, 0.18), trimMat);
+      wing.position.set(side * (gateHalf + frontWing / 2), PATIO_Y + wallH / 2, frontZ);
+      group.add(wing);
+    }
+    // A shade tree in the back patio.
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.4, 5), palette.palmTrunk);
+    trunk.position.set(lotW * 0.24, PATIO_Y + 1.2, backZ + 5);
+    group.add(trunk);
+    const canopy = new THREE.Mesh(new THREE.SphereGeometry(2.1, 7, 5), palette.palmLeaf);
+    canopy.position.set(lotW * 0.24, PATIO_Y + 3.4, backZ + 5);
+    group.add(canopy);
+  }
 
   const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), wallMat);
   body.position.y = FLOOR_Y + b.h / 2;
@@ -162,7 +196,7 @@ function buildKinoBuilding(b: KinoBuildingSpec, palette: SharedMaterialPalette):
 
   // Front yard: low fence with a gate gap, plus a patio wash basin on some lots.
   const seed = hashString(b.id);
-  if (b.style !== 'church') {
+  if (b.style !== 'church' && b.lotW === undefined) {
     const fenceW = (b.w + 1.6) * 0.5 - 0.9;
     for (const side of [-1, 1] as const) {
       const fence = new THREE.Mesh(new THREE.BoxGeometry(fenceW, 0.55, 0.12), trimMat);

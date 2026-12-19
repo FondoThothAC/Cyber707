@@ -20,6 +20,9 @@ export interface HermosilloBakedBuilding {
   readonly w: number;
   readonly h: number;
   readonly d: number;
+  /** Full lot (patio) footprint in meters. */
+  readonly lotW?: number;
+  readonly lotD?: number;
   readonly yaw: number;
   readonly category: 'house' | 'commercial' | 'civic';
   readonly style: 'stucco' | 'block' | 'terracotta' | 'church' | 'commercial';
