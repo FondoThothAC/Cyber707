@@ -74,7 +74,7 @@ function createSharedPalette(): SharedMaterialPalette {
       polygonOffsetUnits: -6,
     }),
     palmTrunk: new THREE.MeshStandardMaterial({ color: 0x7c5836, roughness: 0.9 }),
-    palmLeaf: new THREE.MeshStandardMaterial({ color: 0x4e8f45, roughness: 0.9 }),
+    palmLeaf: new THREE.MeshStandardMaterial({ color: 0x4e8f45, roughness: 0.9, emissive: 0x17301a, emissiveIntensity: 0.45 }),
     kioskBase: new THREE.MeshStandardMaterial({ color: 0xf4ebd9, roughness: 0.8 }),
     kioskRoof: new THREE.MeshStandardMaterial({ color: 0xb8522e, roughness: 0.7 }),
     islandRock: new THREE.MeshStandardMaterial({ color: 0x9b805c, roughness: 0.95 }),
@@ -126,23 +126,33 @@ function buildKinoBuilding(
   // Walled property: perimeter walls with a gate gap at the front.
   if (b.lotW !== undefined) {
     const wallH = 0.9;
+    // Real Sonoran walls are muted adobe plaster, not the vivid facade trim.
+    const lotWallTones = [0xbfae95, 0xa89274, 0xcbb9a0, 0x9c8a72] as const;
+    const lotWallMat = getWallMat(
+      palette,
+      lotWallTones[Math.floor(hashString(b.id) * lotWallTones.length) % lotWallTones.length]!,
+    );
     const frontZ = lotZ + lotD / 2;
     const backZ = lotZ - lotD / 2;
     const gateHalf = 2.0;
     const sideWall = new THREE.BoxGeometry(0.18, wallH, lotD);
     for (const side of [-1, 1] as const) {
-      const wall = new THREE.Mesh(sideWall, trimMat);
+      const wall = new THREE.Mesh(sideWall, lotWallMat);
       wall.position.set(side * lotW / 2, PATIO_Y + wallH / 2, lotZ);
       group.add(wall);
     }
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(lotW, wallH, 0.18), trimMat);
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(lotW, wallH, 0.18), lotWallMat);
     backWall.position.set(0, PATIO_Y + wallH / 2, backZ);
     group.add(backWall);
     const frontWing = (lotW / 2 - gateHalf) / 2;
     for (const side of [-1, 1] as const) {
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(frontWing, wallH, 0.18), trimMat);
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(frontWing, wallH, 0.18), lotWallMat);
       wing.position.set(side * (gateHalf + frontWing / 2), PATIO_Y + wallH / 2, frontZ);
       group.add(wing);
+      // Trim-colored gate posts keep the lot entrance readable.
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, wallH + 0.35, 0.3), trimMat);
+      post.position.set(side * gateHalf, PATIO_Y + (wallH + 0.35) / 2, frontZ);
+      group.add(post);
     }
     // A shade tree in the back patio.
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.4, 5), palette.palmTrunk);

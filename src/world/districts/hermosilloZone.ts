@@ -46,8 +46,8 @@ function createMaterials(): ZoneMaterials {
     hill: new THREE.MeshStandardMaterial({ color: 0xa67c52, roughness: 0.95 }),
     hillGreen: new THREE.MeshStandardMaterial({ color: 0x4d7c4a, roughness: 0.92 }),
     // Foliage reads almost black at dusk with the hill material; trees get brighter, softer greens.
-    treeGreen: new THREE.MeshStandardMaterial({ color: 0x6aa456, roughness: 0.88 }),
-    treeGreenDark: new THREE.MeshStandardMaterial({ color: 0x4a7d42, roughness: 0.92 }),
+    treeGreen: new THREE.MeshStandardMaterial({ color: 0x6aa456, roughness: 0.88, emissive: 0x1c3517, emissiveIntensity: 0.5 }),
+    treeGreenDark: new THREE.MeshStandardMaterial({ color: 0x4a7d42, roughness: 0.92, emissive: 0x142a12, emissiveIntensity: 0.45 }),
     station: new THREE.MeshStandardMaterial({ color: 0xf0e1c6, roughness: 0.85 }),
     stationRoof: new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.8 }),
     wood: new THREE.MeshStandardMaterial({ color: 0x8b6343, roughness: 0.9 }),
