@@ -33,8 +33,8 @@ skips them on later runs, so expanding never repeats a request.
 ## OSM extract and world clip
 
 The Overpass extract now covers ring 1 (1,900 m radius, 2.4 MB). The world clip
-expands gradually: 600 → **900 (current)** → 1200 → 1500 → 1800, each step
-limited by the per-building mesh cost.
+expands gradually: 600 → 900 → **1200 (current)** → 1500 → 1800. The aerial
+capture cost is flat so far (52.5 s at both 900 and 1200).
 
 ## Order of work
 
