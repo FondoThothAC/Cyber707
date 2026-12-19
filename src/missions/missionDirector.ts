@@ -349,8 +349,10 @@ function objectiveKind(type: ObjectiveDef['type']): ObjectiveKind {
     case 'escape':
       return 'escape_police';
     case 'interact':
+    case 'hijack':
       return 'enter_vehicle';
     case 'minigame':
+    case 'defeat':
       return 'explore';
     case 'goto':
     case 'deliver':
@@ -383,6 +385,7 @@ export class MissionDirector {
   private targetWantedStars: WantedLevel = 0;
   private lastPlayerPos: Vec2 = { x: 0, z: 0 };
   private minigameCompleted = false;
+  private lastEnemiesDefeated = 0;
 
   public constructor(map: WorldMapConfig = KINO_MAP, storage?: StorageAdapter) {
     this.map = map;
@@ -502,12 +505,15 @@ export class MissionDirector {
       return this.getSnapshot();
     }
 
+    this.lastEnemiesDefeated = world.thugs?.filter((thug) => !thug.alive).length ?? 0;
     const state = this.runner.step({
       dtSeconds: safeDt,
       playerPos: this.lastPlayerPos,
       interactPressed,
       escapedPolice: world.wantedStars === 0,
       minigameCompleted: this.minigameCompleted,
+      enemiesDefeated: this.lastEnemiesDefeated,
+      hijackedVehicleId: world.lastHijackedVehicleId ?? null,
     });
     this.minigameCompleted = false;
 

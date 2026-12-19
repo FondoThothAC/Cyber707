@@ -7,6 +7,8 @@ export interface MissionStepInput {
   readonly interactPressed?: boolean;
   readonly escapedPolice?: boolean;
   readonly minigameCompleted?: boolean;
+  readonly enemiesDefeated?: number;
+  readonly hijackedVehicleId?: string | null;
 }
 
 export class MissionRunner {
@@ -87,6 +89,12 @@ export class MissionRunner {
         return Boolean(input.escapedPolice);
       case 'minigame':
         return Boolean(input.minigameCompleted);
+      case 'defeat':
+        return (input.enemiesDefeated ?? 0) >= (obj.count ?? 1);
+      case 'hijack':
+        return obj.vehicleId
+          ? input.hijackedVehicleId === obj.vehicleId
+          : Boolean(input.hijackedVehicleId);
     }
   }
 }

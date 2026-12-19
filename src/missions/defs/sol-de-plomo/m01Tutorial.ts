@@ -1,7 +1,6 @@
 import type { MissionDef } from '../../../types/mission';
 
 const STATION = { x: 3040, z: 600 };
-const CLASSIC_CAR = { x: 3010, z: 640 };
 const TALLER_DON_CHEMA = { x: 3700, z: 900 };
 
 /** Sol de Plomo playable missions (1954 prequel). */
@@ -20,14 +19,14 @@ export const SOL_DE_PLOMO_MISSIONS: readonly MissionDef[] = [
         target: STATION,
         radius: 15,
       },
-      { id: 'm01_thugs', type: 'escape', label: 'Pierde a los matones de Garza' },
+      { id: 'm01_thugs', type: 'defeat', count: 2, label: 'Enfréntate a los matones de Garza' },
       {
         id: 'm01_steal',
-        type: 'interact',
+        type: 'hijack',
+        vehicleId: 'parked_station_classic',
         label: 'Roba el auto clásico',
-        target: CLASSIC_CAR,
-        radius: 7,
       },
+      { id: 'm01_escape', type: 'escape', label: 'Escapa de la patrulla (2★)' },
       {
         id: 'm01_taller',
         type: 'deliver',

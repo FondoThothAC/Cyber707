@@ -30,6 +30,7 @@ import type {
   GarageConfig,
   MissionSnapshot,
   PedestrianSnapshot,
+  ThugSnapshot,
   TimeOfDay,
   Vec2,
   VehicleKind,
@@ -333,6 +334,42 @@ export interface VehicleVisualSignature {
   readonly neonHex?: number | undefined;
   readonly accentHex?: number | undefined;
   readonly usesFerrariModel?: boolean;
+}
+
+/** Simple hostile NPC blockout: dark suit, red bandana, revolver. */
+function buildThugMesh(): THREE.Group {
+  const group = new THREE.Group();
+  group.name = 'garza_thug';
+
+  const suitMat = new THREE.MeshStandardMaterial({ color: 0x1f232e, roughness: 0.8 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xc48b66, roughness: 0.9 });
+  const bandanaMat = new THREE.MeshStandardMaterial({ color: 0xb3282b, roughness: 0.7 });
+
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.9, 0.35), suitMat);
+  legs.position.y = 0.45;
+  group.add(legs);
+
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.75, 0.4), suitMat);
+  torso.position.y = 1.3;
+  group.add(torso);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), skinMat);
+  head.position.y = 1.9;
+  group.add(head);
+
+  const bandana = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.14, 0.3), bandanaMat);
+  bandana.position.set(0, 1.78, 0.12);
+  group.add(bandana);
+
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.5, 0.14), suitMat);
+  arm.position.set(0.36, 1.3, 0.1);
+  arm.rotation.x = -0.6;
+  group.add(arm);
+  const gun = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.32), suitMat);
+  gun.position.set(0.36, 1.45, 0.32);
+  group.add(gun);
+
+  return group;
 }
 
 export interface VehicleRenderEntry {
@@ -731,6 +768,7 @@ export class WorldRenderer {
   private readonly headlightSpot: THREE.SpotLight;
   private readonly headlightTarget: THREE.Object3D;
   private readonly vehiclePool = new Map<string, VehicleRenderEntry>();
+  private readonly thugPool = new Map<string, THREE.Group>();
   private readonly pedestrianPool = new Map<string, PooledPedestrianEntry>();
   private readonly prevSpeeds = new Map<string, number>();
   private readonly vehicleSkidState = new Map<string, VehicleSkidState>();
@@ -1132,6 +1170,7 @@ export class WorldRenderer {
     this.syncVehicles(world.vehicles, activePlayerVehicleId, safeDt);
     this.syncPlayerMotorcycleRider(world, safeDt);
     this.syncPedestrians(world.pedestrians, world.player.x, world.player.z, safeDt);
+    this.syncThugs(world.thugs);
     this.ambientRoles?.update(safeDt, world.player.x, world.player.z, this.reducedMotion);
     this.syncPlayerHeadlight(world);
     this.syncCollisionSparks(world);
@@ -1289,6 +1328,12 @@ export class WorldRenderer {
       disposeObjectTree(entry.group);
     }
     this.vehiclePool.clear();
+
+    for (const group of this.thugPool.values()) {
+      this.scene.remove(group);
+      disposeObjectTree(group);
+    }
+    this.thugPool.clear();
 
     this.scene.remove(this.particles.group);
     this.particles.dispose();
@@ -2454,6 +2499,29 @@ export class WorldRenderer {
     if (sirenLight) {
       sirenLight.color.setHex(redPhase ? 0xff2244 : 0x1a88ff);
       sirenLight.intensity = isNight ? 34 : 22;
+    }
+  }
+
+  private syncThugs(thugs: readonly ThugSnapshot[] | undefined): void {
+    const active = new Set<string>();
+    for (const thug of thugs ?? []) {
+      active.add(thug.id);
+      let group = this.thugPool.get(thug.id);
+      if (!group) {
+        group = buildThugMesh();
+        this.scene.add(group);
+        this.thugPool.set(thug.id, group);
+      }
+      group.position.set(thug.x, 0, thug.z);
+      group.visible = thug.alive;
+    }
+    for (const [id, group] of this.thugPool) {
+      if (active.has(id)) {
+        continue;
+      }
+      this.scene.remove(group);
+      disposeObjectTree(group);
+      this.thugPool.delete(id);
     }
   }
 

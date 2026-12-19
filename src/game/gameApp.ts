@@ -679,6 +679,7 @@ export class GameApp {
     applyRendererGarageAppearance(this.worldRenderer, this.garageConfig);
     if (missionId === 'sd_m01_tutorial') {
       this.world.equipItem('revolver');
+      this.world.spawnGarzaThugs(2, { x: 3090, z: 630 });
     }
     const missionSnap = this.missionDirector.startMission(missionId, options);
     this.resetVoiceAndPursuitTrackers(start.initialWantedStars);

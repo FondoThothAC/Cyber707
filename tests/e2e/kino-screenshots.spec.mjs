@@ -47,7 +47,10 @@ test.describe('KINO VICE gameplay screens', () => {
       undefined,
       { timeout: 60_000 },
     );
-    await page.waitForTimeout(2500);
+    await page.keyboard.down('ArrowUp');
+    await page.waitForTimeout(3000);
+    await page.keyboard.up('ArrowUp');
+    await page.waitForTimeout(1500);
     await shot(page, '06-tutorial-hermosillo.png');
     await page.keyboard.press('Escape');
     await page.getByTestId('btn-pause-title').click();

@@ -190,6 +190,15 @@ export interface SaltTrainSnapshot {
   readonly loopLength: number;
 }
 
+/** Hostile story NPC (e.g. Garza's thugs) with health. */
+export interface ThugSnapshot {
+  readonly id: string;
+  readonly x: number;
+  readonly z: number;
+  readonly health: number;
+  readonly alive: boolean;
+}
+
 export interface Vec2 {
   readonly x: number;
   readonly z: number;
@@ -479,6 +488,8 @@ export interface WorldSnapshot {
   readonly hornActive?: boolean;
   readonly trafficLightPhase?: TrafficLightPhase;
   readonly saltTrain?: SaltTrainSnapshot;
+  readonly thugs?: readonly ThugSnapshot[];
+  readonly lastHijackedVehicleId?: string | null;
 }
 
 export interface ObjectiveSnapshot {

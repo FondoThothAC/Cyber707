@@ -1,6 +1,6 @@
 import type { Vec2 } from './game';
 
-export type ObjectiveType = 'goto' | 'interact' | 'deliver' | 'escape' | 'race' | 'minigame';
+export type ObjectiveType = 'goto' | 'interact' | 'deliver' | 'escape' | 'race' | 'minigame' | 'defeat' | 'hijack';
 
 export interface ObjectiveDef {
   readonly id: string;
@@ -9,6 +9,10 @@ export interface ObjectiveDef {
   readonly target?: Vec2;
   readonly radius?: number;
   readonly timeLimitSeconds?: number;
+  /** Kills required for 'defeat' (default 1). */
+  readonly count?: number;
+  /** Specific vehicle id required for 'hijack' (any when omitted). */
+  readonly vehicleId?: string;
 }
 
 export interface MissionDef {

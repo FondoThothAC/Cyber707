@@ -194,8 +194,16 @@ const REWIND_SAMPLE_SECONDS = 0.25;
 const REWIND_HISTORY_SECONDS = 8;
 const REWIND_MIN_SECONDS = 1;
 
-interface RewindFrame {
-  readonly t: number;
+interface ThugSim {
+  readonly id: string;
+  x: number;
+  z: number;
+  health: number;
+  alive: boolean;
+  cooldownSeconds: number;
+}
+
+interface RewindFrame {  readonly t: number;
   readonly playerMode: PlayerMode;
   readonly playerX: number;
   readonly playerY: number;
@@ -289,6 +297,8 @@ export class GameWorld {
   private survival: PlayerSurvivalState = createInitialSurvival();
   private vehicleDamage: VehicleDamageState = { health: 100, exploded: false };
   private weapons: WeaponState = createInitialWeapons();
+  private thugs: ThugSim[] = [];
+  private lastHijackedVehicleId: string | null = null;
   private lastRewindSampleAt = Number.NEGATIVE_INFINITY;
 
   public constructor(map: WorldMapConfig = KINO_MAP) {
@@ -306,6 +316,8 @@ export class GameWorld {
     this.rewindHistory = [];
     this.lastRewindSampleAt = Number.NEGATIVE_INFINITY;
     this.bustHeld = false;
+    this.thugs = [];
+    this.lastHijackedVehicleId = null;
     this.vehicles = createInitialVehicles(this.map, {
       playerCarKind: options?.playerCarKind,
       playerPaintHex: options?.playerPaintHex,
@@ -535,11 +547,29 @@ export class GameWorld {
     };
   }
 
+  public spawnGarzaThugs(count = 2, origin: { readonly x: number; readonly z: number }): void {
+    this.thugs = Array.from({ length: Math.max(0, count) }, (_, index) => ({
+      id: `maton_${index + 1}`,
+      x: origin.x + (index === 0 ? -6 : 6),
+      z: origin.z + 4,
+      health: 60,
+      alive: true,
+      cooldownSeconds: 0,
+    }));
+  }
+
+  public clearThugs(): void {
+    this.thugs = [];
+  }
+
   public fireActiveWeapon(): { readonly fired: boolean; readonly damage: number } {
     const res = fireWeapon(this.weapons);
     this.weapons = res.next;
     if (res.fired && this.weapons.activeWeapon !== 'fists' && this.wantedStars === 0) {
       this.setWantedStars(1);
+    }
+    if (res.fired) {
+      this.damageNearestThug(res.damage > 0 ? res.damage : 30);
     }
     return { fired: res.fired, damage: res.damage };
   }
@@ -593,6 +623,7 @@ export class GameWorld {
       this.stepPlayer(clampedDt, input);
       this.followSaltTrain();
       this.tryLandOnSaltTrain();
+      this.stepThugs(clampedDt);
       this.survival = stepSurvival(this.survival, clampedDt, {
         isSwimming: this.playerMode === 'on_foot' && this.playerY < -0.15,
         isSprinting: input.boost,
@@ -695,6 +726,14 @@ export class GameWorld {
       hornActive: this.hornActive,
       trafficLightPhase: computeTrafficLightPhase(this.timeSeconds),
       saltTrain: this.getSaltTrainSnapshot(),
+      thugs: this.thugs.map((thug) => ({
+        id: thug.id,
+        x: thug.x,
+        z: thug.z,
+        health: thug.health,
+        alive: thug.alive,
+      })),
+      lastHijackedVehicleId: this.lastHijackedVehicleId,
     };
   }
 
@@ -846,6 +885,65 @@ export class GameWorld {
     return true;
   }
 
+  private stepThugs(dt: number): void {
+    for (const thug of this.thugs) {
+      if (!thug.alive) {
+        continue;
+      }
+      const dx = this.playerX - thug.x;
+      const dz = this.playerZ - thug.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance > 2.2 && distance > 0) {
+        thug.x += (dx / distance) * 2.4 * dt;
+        thug.z += (dz / distance) * 2.4 * dt;
+      }
+      thug.cooldownSeconds = Math.max(0, thug.cooldownSeconds - dt);
+      if (distance < 2.6 && thug.cooldownSeconds <= 0) {
+        thug.cooldownSeconds = 1.2;
+        this.survival = {
+          ...this.survival,
+          health: Math.max(0, this.survival.health - 8),
+        };
+      }
+    }
+  }
+
+  /** Revolver-style hitscan: damages the closest living thug in front of the player. */
+  private damageNearestThug(damage: number): void {
+    const forwardX = Math.sin(this.playerHeading);
+    const forwardZ = Math.cos(this.playerHeading);
+    const range = getEquippedItem(this.equippedItem).rangeMeters;
+    let target: ThugSim | null = null;
+    let bestDistance = range;
+    for (const thug of this.thugs) {
+      if (!thug.alive) {
+        continue;
+      }
+      const dx = thug.x - this.playerX;
+      const dz = thug.z - this.playerZ;
+      const distance = Math.hypot(dx, dz);
+      if (distance > range || distance <= 0) {
+        continue;
+      }
+      const facing = (dx / distance) * forwardX + (dz / distance) * forwardZ;
+      if (distance > 3 && facing < 0.35) {
+        continue;
+      }
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        target = thug;
+      }
+    }
+    if (!target) {
+      return;
+    }
+    target.health -= damage;
+    if (target.health <= 0) {
+      target.health = 0;
+      target.alive = false;
+    }
+  }
+
   private handleInteractToggle(): void {
     if (this.toggleSaltTrainRide()) {
       return;
@@ -857,6 +955,7 @@ export class GameWorld {
 
       if (target.role !== 'player') {
         this.hasSwappedVehicle = true;
+        this.lastHijackedVehicleId = target.id;
         if (!target.isHijackedByPlayer) {
           target.speedMps = 0;
           target.nitro = Math.max(target.nitro, HIJACK_MIN_NITRO);

@@ -12,7 +12,14 @@ class MemoryStorage implements StorageLike {
   }
 }
 
-function worldAt(x: number, z: number, wantedStars = 0) {
+interface WorldExtras {
+  readonly wantedStars?: 0 | 1 | 2 | 3 | 4 | 5;
+  readonly defeatedThugs?: number;
+  readonly hijackedVehicleId?: string | null;
+}
+
+function worldAt(x: number, z: number, extras: WorldExtras = {}) {
+  const defeated = extras.defeatedThugs ?? 0;
   return {
     timeSeconds: 0,
     player: {
@@ -33,40 +40,63 @@ function worldAt(x: number, z: number, wantedStars = 0) {
       inRiverHazard: false,
     },
     vehicles: [],
-    wantedStars: wantedStars as 0 | 1 | 2 | 3 | 4 | 5,
+    wantedStars: extras.wantedStars ?? 0,
     bustProgress: 0,
     isBusted: false,
     driftScore: 0,
     topSpeedKmh: 0,
     currentDistrict: 'Hermosillo Centro',
     collisionImpact: 0,
+    thugs: [0, 1].map((index) => ({
+      id: `maton_${index + 1}`,
+      x,
+      z,
+      health: index < defeated ? 0 : 60,
+      alive: index >= defeated,
+    })),
+    lastHijackedVehicleId: extras.hijackedVehicleId ?? null,
   };
 }
 
 describe('M01 tutorial · Bienvenido al Infierno', () => {
-  it('runs the full flow and persists progress in localStorage', () => {
+  it('runs the full flow (thugs, classic car hijack, police escape) and persists progress', () => {
     const storage = new MemoryStorage();
     const director = new MissionDirector(KINO_MAP, new StorageAdapter(storage));
 
     expect(director.startMission('sd_m01_tutorial').mode).toBe('playing');
     expect(director.getActiveYear()).toBe(1954);
     expect(director.getSnapshot().missionTitle).toBe('Bienvenido al Infierno');
+    expect(director.getSnapshot().activeObjective?.totalSteps).toBe(5);
 
-    // 1. Talk to the station master at Hermosillo Central.
-    director.update(worldAt(3040, 600, 2), 0.016, true);
+    // 1. Talk to the station master at Hermosillo Central (2 stars of heat).
+    director.update(worldAt(3040, 600, { wantedStars: 2 }), 0.016, true);
     expect(director.getSnapshot().activeObjective?.id).toBe('m01_thugs');
 
-    // 2. Lose Garza's thugs (two stars back to zero).
-    director.update(worldAt(3040, 600, 2), 0.016);
-    director.update(worldAt(3040, 600, 0), 0.016);
+    // 2. Defeat both of Garza's thugs.
+    director.update(worldAt(3060, 630, { wantedStars: 2, defeatedThugs: 1 }), 0.016);
+    expect(director.getSnapshot().activeObjective?.id).toBe('m01_thugs');
+    director.update(worldAt(3060, 630, { wantedStars: 2, defeatedThugs: 2 }), 0.016);
     expect(director.getSnapshot().activeObjective?.id).toBe('m01_steal');
 
-    // 3. Steal the parked classic.
-    director.update(worldAt(3010, 640), 0.016, true);
+    // 3. Hijack the parked classic (any other vehicle does not count).
+    director.update(worldAt(3010, 640, { wantedStars: 2, defeatedThugs: 2 }), 0.016, true);
+    expect(director.getSnapshot().activeObjective?.id).toBe('m01_steal');
+    director.update(
+      worldAt(3010, 640, {
+        wantedStars: 2,
+        defeatedThugs: 2,
+        hijackedVehicleId: 'parked_station_classic',
+      }),
+      0.016,
+    );
+    expect(director.getSnapshot().activeObjective?.id).toBe('m01_escape');
+
+    // 4. Escape the 2-star patrol.
+    director.update(worldAt(3010, 640, { wantedStars: 0, defeatedThugs: 2 }), 0.016);
     expect(director.getSnapshot().activeObjective?.id).toBe('m01_taller');
 
-    // 4. Reach Don Chema's workshop at the Cerro.
-    director.update(worldAt(3700, 900), 0.016);
+    // 5. Reach Don Chema's workshop at the Cerro.
+    director.update(worldAt(3700, 900, { wantedStars: 0, defeatedThugs: 2 }), 0.016);
     const snap = director.getSnapshot();
     expect(snap.mode).toBe('mission_passed');
     expect(snap.rewardCop).toBe(150);
