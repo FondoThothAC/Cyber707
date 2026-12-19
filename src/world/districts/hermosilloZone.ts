@@ -9,6 +9,7 @@ import {
   CERRO_DE_LA_CAMPANA,
   COSTA_CALLE_12,
   HERMOSILLO_STATION,
+  KINO_MAP,
 } from '../../config/maps/kino';
 
 function hash01(seed: number): number {
@@ -158,76 +159,7 @@ function addHouseVariant(
   parent.add(house);
 }
 
-/** Concrete sidewalk ring around one block. */
-function addSidewalkRing(
-  parent: THREE.Group,
-  mats: ZoneMaterials,
-  cx: number,
-  cz: number,
-  innerHalf: number,
-  width: number,
-): void {
-  const outer = innerHalf + width;
-  const strips = [
-    { x: cx, z: cz - innerHalf - width / 2, w: outer * 2, d: width },
-    { x: cx, z: cz + innerHalf + width / 2, w: outer * 2, d: width },
-    { x: cx - innerHalf - width / 2, z: cz, w: width, d: outer * 2 },
-    { x: cx + innerHalf + width / 2, z: cz, w: width, d: outer * 2 },
-  ];
-  for (const strip of strips) {
-    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(strip.w, 0.12, strip.d), mats.plazaTile);
-    sidewalk.position.set(strip.x, 0.06, strip.z);
-    sidewalk.receiveShadow = true;
-    parent.add(sidewalk);
-  }
-}
-
-/** One city block: sidewalk, a perimeter of houses facing every street and a back patio. */
-function buildBlock(
-  parent: THREE.Group,
-  mats: ZoneMaterials,
-  cx: number,
-  cz: number,
-  seedStart: number,
-): void {
-  const blockHalf = 88;
-  addSidewalkRing(parent, mats, cx, cz, 92, 3);
-
-  const sides = [
-    { yaw: Math.PI, nx: 0, nz: -1 },
-    { yaw: 0, nx: 0, nz: 1 },
-    { yaw: Math.PI / 2, nx: 1, nz: 0 },
-    { yaw: -Math.PI / 2, nx: -1, nz: 0 },
-  ] as const;
-
-  let seed = seedStart;
-  for (const side of sides) {
-    for (const row of [0, 1] as const) {
-      for (const along of [-56, 0, 56] as const) {
-        seed += 1;
-        const front = blockHalf - 6 - row * 14;
-        const x = side.nx !== 0 ? cx + side.nx * front : cx + along;
-        const z = side.nz !== 0 ? cz + side.nz * front : cz + along;
-        addHouseVariant(parent, mats, x, z, side.yaw, seed);
-      }
-    }
-  }
-
-  // Back patio: low adobe walls and a shade tree in the middle of the block.
-  const patioHalf = 54;
-  for (const [w, d, ox, oz] of [
-    [patioHalf * 2, 0.5, 0, -patioHalf],
-    [patioHalf * 2, 0.5, 0, patioHalf],
-    [0.5, patioHalf * 2, -patioHalf, 0],
-    [0.5, patioHalf * 2, patioHalf, 0],
-  ] as const) {
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 1.6, d), mats.station);
-    wall.position.set(cx + ox, 0.8, cz + oz);
-    parent.add(wall);
-  }
-  addMesquite(parent, cx, cz, seed + 99, mats);
-}
-
+/** Estación de tren: edificio, techo, andén y letrero. */
 function addStation(
   parent: THREE.Group,
   mats: ZoneMaterials,
@@ -283,37 +215,12 @@ export function buildHermosilloZone(): THREE.Group {
   hillBase.position.set(CERRO_DE_LA_CAMPANA.x, 1, CERRO_DE_LA_CAMPANA.z);
   root.add(hillBase);
 
-  // Urban blocks between the avenues (200 m grid, avenues at 3100..3900, streets 200..1400).
-  const blocks = new THREE.Group();
-  blocks.name = 'hermosillo_blocks';
-  let seed = 1;
-  for (let i = 0; i < 4; i += 1) {
-    for (let j = 0; j < 6; j += 1) {
-      const cx = 3100 + 100 + i * 200;
-      const cz = 200 + 100 + j * 200;
-      // Leave the Plaza Zaragoza block open.
-      if (Math.abs(cx - 3500) < 120 && Math.abs(cz - 800) < 120) continue;
-      // The Cerro de la Campana is a hill, not a block.
-      if (
-        Math.hypot(cx - CERRO_DE_LA_CAMPANA.x, cz - CERRO_DE_LA_CAMPANA.z) <
-        CERRO_DE_LA_CAMPANA.radius + 90
-      ) {
-        continue;
-      }
-      seed += 20;
-      buildBlock(blocks, mats, cx, cz, seed);
-    }
-  }
-  root.add(blocks);
+  // Urban blocks: real OSM street network and footprints come from the baked map
+  // (KINO_BUILDING_SPECS / KINO_MAP.roads); the plaza ensemble below adds handcrafted detail.
 
-  // Plaza Zaragoza: tiled plaza with kiosk, cathedral portico and Palacio de Gobierno.
+  // Plaza Zaragoza ensemble (shifted onto the real plaza coordinate 3453, 586).
   const plaza = new THREE.Group();
   plaza.name = 'plaza_zaragoza';
-  const plazaFloor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), mats.plazaTile);
-  plazaFloor.rotation.x = -Math.PI / 2;
-  plazaFloor.position.set(3500, 0.03, 800);
-  plazaFloor.receiveShadow = true;
-  plaza.add(plazaFloor);
 
   const kioskBase = new THREE.Mesh(new THREE.CylinderGeometry(4, 4.4, 1.4, 8), mats.plazaTile);
   kioskBase.position.set(3500, 0.7, 800);
@@ -368,6 +275,8 @@ export function buildHermosilloZone(): THREE.Group {
   pediment.position.set(3500, 10.6, 720);
   palacio.add(pediment);
   plaza.add(palacio);
+  // Move the ensemble from its drafting origin (3500, 800) onto the real Plaza Zaragoza.
+  plaza.position.set(-47, 0, -214);
   root.add(plaza);
 
   addStation(root, mats, HERMOSILLO_STATION.x, HERMOSILLO_STATION.z, 'estacion_central_hermosillo');
@@ -400,15 +309,19 @@ function buildStreetTrees(mats: ZoneMaterials, zone: 'hermosillo' | 'costa'): TH
   trees.name = zone === 'hermosillo' ? 'hermosillo_trees' : 'costa_trees';
 
   if (zone === 'hermosillo') {
-    for (const [ox, oz] of [[-70, -70], [70, -70], [-70, 70], [70, 70]] as const) {
-      addPalm(trees, 3500 + ox, 800 + oz, mats);
-    }
+    // Trees around every real Hermosillo park/plaza from the OSM extract.
     let seed = 11;
-    for (let avenue = 3100; avenue <= 3900; avenue += 200) {
-      for (let z = 250; z <= 1350; z += 250) {
+    for (const park of KINO_MAP.parks ?? []) {
+      if (park.x < 2900) continue;
+      const radius = Math.min(park.w, park.d) * 0.5;
+      for (const side of [-1, 0, 1] as const) {
         seed += 1;
-        addMesquite(trees, avenue + 9, z, seed, mats);
+        addMesquite(trees, park.x + side * radius * 0.55, park.z + (side === 0 ? radius * 0.5 : 0), seed, mats);
       }
+    }
+    // Palms by the station and along the Carretera 100 entrance.
+    for (let i = 0; i < 6; i += 1) {
+      addPalm(trees, 2980 + i * 34, 640 - (i % 2) * 26, mats);
     }
   } else {
     for (let i = 0; i < 5; i += 1) {

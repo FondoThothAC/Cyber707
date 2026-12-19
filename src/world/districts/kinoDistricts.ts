@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import {
-  KINO_BAKED_PARKS,
   KINO_BAKED_PIER,
   KINO_BUILDING_SPECS,
+  KINO_MAP,
   type KinoBuildingSpec,
 } from '../../config/maps/kino';
 import type { ParkZone } from '../../types/game';
@@ -384,7 +384,7 @@ export function buildKinoDistricts(): THREE.Group {
     group.name = `district_${district.id}`;
 
     if (district.id === 'kino_viejo') {
-      for (const park of KINO_BAKED_PARKS) {
+      for (const park of KINO_MAP.parks ?? []) {
         group.add(buildPark(park, palette));
       }
       for (const spec of KINO_BUILDING_SPECS) {

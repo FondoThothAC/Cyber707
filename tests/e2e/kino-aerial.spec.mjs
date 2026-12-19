@@ -12,7 +12,7 @@ const EVIDENCE_DIR = resolve(process.cwd(), 'docs/kino-vice/evidence/aerial');
 const ZONES = [
   { id: 'kino', x: 0, z: 300, height: 420 },
   { id: 'costa', x: 2100, z: 700, height: 380 },
-  { id: 'hermosillo', x: 3500, z: 800, height: 320 },
+  { id: 'hermosillo', x: 3500, z: 0, height: 480 },
 ];
 
 test.describe('KINO VICE aerial views', () => {

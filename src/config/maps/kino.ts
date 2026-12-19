@@ -1,6 +1,7 @@
 import type {
   AabbCollider,
   GarageConfig,
+  ParkZone,
   PlayerCarKind,
   RoadblockZone,
   RoadSegment,
@@ -16,6 +17,13 @@ import {
   KINO_CENSUS,
   type KinoBakedBuilding,
 } from './kinoBakedData';
+import {
+  HERMOSILLO_BAKED_BUILDINGS,
+  HERMOSILLO_BAKED_PARKS,
+  HERMOSILLO_BAKED_ROADS,
+  type HermosilloBakedBuilding,
+  type HermosilloBakedRoad,
+} from './hermosilloBakedData';
 
 /**
  * 1-to-1 real-world meter map of Bahía de Kino (1 unit = 1 meter),
@@ -27,11 +35,12 @@ export const KINO_ZONE_HALF_SIZE = 1500;
 export const KINO_WORLD_HALF_SIZE = 4200;
 export const WORLD_HALF_SIZE = KINO_WORLD_HALF_SIZE;
 export const HERMOSILLO_STATION = { x: 3040, z: 600 } as const;
-export const CERRO_DE_LA_CAMPANA = { x: 3900, z: 1000, radius: 260, height: 60 } as const;
+export const CERRO_DE_LA_CAMPANA = { x: 4150, z: 1200, radius: 260, height: 60 } as const;
 export const COSTA_CALLE_12 = { x: 2200, z: 600 } as const;
+/** World offset of the real Hermosillo extract (pin 29.080337,-110.958532 at x=3500). */
+export const HERMOSILLO_OFFSET = { x: 3500, z: 0 } as const;
 export const SALT_TRAIN_LOOP_BOUNDS = { westX: -219, eastX: 3040, midZ: 560, radius: 40 } as const;
-export const SALT_TRAIN_STATIONS = [
-  { id: 'terminal_kino', name: 'Terminal Kino Viejo', x: -219, z: 600 },
+export const SALT_TRAIN_STATIONS = [  { id: 'terminal_kino', name: 'Terminal Kino Viejo', x: -219, z: 600 },
   { id: 'estacion_calle_12', name: 'Estación Calle 12', x: 2200, z: 600 },
   { id: 'estacion_central', name: 'Estación Central de Hermosillo', x: 3040, z: 600 },
 ] as const;
@@ -51,7 +60,17 @@ export const ROADBLOCK_ZONES: readonly RoadblockZone[] = [];
 export const KINO_LAND_POLYGON: readonly Vec2[] = KINO_BAKED_COASTLINE;
 
 export type KinoBuildingSpec = KinoBakedBuilding;
-export const KINO_BUILDING_SPECS: readonly KinoBuildingSpec[] = KINO_BAKED_BUILDINGS;
+export const KINO_BUILDING_SPECS: readonly KinoBuildingSpec[] = [
+  ...KINO_BAKED_BUILDINGS,
+  ...HERMOSILLO_BAKED_BUILDINGS.map(
+    (b: HermosilloBakedBuilding): KinoBuildingSpec => ({
+      ...b,
+      x: b.x + HERMOSILLO_OFFSET.x,
+      z: b.z + HERMOSILLO_OFFSET.z,
+      colonia: `Hermosillo ${b.colonia}`,
+    }),
+  ),
+];
 
 export function isPointOnKinoPier(x: number, z: number): boolean {
   const { startX, startZ, endX, endZ, width } = KINO_BAKED_PIER;
@@ -176,22 +195,30 @@ const REGIONAL_ROADS: readonly RoadSegment[] = [
   { id: 'carretera_100_w', name: 'Carretera 100', start: { x: 1200, z: 800 }, end: { x: 2000, z: 800 }, width: 11 },
   { id: 'carretera_100_dirt', name: 'Carretera 100 (terracería)', start: { x: 2000, z: 800 }, end: { x: 2300, z: 800 }, width: 9 },
   { id: 'carretera_100_e', name: 'Carretera 100', start: { x: 2300, z: 800 }, end: { x: 2950, z: 800 }, width: 11 },
-  // Hermosillo urban grid: 5 avenues x 7 streets
-  ...Array.from({ length: 5 }, (_, i) => ({
-    id: `hermosillo_av_${i}`,
-    name: `Avenida ${i + 1}`,
-    start: { x: 3100 + i * 200, z: 200 },
-    end: { x: 3100 + i * 200, z: 1400 },
-    width: 9,
-  })),
-  ...Array.from({ length: 9 }, (_, j) => ({
-    id: `hermosillo_calle_${j}`,
-    name: `Calle ${j + 1}`,
-    start: { x: 3100, z: 200 + j * 200 },
-    end: { x: 3900, z: 200 + j * 200 },
-    width: 9,
-  })),
+  // Real central-Hermosillo street network from the local OSM extract.
+  ...HERMOSILLO_BAKED_ROADS.map(
+    (road: HermosilloBakedRoad): RoadSegment => ({
+      id: `hmo_${road.id}`,
+      name: road.name,
+      start: { x: road.start.x + HERMOSILLO_OFFSET.x, z: road.start.z + HERMOSILLO_OFFSET.z },
+      end: { x: road.end.x + HERMOSILLO_OFFSET.x, z: road.end.z + HERMOSILLO_OFFSET.z },
+      width: road.width,
+    }),
+  ),
 ];
+
+/** Real Hermosillo parks/plazas placed in world coordinates. */
+const HERMOSILLO_WORLD_PARKS: readonly ParkZone[] = HERMOSILLO_BAKED_PARKS.map((park) => ({
+  ...park,
+  id: `hmo_${park.id}`,
+  colonia: `Hermosillo ${park.colonia}`,
+  x: park.x + HERMOSILLO_OFFSET.x,
+  z: park.z + HERMOSILLO_OFFSET.z,
+  polygon: park.polygon.map((pt) => ({
+    x: pt.x + HERMOSILLO_OFFSET.x,
+    z: pt.z + HERMOSILLO_OFFSET.z,
+  })),
+}));
 
 export const KINO_MAP: WorldMapConfig = {
   id: 'kino',
@@ -308,7 +335,7 @@ export const KINO_MAP: WorldMapConfig = {
       id: 'plaza_zaragoza',
       name: 'Plaza Zaragoza',
       district: 'Hermosillo Centro',
-      position: { x: 3500, z: 800 },
+      position: { x: 3453, z: 586 },
       elevation: 0,
       discoveryRadius: 38,
       colorHex: 0xf5ecd9,
@@ -330,7 +357,7 @@ export const KINO_MAP: WorldMapConfig = {
     },
   ],
   roads: [...KINO_BAKED_ROADS, ...REGIONAL_ROADS],
-  parks: KINO_BAKED_PARKS,
+  parks: [...KINO_BAKED_PARKS, ...HERMOSILLO_WORLD_PARKS],
   buildingColliders: BUILDING_COLLIDERS,
   propColliders: [
     // Isla Alcatraz far offshore in the Mar de Cortés
@@ -479,7 +506,7 @@ export const KINO_MAP: WorldMapConfig = {
       vehicleKind: 'taxi',
       speedMps: 10,
       colorHex: 0xd69e2e,
-      waypoints: [{ x: 3150, z: 400 }, { x: 3850, z: 400 }, { x: 3850, z: 1200 }, { x: 3150, z: 1200 }],
+      waypoints: [{ x: 3350, z: 500 }, { x: 3550, z: 500 }, { x: 3550, z: 650 }, { x: 3350, z: 650 }],
     },
   ],
   parkedVehicles: [
