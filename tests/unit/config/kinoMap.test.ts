@@ -9,6 +9,7 @@ import {
   KINO_MAP,
   KINO_WORLD_HALF_SIZE,
   KINO_ZONE_HALF_SIZE,
+  getWalkableGroundHeight,
 } from '../../../src/config/maps/kino';
 import { buildRoadGraph, computeGpsRoute } from '../../../src/config/roadGraph';
 import { resolveCircleWorldCollision, stepOnFoot } from '../../../src/simulation/physics';
@@ -84,5 +85,12 @@ describe('KINO_MAP (1-to-1 Bahía de Kino in real meters)', () => {
     expect(graph.nodes.length).toBeGreaterThanOrEqual(200);
     const route = computeGpsRoute({ x: -167, z: 530 }, { x: -425, z: -324 }, KINO_MAP);
     expect(route.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('raises the terrain for the Cerro, the northern sierra and the coastal dunes', () => {
+    expect(getWalkableGroundHeight(4150, 1200)).toBeGreaterThan(30); // Cerro de la Campana
+    expect(getWalkableGroundHeight(2450, -1700)).toBeGreaterThan(30); // Sierra Norte peak
+    expect(getWalkableGroundHeight(2200, 1375)).toBeGreaterThan(0.5); // coastal dune
+    expect(getWalkableGroundHeight(0, 0)).toBeLessThan(1); // flat Kino town
   });
 });

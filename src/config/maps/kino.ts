@@ -128,23 +128,50 @@ export function isPointOnBridge(_x: number, _z: number): boolean {
 }
 
 export function getTerrainElevation(x: number, z: number): number {
-  return cerroElevation(x, z);
+  return sonoraElevation(x, z);
 }
 
 export function getWalkableGroundHeight(x: number, z: number): number {
-  return 0.015 + cerroElevation(x, z);
+  return 0.015 + sonoraElevation(x, z);
+}
+
+/** Backdrop sierra north of the corridor (also walkable). */
+export const SIERRA_NORTE_PEAKS = [
+  { x: 2000, z: -1500, radius: 420, height: 38 },
+  { x: 2450, z: -1700, radius: 380, height: 46 },
+  { x: 2850, z: -1480, radius: 400, height: 34 },
+] as const;
+
+function gaussianHill(
+  x: number,
+  z: number,
+  peak: { readonly x: number; readonly z: number; readonly radius: number; readonly height: number },
+): number {
+  const distance = Math.hypot(x - peak.x, z - peak.z);
+  if (distance >= peak.radius) {
+    return 0;
+  }
+  const t = 1 - distance / peak.radius;
+  return peak.height * t * t * (3 - 2 * t);
 }
 
 /** Smooth cone for the Cerro de la Campana in Hermosillo. */
 function cerroElevation(x: number, z: number): number {
-  const dx = x - CERRO_DE_LA_CAMPANA.x;
-  const dz = z - CERRO_DE_LA_CAMPANA.z;
-  const distance = Math.hypot(dx, dz);
-  if (distance >= CERRO_DE_LA_CAMPANA.radius) {
-    return 0;
+  return gaussianHill(x, z, CERRO_DE_LA_CAMPANA);
+}
+
+/** Composed terrain: Hermosillo hill, northern sierra and coastal dunes. */
+function sonoraElevation(x: number, z: number): number {
+  let height = cerroElevation(x, z);
+  for (const peak of SIERRA_NORTE_PEAKS) {
+    height += gaussianHill(x, z, peak);
   }
-  const t = 1 - distance / CERRO_DE_LA_CAMPANA.radius;
-  return CERRO_DE_LA_CAMPANA.height * t * t * (3 - 2 * t);
+  // Wind-blown dunes south of the cotton corridor, fading at both ends.
+  if (x > 1500 && x < 2900 && z > 1050 && z < 1700) {
+    const ridge = Math.sin(((z - 1050) / 650) * Math.PI);
+    height += (Math.sin(x * 0.02) * 0.5 + 0.5) * 3.5 * Math.max(0, ridge);
+  }
+  return height;
 }
 
 // Player spawns on the open malecón approach, facing town so the chase camera stays clear of buildings

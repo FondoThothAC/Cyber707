@@ -10,6 +10,8 @@ import {
   COSTA_CALLE_12,
   HERMOSILLO_STATION,
   KINO_MAP,
+  SIERRA_NORTE_PEAKS,
+  getTerrainElevation,
 } from '../../config/maps/kino';
 
 function hash01(seed: number): number {
@@ -196,12 +198,43 @@ export function buildHermosilloZone(): THREE.Group {
   root.name = 'hermosillo_zone';
   const mats = createMaterials();
 
-  // Seamless desert ground east of the Kino OSM zone.
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2720, 8400), mats.ground);
+  // Seamless desert ground east of the Kino OSM zone, displaced by the terrain function.
+  const groundGeo = new THREE.PlaneGeometry(2720, 8400, 68, 210);
+  const groundPositions = groundGeo.attributes.position;
+  if (groundPositions) {
+    for (let i = 0; i < groundPositions.count; i += 1) {
+      const worldX = groundPositions.getX(i) + 2850;
+      const worldZ = -groundPositions.getY(i);
+      groundPositions.setZ(i, getTerrainElevation(worldX, worldZ));
+    }
+    groundPositions.needsUpdate = true;
+    groundGeo.computeVertexNormals();
+  }
+  const ground = new THREE.Mesh(groundGeo, mats.ground);
   ground.rotation.x = -Math.PI / 2;
-  ground.position.set(2850, -0.01, 0);
+  ground.position.set(2850, 0, 0);
   ground.receiveShadow = true;
   root.add(ground);
+
+  // Sierra Norte backdrop (its height matches the walkable terrain function).
+  const sierra = new THREE.Group();
+  sierra.name = 'sierra_norte';
+  for (const peak of SIERRA_NORTE_PEAKS) {
+    const mountain = new THREE.Mesh(
+      new THREE.ConeGeometry(peak.radius, peak.height, 20),
+      mats.hill,
+    );
+    mountain.position.set(peak.x, peak.height / 2, peak.z);
+    mountain.userData.surfaceRole = 'terrain';
+    sierra.add(mountain);
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(peak.radius * 1.04, peak.radius * 1.14, 2.4, 20),
+      mats.hillGreen,
+    );
+    base.position.set(peak.x, 1.2, peak.z);
+    sierra.add(base);
+  }
+  root.add(sierra);
 
   // Cerro de la Campana: the iconic hill, with a green lower ring.
   const hill = new THREE.Mesh(
