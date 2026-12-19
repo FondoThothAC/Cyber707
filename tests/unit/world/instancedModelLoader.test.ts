@@ -4,6 +4,7 @@ import {
   buildInstancedModel,
   loadInstancedModel,
   ModelCache,
+  normalizePlacements,
 } from '../../../src/world/instancedModelLoader';
 
 function fakeModel(): THREE.Group {
@@ -78,5 +79,16 @@ describe('buildInstancedModel', () => {
     ]);
     expect(batches.length).toBeGreaterThan(0);
     expect(batches[0]?.count).toBe(2);
+  });
+
+  it('normalizes placements to a target world height', () => {
+    const source = fakeModel();
+    const sourceBox = new THREE.Box3().setFromObject(source);
+    const height = sourceBox.max.y - sourceBox.min.y;
+    expect(height).toBeGreaterThan(0);
+
+    const normalized = normalizePlacements(source, [{ x: 0, z: 0, scale: 2 }], 4);
+    expect(normalized[0]?.scale).toBeCloseTo((4 / height) * 2, 5);
+    expect(normalizePlacements(source, [{ x: 1, z: 1 }], 0)).toEqual([{ x: 1, z: 1 }]);
   });
 });

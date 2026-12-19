@@ -21,6 +21,18 @@ export const KENNEY_MODEL_URLS = {
     '../../assets/models/watercraft-kit/Models/GLB format/boat-speed-a.glb',
     import.meta.url,
   ).href,
+  characterFemaleA: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-a.glb', import.meta.url).href,
+  characterFemaleB: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-b.glb', import.meta.url).href,
+  characterFemaleC: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-c.glb', import.meta.url).href,
+  characterFemaleD: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-d.glb', import.meta.url).href,
+  characterFemaleE: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-e.glb', import.meta.url).href,
+  characterFemaleF: new URL('../../assets/models/mini-characters/Models/GLB format/character-female-f.glb', import.meta.url).href,
+  characterMaleA: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-a.glb', import.meta.url).href,
+  characterMaleB: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-b.glb', import.meta.url).href,
+  characterMaleC: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-c.glb', import.meta.url).href,
+  characterMaleD: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-d.glb', import.meta.url).href,
+  characterMaleE: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-e.glb', import.meta.url).href,
+  characterMaleF: new URL('../../assets/models/mini-characters/Models/GLB format/character-male-f.glb', import.meta.url).href,
 } as const;
 
 /** Kenney's GLB cars face -Z; the game's vehicles face +Z (headlight cones at +Z). */
@@ -65,6 +77,8 @@ export interface KenneyScenerySpec {
   readonly id: string;
   readonly url: string;
   readonly placements: readonly InstancePlacement[];
+  /** Target world height in meters (normalizes models built at arbitrary scales). */
+  readonly normalizeHeight?: number;
 }
 
 function hash01(seed: number): number {
@@ -111,19 +125,62 @@ function boatPlacements(): InstancePlacement[] {
   ];
 }
 
+/** Spots where the static Kenney crowd stands: plaza, market, pier and Calle 12. */
+const CROWD_SPOTS: readonly InstancePlacement[] = [
+  { x: 3460, z: 760, rotationY: 0.4 },
+  { x: 3520, z: 755, rotationY: -0.6 },
+  { x: 3480, z: 735, rotationY: 2.4 },
+  { x: 3540, z: 745, rotationY: -2.0 },
+  { x: 3500, z: 720, rotationY: 1.2 },
+  { x: 3450, z: 725, rotationY: 0.9 },
+  { x: -34, z: 128, rotationY: 0.7 },
+  { x: -18, z: 142, rotationY: -1.1 },
+  { x: -179, z: 540, rotationY: 1.4 },
+  { x: -186, z: 556, rotationY: -0.5 },
+  { x: 2196, z: 590, rotationY: 0.2 },
+  { x: 2208, z: 606, rotationY: 1.9 },
+];
+
+const CROWD_URLS: readonly string[] = [
+  KENNEY_MODEL_URLS.characterFemaleA,
+  KENNEY_MODEL_URLS.characterFemaleB,
+  KENNEY_MODEL_URLS.characterFemaleC,
+  KENNEY_MODEL_URLS.characterFemaleD,
+  KENNEY_MODEL_URLS.characterFemaleE,
+  KENNEY_MODEL_URLS.characterFemaleF,
+  KENNEY_MODEL_URLS.characterMaleA,
+  KENNEY_MODEL_URLS.characterMaleB,
+  KENNEY_MODEL_URLS.characterMaleC,
+  KENNEY_MODEL_URLS.characterMaleD,
+  KENNEY_MODEL_URLS.characterMaleE,
+  KENNEY_MODEL_URLS.characterMaleF,
+];
+
 export const KENNEY_SCENERY: readonly KenneyScenerySpec[] = [
-  { id: 'kenney_cactus_short', url: KENNEY_MODEL_URLS.cactusShort, placements: cactusPlacements(14, 0) },
-  { id: 'kenney_cactus_tall', url: KENNEY_MODEL_URLS.cactusTall, placements: cactusPlacements(10, 40) },
-  { id: 'kenney_rocks', url: KENNEY_MODEL_URLS.rock, placements: rockPlacements(12) },
-  { id: 'kenney_boats_fishing', url: KENNEY_MODEL_URLS.boatFishing, placements: boatPlacements() },
-  { id: 'kenney_boats_speed', url: KENNEY_MODEL_URLS.boatSpeed, placements: boatPlacements().slice(0, 2) },
+  { id: 'kenney_cactus_short', url: KENNEY_MODEL_URLS.cactusShort, placements: cactusPlacements(14, 0), normalizeHeight: 3.2 },
+  { id: 'kenney_cactus_tall', url: KENNEY_MODEL_URLS.cactusTall, placements: cactusPlacements(10, 40), normalizeHeight: 3.6 },
+  { id: 'kenney_rocks', url: KENNEY_MODEL_URLS.rock, placements: rockPlacements(12), normalizeHeight: 2.5 },
+  { id: 'kenney_boats_fishing', url: KENNEY_MODEL_URLS.boatFishing, placements: boatPlacements(), normalizeHeight: 5.5 },
+  { id: 'kenney_boats_speed', url: KENNEY_MODEL_URLS.boatSpeed, placements: boatPlacements().slice(0, 2), normalizeHeight: 5 },
+  ...CROWD_URLS.map((url, index) => {
+    const first = CROWD_SPOTS[index % CROWD_SPOTS.length];
+    const second = CROWD_SPOTS[(index + 6) % CROWD_SPOTS.length];
+    return {
+      id: `kenney_crowd_${index}`,
+      url,
+      normalizeHeight: 1.7,
+      placements: [first, second].filter((spot): spot is InstancePlacement => spot !== undefined),
+    };
+  }),
 ];
 
 /** Loads every Kenney scenery spec once and adds its instanced batches to the parent. */
 export async function attachKenneyScenery(parent: THREE.Object3D): Promise<number> {
   let attached = 0;
   for (const spec of KENNEY_SCENERY) {
-    const batches = await attachInstancedModel(parent, spec.url, spec.placements, spec.id);
+    const batches = await attachInstancedModel(parent, spec.url, spec.placements, spec.id, {
+      normalizeHeight: spec.normalizeHeight,
+    });
     attached += batches;
   }
   return attached;

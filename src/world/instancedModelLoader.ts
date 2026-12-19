@@ -117,6 +117,32 @@ export async function loadInstancedModel(
 /** Shared cache for the world's GLB scenery so each file is fetched once. */
 export const worldModelCache = new ModelCache();
 
+export interface InstancedModelOptions {
+  /** Scales every placement so the model reaches this world height (meters). */
+  readonly normalizeHeight?: number;
+}
+
+/** Re-scales placements so the model's bounding-box height matches the target. */
+export function normalizePlacements(
+  source: THREE.Object3D,
+  placements: readonly InstancePlacement[],
+  targetHeight: number,
+): InstancePlacement[] {
+  if (!(targetHeight > 0)) {
+    return [...placements];
+  }
+  const box = new THREE.Box3().setFromObject(source);
+  const height = box.max.y - box.min.y;
+  if (height <= 1e-6) {
+    return [...placements];
+  }
+  const factor = targetHeight / height;
+  return placements.map((placement) => ({
+    ...placement,
+    scale: (placement.scale ?? 1) * factor,
+  }));
+}
+
 /**
  * Instances a model into `parent` with the shared cache.
  * Returns the number of batches added.
@@ -126,8 +152,14 @@ export async function attachInstancedModel(
   url: string,
   placements: readonly InstancePlacement[],
   name = 'kenney_model',
+  options: InstancedModelOptions = {},
 ): Promise<number> {
-  const batches = await loadInstancedModel(worldModelCache, url, placements);
+  const source = await worldModelCache.load(url);
+  const resolvedPlacements =
+    options.normalizeHeight !== undefined
+      ? normalizePlacements(source, placements, options.normalizeHeight)
+      : placements;
+  const batches = buildInstancedModel(source, resolvedPlacements);
   for (const batch of batches) {
     batch.name = `${name}_${batch.name}`;
     parent.add(batch);
