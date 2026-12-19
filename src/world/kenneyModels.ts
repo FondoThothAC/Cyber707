@@ -125,23 +125,7 @@ function boatPlacements(): InstancePlacement[] {
   ];
 }
 
-/** Spots where the static Kenney crowd stands: plaza, market, pier and Calle 12. */
-const CROWD_SPOTS: readonly InstancePlacement[] = [
-  { x: 3460, z: 760, rotationY: 0.4 },
-  { x: 3520, z: 755, rotationY: -0.6 },
-  { x: 3480, z: 735, rotationY: 2.4 },
-  { x: 3540, z: 745, rotationY: -2.0 },
-  { x: 3500, z: 720, rotationY: 1.2 },
-  { x: 3450, z: 725, rotationY: 0.9 },
-  { x: -34, z: 128, rotationY: 0.7 },
-  { x: -18, z: 142, rotationY: -1.1 },
-  { x: -179, z: 540, rotationY: 1.4 },
-  { x: -186, z: 556, rotationY: -0.5 },
-  { x: 2196, z: 590, rotationY: 0.2 },
-  { x: 2208, z: 606, rotationY: 1.9 },
-];
-
-const CROWD_URLS: readonly string[] = [
+export const KENNEY_CROWD_URLS: readonly string[] = [
   KENNEY_MODEL_URLS.characterFemaleA,
   KENNEY_MODEL_URLS.characterFemaleB,
   KENNEY_MODEL_URLS.characterFemaleC,
@@ -162,16 +146,6 @@ export const KENNEY_SCENERY: readonly KenneyScenerySpec[] = [
   { id: 'kenney_rocks', url: KENNEY_MODEL_URLS.rock, placements: rockPlacements(12), normalizeHeight: 2.5 },
   { id: 'kenney_boats_fishing', url: KENNEY_MODEL_URLS.boatFishing, placements: boatPlacements(), normalizeHeight: 5.5 },
   { id: 'kenney_boats_speed', url: KENNEY_MODEL_URLS.boatSpeed, placements: boatPlacements().slice(0, 2), normalizeHeight: 5 },
-  ...CROWD_URLS.map((url, index) => {
-    const first = CROWD_SPOTS[index % CROWD_SPOTS.length];
-    const second = CROWD_SPOTS[(index + 6) % CROWD_SPOTS.length];
-    return {
-      id: `kenney_crowd_${index}`,
-      url,
-      normalizeHeight: 1.7,
-      placements: [first, second].filter((spot): spot is InstancePlacement => spot !== undefined),
-    };
-  }),
 ];
 
 /** Loads every Kenney scenery spec once and adds its instanced batches to the parent. */

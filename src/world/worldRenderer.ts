@@ -53,8 +53,10 @@ import {
   CHOLADO_STAND_SPECS,
   type BuiltKinoWorld,
 } from './kinoWorld';
-import { attachKenneyScenery, createKenneyVehicleMesh, KENNEY_MODEL_URLS } from './kenneyModels';
+import { attachKenneyScenery, createKenneyVehicleMesh, KENNEY_CROWD_URLS, KENNEY_MODEL_URLS } from './kenneyModels';
 import { worldModelCache } from './instancedModelLoader';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
   buildAmbientRoleSpots,
   CHARACTER_HIDE_DISTANCE_METERS,
@@ -316,6 +318,11 @@ export function sampleGpsRoutePose(
   return null;
 }
 
+/** Every fifth pedestrian uses a Kenney mini character for extra variety. */
+function isMiniCharacterVariant(index: number): boolean {
+  return index % 5 === 2;
+}
+
 function hashPedestrianSeed(id: string): number {
   let sum = 0;
   for (let i = 0; i < id.length; i += 1) {
@@ -559,6 +566,8 @@ interface PooledPedestrianEntry {
   readonly actions: RiggedCharacterActions;
   activeActionName: CharacterLocomotionState | null;
   readonly isRigged: boolean;
+  /** False for entries that share geometry/materials with a template. */
+  readonly ownsResources?: boolean;
   readonly variantIndex: number;
   readonly shirtColorHex: number;
   readonly pantsColorHex: number;
@@ -801,6 +810,10 @@ export class WorldRenderer {
   private disposed = false;
   private kenneySceneryAttached = false;
   private readonly kenneyVehicleTemplates = new Map<VehicleKind, THREE.Object3D>();
+  private readonly miniCharacterTemplates: {
+    scene: THREE.Group;
+    clips: readonly THREE.AnimationClip[];
+  }[] = [];
 
   constructor(canvas: HTMLCanvasElement, map: WorldMapConfig = KINO_MAP) {
     this.map = map;
@@ -1403,6 +1416,7 @@ export class WorldRenderer {
         this.kenneySceneryAttached = false;
       });
       void this.loadKenneyVehicleModels();
+      void this.loadMiniCharacterTemplates();
     }
     if (this.currentTimeOfDay === 'night') {
       setWorldNightLighting(this.worldGroup, this.waterMesh, 'night');
@@ -1501,6 +1515,77 @@ export class WorldRenderer {
     coneMaterials.outerBeamMat.opacity = isNight ? 0.16 : 0.045;
     coneMaterials.coreBeamMat.opacity = isNight ? 0.28 : 0.08;
     coneMaterials.roadPoolMat.opacity = isNight ? 0.42 : 0.14;
+  }
+
+  /** Loads Kenney's rigged mini characters as extra animated pedestrian variants. */
+  private async loadMiniCharacterTemplates(): Promise<void> {
+    try {
+      const loader = new GLTFLoader();
+      const gltfs = await Promise.all(KENNEY_CROWD_URLS.map((url) => loader.loadAsync(url)));
+      for (const gltf of gltfs) {
+        this.miniCharacterTemplates.push({ scene: gltf.scene, clips: gltf.animations });
+      }
+      this.upgradePooledPedestriansToMini();
+    } catch {
+      // Keep the standard rigged pedestrians when the extra models fail.
+    }
+  }
+
+  private createMiniCharacterEntry(pedId: string, variantIndex: number): PooledPedestrianEntry | null {
+    const template = this.miniCharacterTemplates[variantIndex % this.miniCharacterTemplates.length];
+    if (!template) {
+      return null;
+    }
+    const group = SkeletonUtils.clone(template.scene) as THREE.Group;
+    const box = new THREE.Box3().setFromObject(group);
+    const height = box.max.y - box.min.y;
+    if (height > 1e-6) {
+      group.scale.setScalar(1.7 / height);
+    }
+
+    const mixer = new THREE.AnimationMixer(group);
+    const findClip = (name: string): THREE.AnimationClip | undefined =>
+      template.clips.find((clip) => clip.name === name);
+    const idleClip = findClip('idle');
+    const walkClip = findClip('walk');
+    const runClip = findClip('sprint');
+    const actions: RiggedCharacterActions = {
+      ...(idleClip ? { idle: mixer.clipAction(idleClip) } : {}),
+      ...(walkClip ? { walk: mixer.clipAction(walkClip) } : {}),
+      ...(runClip ? { run: mixer.clipAction(runClip) } : {}),
+    };
+    (actions.idle ?? actions.walk)?.play();
+
+    const seed = hashPedestrianSeed(pedId);
+    return {
+      group,
+      mixer,
+      actions,
+      activeActionName: actions.idle ? 'idle' : actions.walk ? 'walk' : null,
+      isRigged: true,
+      ownsResources: false,
+      variantIndex,
+      shirtColorHex: 0,
+      pantsColorHex: 0,
+      phaseOffsetSeconds: (seed % 100) * 0.025,
+      pendingAnimDt: 0,
+      castShadow: true,
+    };
+  }
+
+  private upgradePooledPedestriansToMini(): void {
+    for (const [id, entry] of this.pedestrianPool.entries()) {
+      if (!isMiniCharacterVariant(entry.variantIndex) || entry.ownsResources === false) {
+        continue;
+      }
+      const mini = this.createMiniCharacterEntry(id, entry.variantIndex);
+      if (!mini) {
+        continue;
+      }
+      this.disposePedestrianEntry(entry);
+      this.pedestrianPool.set(id, mini);
+      this.scene.add(mini.group);
+    }
   }
 
   /** Loads the Kenney GLB cars and swaps them into the live vehicle pool. */
@@ -1657,6 +1742,9 @@ export class WorldRenderer {
   private disposePedestrianEntry(entry: PooledPedestrianEntry): void {
     disposeAnimationMixer(entry.mixer);
     this.scene.remove(entry.group);
+    if (entry.ownsResources === false) {
+      return;
+    }
     if (entry.isRigged) {
       disposeRiggedCharacterGroup(entry.group);
     } else {
@@ -2543,6 +2631,10 @@ export class WorldRenderer {
       activeIds.add(ped.id);
       let entry = this.pedestrianPool.get(ped.id);
       if (!entry) {
+        const miniEntry =
+          this.miniCharacterTemplates.length > 0 && isMiniCharacterVariant(index)
+            ? this.createMiniCharacterEntry(ped.id, index)
+            : null;
         const riggedEntry =
           this.valeriaAsset || this.citizenAsset
             ? this.createRiggedPedestrianEntry(
@@ -2555,7 +2647,7 @@ export class WorldRenderer {
                 this.characterAsset,
               )
             : null;
-        entry = riggedEntry ?? {
+        entry = miniEntry ?? riggedEntry ?? {
           group: createPedestrianMesh(ped.shirtColorHex, ped.pantsColorHex),
           mixer: null,
           actions: {},
