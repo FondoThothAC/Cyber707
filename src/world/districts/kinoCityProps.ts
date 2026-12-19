@@ -202,9 +202,9 @@ export function buildKinoCityProps(): THREE.Group {
   const summary: KinoCityPropsSummary = {
     lamps: lamps.children.length / 2,
     powerPoles: powerPoles.children.length / 2,
-    benches: benches.children.length / 3,
+    benches: benches.children.length / 4,
     trashCans: trashCans.children.length,
-    marketStalls: marketStalls.children.length / 5,
+    marketStalls: marketStalls.children.length / 4,
     bicycles: bicycles.children.length / 3,
     bulletinBoards: bulletinBoards.children.length / 4,
   };
