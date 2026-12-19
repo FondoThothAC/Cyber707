@@ -23,9 +23,9 @@ starting at the centre and expanding ring by ring, without wasting API calls.
 
 | Step | New requests | Cumulative |
 |---|---:|---:|
-| Ring 0 | 1 | 1 |
-| Ring 1 | 8 | 9 |
-| Ring 2 | 16 | 25 |
+| Ring 0 (done) | 1 | 1 |
+| Ring 1 (done) | 8 | 9 |
+| Ring 2 (done) | 16 | 25 |
 
 The capture script keeps a manifest with every sector already downloaded and
 skips them on later runs, so expanding never repeats a request.
