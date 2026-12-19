@@ -41,3 +41,25 @@ So per-building floor counts cannot be verified from street level in this
 environment. To continue, provide Google Street View API access (or street-level
 imagery with a token). Until then the floors come from OSM tags where present
 (3 + 6 buildings) and from the baked height estimate (3.4–5.8 m → 1–2 floors).
+
+## Alternative providers checked (not Google)
+
+| Provider | Street-level product | Access needed | Usable here? |
+|---|---|---|---|
+| **Apple** | Look Around | MapKit JS token (Apple Developer account) | No |
+| **Bing / Microsoft** | Streetside | Azure Maps key | No |
+| **Yandex** | Panoramas | API key; coverage mostly Russia | No |
+| **Mapillary** | Street imagery | Free account token | No (no token) |
+| **KartaView** | Street imagery | Account/API key | No |
+| **Panoramax** | Open street imagery | None (public API) | Coverage empty for Kino |
+| **Esri World Imagery** | High-res satellite | None (public REST) | **Yes** (already used) |
+
+All street-level providers except Panoramax require credentials; Panoramax has no
+Kino imagery. The satellite fabric remains the only imagery source for this area.
+
+## Floor reading from satellite
+
+At the ~1.4 m/px Esri resolution the roof shadows of the dense blocks read as
+single-storey flat roofs with occasional two-storey volumes, matching the census
+estimate (1–2 floors, max 3 for the church/commercial). This is an eyeball
+estimate, not a measured count.
