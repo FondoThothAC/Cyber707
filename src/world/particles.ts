@@ -240,6 +240,47 @@ export class ParticleSystem {
     this.markBuffersDirty();
   }
 
+  emitDust(
+    x: number,
+    y: number,
+    z: number,
+    heading: number,
+    speedMps: number,
+  ): void {
+    if (this.disposed) {
+      return;
+    }
+    const emitCount = Math.max(1, Math.min(6, Math.round(Math.abs(speedMps) * 0.12)));
+    const forwardX = Math.sin(heading);
+    const forwardZ = Math.cos(heading);
+    const d = this.draft;
+
+    for (let i = 0; i < emitCount; i += 1) {
+      const spread = (this.nextRand() - 0.5) * 1.6;
+      const tint = this.nextRand() * 0.08;
+      d.px = x - forwardX * 1.8 + spread;
+      d.py = y + 0.12;
+      d.pz = z - forwardZ * 1.8 + spread;
+      d.vx = -forwardX * (0.8 + this.nextRand()) + spread * 0.4;
+      d.vy = 0.5 + this.nextRand() * 0.6;
+      d.vz = -forwardZ * (0.8 + this.nextRand()) + spread * 0.4;
+      d.r = 0.76 + tint;
+      d.g = 0.62 + tint;
+      d.b = 0.44 + tint;
+      d.startSize = 0.5 + this.nextRand() * 0.3;
+      d.endSize = 2.4 + this.nextRand() * 1.2;
+      d.baseAlpha = 0.34 + this.nextRand() * 0.12;
+      d.lifetime = 0.7 + this.nextRand() * 0.5;
+      d.drag = 1.6;
+      d.gravity = 0.2;
+      d.softness = 1.0;
+      d.isSmoke = 1;
+      this.commitDraft();
+    }
+
+    this.markBuffersDirty();
+  }
+
   emitCollisionSparks(
     x: number,
     y: number,

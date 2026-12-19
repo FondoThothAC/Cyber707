@@ -6,6 +6,7 @@ import { buildKinoDistricts } from './districts/kinoDistricts';
 import { buildCostaZone, buildHermosilloZone } from './districts/hermosilloZone';
 import { buildKinoCityProps } from './districts/kinoCityProps';
 import { buildKinoBusinessMarkers } from './districts/kinoBusinessMarkers';
+import { createAsphaltTextures, createDesertDirtTextures } from './pbrTextures';
 import {
   buildKinoTraditionalTransports,
   buildRailLineAndTrain,
@@ -28,8 +29,8 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
   const group = new THREE.Group();
   group.name = 'kino_world';
 
-  // 1. Mar de Cortés ocean plane at y = -0.22 (sized for 3 km x 3 km 1:1 world)
-  const waterGeo = new THREE.PlaneGeometry(9000, 9000);
+  // 1. Mar de Cortés ocean plane, animated with cheap gerstner-ish waves
+  const waterGeo = new THREE.PlaneGeometry(9000, 9000, 96, 96);
   const waterMat = new THREE.MeshStandardMaterial({
     color: 0x0c6e91,
     emissive: 0x053447,
@@ -40,6 +41,25 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
     opacity: 0.86,
     side: THREE.DoubleSide,
   });
+  waterMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = { value: 0 };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uTime;')
+      .replace(
+        '#include <beginnormal_vertex>',
+        `#include <beginnormal_vertex>
+        objectNormal.x += cos(position.x * 0.12 + uTime * 1.4) * 0.0216;
+        objectNormal.z += cos(position.y * 0.15 + uTime * 1.1) * 0.021;`,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        transformed.z += sin(position.x * 0.12 + uTime * 1.4) * 0.18
+                       + cos(position.y * 0.15 + uTime * 1.1) * 0.14
+                       + sin((position.x + position.y) * 0.31 + uTime * 2.3) * 0.06;`,
+      );
+    waterMat.userData.shader = shader;
+  };
   const waterMesh = new THREE.Mesh(waterGeo, waterMat);
   waterMesh.rotation.x = -Math.PI / 2;
   waterMesh.position.set(0, -0.65, 0);
@@ -59,7 +79,14 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
 
   const groundGeo = new THREE.ShapeGeometry(landShape);
   groundGeo.rotateX(-Math.PI / 2);
-  const groundMat = new THREE.MeshStandardMaterial({ color: 0xe3cca6, roughness: 0.92 });
+  const groundMat = new THREE.MeshStandardMaterial({ color: 0xc98b6b, roughness: 0.92 });
+  const dirtTextures = createDesertDirtTextures();
+  dirtTextures.map.repeat.set(0.02, 0.02);
+  dirtTextures.bumpMap.repeat.set(0.02, 0.02);
+  dirtTextures.roughnessMap.repeat.set(0.02, 0.02);
+  groundMat.map = dirtTextures.map;
+  groundMat.bumpMap = dirtTextures.bumpMap;
+  groundMat.roughnessMap = dirtTextures.roughnessMap;
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.position.y = 0;
   ground.receiveShadow = true;
@@ -93,6 +120,13 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -4,
   });
+  const asphaltTextures = createAsphaltTextures();
+  asphaltTextures.map.repeat.set(2, 2);
+  asphaltTextures.bumpMap.repeat.set(2, 2);
+  asphaltTextures.roughnessMap.repeat.set(2, 2);
+  asphaltMat.map = asphaltTextures.map;
+  asphaltMat.bumpMap = asphaltTextures.bumpMap;
+  asphaltMat.roughnessMap = asphaltTextures.roughnessMap;
   const dirtRoadMat = new THREE.MeshStandardMaterial({
     color: 0xd4bd96,
     roughness: 0.96,
@@ -100,6 +134,9 @@ export function buildKinoWorld(map: WorldMapConfig): BuiltKinoWorld {
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -2,
   });
+  dirtRoadMat.map = dirtTextures.map;
+  dirtRoadMat.bumpMap = dirtTextures.bumpMap;
+  dirtRoadMat.roughnessMap = dirtTextures.roughnessMap;
   for (const road of map.roads) {
     const dx = road.end.x - road.start.x;
     const dz = road.end.z - road.start.z;

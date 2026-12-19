@@ -3,13 +3,16 @@
  * Models live in `assets/models/` (vendored, CC0) and are loaded with `instancedModelLoader`.
  */
 
-import type * as THREE from 'three';
+import * as THREE from 'three';
+import { attachHeadlightCones } from './vehicleMeshes';
 import { attachInstancedModel, type InstancePlacement } from './instancedModelLoader';
 
 export const KENNEY_MODEL_URLS = {
   cactusShort: new URL('../../assets/models/nature-kit_cactus_short.glb', import.meta.url).href,
   cactusTall: new URL('../../assets/models/nature-kit_cactus_tall.glb', import.meta.url).href,
   rock: new URL('../../assets/models/nature-kit_cliff_block_rock.glb', import.meta.url).href,
+  sedan: new URL('../../assets/models/car-kit/Models/GLB format/sedan.glb', import.meta.url).href,
+  police: new URL('../../assets/models/car-kit/Models/GLB format/police.glb', import.meta.url).href,
   boatFishing: new URL(
     '../../assets/models/watercraft-kit/Models/GLB format/boat-fishing-small.glb',
     import.meta.url,
@@ -19,6 +22,44 @@ export const KENNEY_MODEL_URLS = {
     import.meta.url,
   ).href,
 } as const;
+
+/** Kenney's GLB cars face -Z; the game's vehicles face +Z (headlight cones at +Z). */
+const KENNEY_VEHICLE_YAW = Math.PI;
+
+/**
+ * Clones a Kenney vehicle GLB, normalizes it to the game's ~4.6 m length with its
+ * wheels on the ground, orients it forward and attaches functional headlight cones.
+ */
+export function createKenneyVehicleMesh(template: THREE.Object3D): THREE.Group {
+  const group = new THREE.Group();
+  const clone = template.clone(true);
+
+  clone.updateMatrixWorld(true);
+  const initialBox = new THREE.Box3().setFromObject(clone);
+  const size = initialBox.getSize(new THREE.Vector3());
+  const length = Math.max(size.x, size.z) || 1;
+  const scale = 4.6 / length;
+  clone.scale.setScalar(scale);
+  clone.rotation.y = KENNEY_VEHICLE_YAW;
+  clone.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(clone);
+  const center = box.getCenter(new THREE.Vector3());
+  clone.position.x -= center.x;
+  clone.position.z -= center.z;
+  clone.position.y -= box.min.y;
+
+  clone.traverse((node) => {
+    if (node instanceof THREE.Mesh) {
+      node.castShadow = true;
+      node.receiveShadow = true;
+    }
+  });
+  group.add(clone);
+
+  attachHeadlightCones(group, 0.7, 0.7, 2.2, 4.6, 0.95);
+  return group;
+}
 
 export interface KenneyScenerySpec {
   readonly id: string;

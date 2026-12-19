@@ -366,6 +366,70 @@ export function createAsphaltTextures(): PbrTextureSet {
   };
 }
 
+/** Seamless reddish Sonoran desert dirt for open ground and unpaved roads. */
+export function createDesertDirtTextures(): PbrTextureSet {
+  const mapSurface = createCanvasSurface(TEX_SIZE, TEX_SIZE);
+  const bumpSurface = createCanvasSurface(TEX_SIZE, TEX_SIZE);
+  const roughSurface = createCanvasSurface(TEX_SIZE, TEX_SIZE);
+
+  if (!mapSurface || !bumpSurface || !roughSurface) {
+    return {
+      map: createFallbackTexture(197, 140, 100, 255, true, true),
+      bumpMap: createFallbackTexture(128, 128, 128, 255, true, false),
+      roughnessMap: createFallbackTexture(228, 228, 228, 255, true, false),
+    };
+  }
+
+  const rand = createSeededRandom(0x5e4a17a3);
+  const coarseGrid = createPeriodicNoiseGrid(9, 0x3301);
+  const fineGrid = createPeriodicNoiseGrid(28, 0x7703);
+
+  const mapImg = mapSurface.ctx.createImageData(TEX_SIZE, TEX_SIZE);
+  const bumpImg = bumpSurface.ctx.createImageData(TEX_SIZE, TEX_SIZE);
+  const roughImg = roughSurface.ctx.createImageData(TEX_SIZE, TEX_SIZE);
+
+  for (let y = 0; y < TEX_SIZE; y += 1) {
+    const v = y / TEX_SIZE;
+    for (let x = 0; x < TEX_SIZE; x += 1) {
+      const u = x / TEX_SIZE;
+      const idx = (y * TEX_SIZE + x) * 4;
+
+      const coarse = samplePeriodicGrid(coarseGrid, u, v);
+      const fine = samplePeriodicGrid(fineGrid, u, v);
+      const grain = (rand() - 0.5) * 16;
+      const shade = 0.72 + coarse * 0.22 + fine * 0.16;
+
+      // Reddish Sonoran desert dirt
+      mapImg.data[idx] = clampByte((197 + grain) * shade);
+      mapImg.data[idx + 1] = clampByte((140 + grain * 0.8) * shade);
+      mapImg.data[idx + 2] = clampByte((100 + grain * 0.6) * shade);
+      mapImg.data[idx + 3] = 255;
+
+      const bumpLevel = clampByte(118 + coarse * 70 + fine * 46 + grain);
+      bumpImg.data[idx] = bumpLevel;
+      bumpImg.data[idx + 1] = bumpLevel;
+      bumpImg.data[idx + 2] = bumpLevel;
+      bumpImg.data[idx + 3] = 255;
+
+      const roughLevel = clampByte(238 - fine * 26 + grain * 0.3);
+      roughImg.data[idx] = roughLevel;
+      roughImg.data[idx + 1] = roughLevel;
+      roughImg.data[idx + 2] = roughLevel;
+      roughImg.data[idx + 3] = 255;
+    }
+  }
+
+  mapSurface.ctx.putImageData(mapImg, 0, 0);
+  bumpSurface.ctx.putImageData(bumpImg, 0, 0);
+  roughSurface.ctx.putImageData(roughImg, 0, 0);
+
+  return {
+    map: finalizeCanvasTexture(mapSurface, true, true),
+    bumpMap: finalizeCanvasTexture(bumpSurface, true, false),
+    roughnessMap: finalizeCanvasTexture(roughSurface, true, false),
+  };
+}
+
 export function createCrosswalkTexture(): THREE.Texture {
   const width = 512;
   const height = 256;

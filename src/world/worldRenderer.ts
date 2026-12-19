@@ -23,6 +23,7 @@ import {
   getWalkableGroundHeight,
 } from '../config/maps/kino';
 import { sampleMapElevation, sampleWalkableGroundHeight } from '../simulation/physics';
+import { isPointOnRoad } from '../simulation/surface';
 import type {
   WorldMapConfig,
   CameraMode,
@@ -51,7 +52,8 @@ import {
   CHOLADO_STAND_SPECS,
   type BuiltKinoWorld,
 } from './kinoWorld';
-import { attachKenneyScenery } from './kenneyModels';
+import { attachKenneyScenery, createKenneyVehicleMesh, KENNEY_MODEL_URLS } from './kenneyModels';
+import { worldModelCache } from './instancedModelLoader';
 import {
   buildAmbientRoleSpots,
   CHARACTER_HIDE_DISTANCE_METERS,
@@ -117,6 +119,7 @@ const TAILLIGHT_CRUISE_INTENSITY = 1.15;
 const TAILLIGHT_BRAKE_INTENSITY = 2.8;
 const BRAKE_DECEL_THRESHOLD_MPS2 = -3.2;
 const DRIFT_SMOKE_MIN_SPEED_MPS = 4.5;
+const DUST_MIN_SPEED_MPS = 6;
 const SKID_MARK_MIN_SPEED_MPS = 5.0;
 const SKID_MARK_MIN_INTERVAL_SECONDS = 0.045;
 const SKID_MARK_MIN_DISTANCE_METERS = 0.75;
@@ -759,6 +762,7 @@ export class WorldRenderer {
   private worldAssetsLoaded = false;
   private disposed = false;
   private kenneySceneryAttached = false;
+  private readonly kenneyVehicleTemplates = new Map<VehicleKind, THREE.Object3D>();
 
   constructor(canvas: HTMLCanvasElement, map: WorldMapConfig = KINO_MAP) {
     this.map = map;
@@ -1353,6 +1357,7 @@ export class WorldRenderer {
       void attachKenneyScenery(this.worldGroup).catch(() => {
         this.kenneySceneryAttached = false;
       });
+      void this.loadKenneyVehicleModels();
     }
     if (this.currentTimeOfDay === 'night') {
       setWorldNightLighting(this.worldGroup, this.waterMesh, 'night');
@@ -1453,8 +1458,42 @@ export class WorldRenderer {
     coneMaterials.roadPoolMat.opacity = isNight ? 0.42 : 0.14;
   }
 
-  private upgradePooledVehiclesToFerrari(ferrariTemplate: THREE.Group): void {
+  /** Loads the Kenney GLB cars and swaps them into the live vehicle pool. */
+  private async loadKenneyVehicleModels(): Promise<void> {
+    try {
+      const [sedan, police] = await Promise.all([
+        worldModelCache.load(KENNEY_MODEL_URLS.sedan),
+        worldModelCache.load(KENNEY_MODEL_URLS.police),
+      ]);
+      this.kenneyVehicleTemplates.set('renault4_turbo', sedan);
+      this.kenneyVehicleTemplates.set('police', police);
+      this.upgradePooledVehiclesToKenney();
+    } catch {
+      // Keep the procedural vehicles when the GLBs cannot be loaded.
+    }
+  }
+
+  private upgradePooledVehiclesToKenney(): void {
     const isNight = this.currentTimeOfDay === 'night';
+    for (const [id, entry] of this.vehiclePool.entries()) {
+      const template = this.kenneyVehicleTemplates.get(entry.kind);
+      if (!template) {
+        continue;
+      }
+      const group = createKenneyVehicleMesh(template);
+      group.position.copy(entry.group.position);
+      group.rotation.copy(entry.group.rotation);
+      group.visible = entry.group.visible;
+      this.applyVehicleHeadlightTimeOfDay(group, isNight);
+
+      this.scene.remove(entry.group);
+      disposeObjectTree(entry.group);
+      this.scene.add(group);
+      this.vehiclePool.set(id, { ...entry, group });
+    }
+  }
+
+  private upgradePooledVehiclesToFerrari(ferrariTemplate: THREE.Group): void {    const isNight = this.currentTimeOfDay === 'night';
     for (const [id, entry] of this.vehiclePool.entries()) {
       if (entry.kind !== 'banshee' || entry.usesFerrariModel) {
         continue;
@@ -1769,6 +1808,12 @@ export class WorldRenderer {
     }
 
     if (waterMat instanceof THREE.MeshStandardMaterial) {
+      const waveShader = waterMat.userData.shader as
+        | { uniforms: { uTime?: { value: number } } }
+        | undefined;
+      if (waveShader?.uniforms.uTime) {
+        waveShader.uniforms.uTime.value = this.reducedMotion ? 0 : animTime;
+      }
       if (!this.reducedMotion && waterMat.map) {
         waterMat.map.offset.y = (waterMat.map.offset.y + dt * 0.22) % 1;
       }
@@ -2037,8 +2082,10 @@ export class WorldRenderer {
           this.scene.remove(entry.group);
           disposeObjectTree(entry.group);
         }
-        const createdGroup =
-          usesFerrariModel && this.ferrariTemplate
+        const kenneyTemplate = this.kenneyVehicleTemplates.get(vehicle.kind);
+        const createdGroup = kenneyTemplate
+          ? createKenneyVehicleMesh(kenneyTemplate)
+          : usesFerrariModel && this.ferrariTemplate
             ? createFerrariLiveryMesh(
                 this.ferrariTemplate,
                 'banshee',
@@ -2236,6 +2283,11 @@ export class WorldRenderer {
         vehicle.z,
         vehicle.heading,
       );
+    }
+
+    const offRoad = !isPointOnRoad(vehicle.x, vehicle.z, this.map);
+    if (offRoad && Math.abs(vehicle.speedMps) > DUST_MIN_SPEED_MPS) {
+      this.particles.emitDust(vehicle.x, vehicle.y, vehicle.z, vehicle.heading, vehicle.speedMps);
     }
   }
 
